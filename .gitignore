@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+
+# Vendored or downloaded npm artifacts should not be committed.
+# The IaaS Worker (kosmostream-iaas) installs these via package.json.
+package/
+x402-*.tgz
+*.tgz
+
