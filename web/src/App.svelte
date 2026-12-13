@@ -128,6 +128,8 @@
   $: wx = forecast[0]?.wx || null;
   $: alerts = buildAlerts(bd, wx, space);
   $: currentSuggestion = buildSuggestion(bd, wx, space);
+  // Tooltip and screen-reader label for the music button: "Mute" only while music is playing, otherwise "Unmute" (a tap starts or unmutes it).
+  $: musicLabel = musicStarted && !muted ? 'Mute' : 'Unmute';
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   // Local calendar date as YYYY-MM-DD (not UTC, which rolls over in the evening in the Americas).
@@ -751,13 +753,38 @@
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); prevSlideNav(); }
   }
 
+  // ── Adaptive phone density ─────────────────────────────────────────────────
+  // On phones the three main slides scale their type and spacing with the screen (see the "Adaptive phone layout" CSS).
+  // If a slide would still not fit, the whole app steps to a denser level (0 roomy down to 4 compact).
+  // This runs before the browser paints, so there is no flicker, and it always starts again from the roomiest level.
+  const FLUID_SLIDES = ['current', 'outlook-3', 'outlook-7'];
+  const MAX_DENSITY = 4;
+  function measureDensity() {
+    if (typeof document === 'undefined') return;
+    const root = document.getElementById('app-root');
+    const wrap = document.getElementById('slides-wrapper');
+    if (!root) return;
+    if (!window.matchMedia('(max-width: 576px)').matches || !wrap) { root.removeAttribute('data-density'); return; }
+    const slides = [...wrap.querySelectorAll('.view-slide.fluid')];
+    if (!slides.length) { root.removeAttribute('data-density'); return; }
+    wrap.classList.add('measuring');
+    let chosen = MAX_DENSITY;
+    for (let level = 0; level <= MAX_DENSITY; level++) {
+      root.setAttribute('data-density', String(level));
+      if (slides.every(el => el.scrollHeight <= el.clientHeight + 1)) { chosen = level; break; }
+    }
+    root.setAttribute('data-density', String(chosen));
+    wrap.classList.remove('measuring');
+  }
+
   // ── Lifecycle ──────────────────────────────────────────────────────────────
   onMount(() => {
     loadPrefs();
     const saved = loadScreens();
     visibleSlideIds = saved; screenPickerSelected = new Set(saved);
-    const onResize = () => { windowWidth = window.innerWidth; };
+    const onResize = () => { windowWidth = window.innerWidth; measureDensity(); };
     window.addEventListener('resize', onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDensity);
     // Pre-load audio to reduce first-play lag; start playback on first user gesture
     initMusic();
     const startOnInteraction = () => {
@@ -776,6 +803,7 @@
   });
 
   afterUpdate(() => {
+    measureDensity();
     if (!loading && !error && !slidesStarted && visibleSlides.length > 0) {
       slidesStarted = true; startSlides();
     }
@@ -813,7 +841,7 @@
       <div class="d-none d-sm-flex gap-2 align-items-center">
         <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>Settings</button>
         <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:click|stopPropagation={handleMusicButton}
-          title={muted ? 'Unmute' : 'Mute'} aria-label="Background music" aria-pressed={musicStarted && !muted}>
+          title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
           {muted ? '🔇' : '🔊'}
         </button>
       </div>
@@ -861,7 +889,7 @@
       <button class="slide-nav slide-nav-next" on:click={advanceSlide} aria-label="Next">&#8250;</button>
 
       {#each visibleSlides as slide, i}
-        <section class="view-slide" class:active={i === slideIndex}>
+        <section class="view-slide" class:active={i === slideIndex} class:fluid={FLUID_SLIDES.includes(slide.id)} data-slide={slide.id}>
 
           {#if slide.id === 'current'}
           <!-- ── Slide 1: Current Conditions ───────────────────────────────── -->
@@ -1103,7 +1131,7 @@
 
   <!-- Last updated -->
   {#if lastUpdated && !loading}
-    <div class="text-secondary" style="font-size:.7rem; text-align:right; flex-shrink:0; padding:.25rem .5rem;">Updated {formatDate(lastUpdated)}</div>
+    <div class="text-secondary updated-line" style="font-size:.7rem; text-align:right; flex-shrink:0; padding:.25rem .5rem;">Updated {formatDate(lastUpdated)}</div>
   {/if}
 </div>
 
@@ -1129,7 +1157,7 @@
       title={alerts[0].text}>⚠</button>
   {/if}
   <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click|stopPropagation={handleMusicButton}
-    title={muted ? 'Unmute' : 'Mute'} aria-label="Background music" aria-pressed={musicStarted && !muted}>
+    title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
     {muted ? '🔇' : '🔊'}
   </button>
   {#if locError}<div class="loc-error loc-error--mobile" role="alert">{locError}</div>{/if}
@@ -1415,7 +1443,7 @@
   }
   @media (max-width: 420px) {
     .metric-value { font-size: 1.55rem; line-height: 1.15; }
-    .metric-label { font-size: .68rem; }
+    .metric-label { font-size: .75rem; }
     .fs-5 { font-size: 1.1rem !important; }
     .view-slide { font-size: .92rem; }
     .suggestion-block { text-align: left !important; width: 100%; }
@@ -1423,94 +1451,133 @@
     :global(.bd-icon) { width: 24px; height: 24px; }
     :global(.moon-icon) { width: 20px; height: 20px; }
   }
-  /* ── Phone pass 2 ───────────────────────────────────────────────────────── */
+  /* ── Phone pass 2 (kept): arrows, alert banner and location hint ─────────── */
   /* The arrows are hidden on phones. This rule comes after the base .slide-nav rule, which used to win. */
   @media (max-width: 576px) {
     .slide-nav { display: none; }
 
-    /* Planting Outlook: each day card uses two columns so all three days fit, even on alert days. */
-    .outlook-card {
-      display: grid; grid-template-columns: auto minmax(0, 1fr);
-      column-gap: .6rem; row-gap: 0; align-items: center;
-    }
-    .outlook-card .oc-label { grid-column: 1; grid-row: 1; white-space: nowrap; line-height: 1.3; }
-    .outlook-card .oc-phase { grid-column: 2; grid-row: 1; justify-content: flex-end; text-align: right; white-space: nowrap; line-height: 1.3; }
-    .outlook-card .oc-temp  { grid-column: 1; grid-row: 2; margin-top: .1rem !important; }
-    .outlook-card .oc-pop   { grid-column: 2; grid-row: 2; justify-self: end; margin-top: .1rem !important; }
-    .outlook-card .oc-desc  { grid-column: 1 / -1; grid-row: 3; line-height: 1.3; }
-    .outlook-card .oc-sugg  { grid-column: 1 / -1; grid-row: 4; line-height: 1.3; }
-
-    /* Smaller alert banner on phones leaves more room for the cards. */
-    .ticker { padding: 4px 10px; font-size: .8rem; line-height: 1.3; margin-bottom: .25rem !important; }
-
-    /* New-visitor hint: a slim strip pinned to the very top of the screen, so it never covers the
-       slide dots, the "Updated" line or the bottom of the cards. */
+    /* New-visitor hint: a small pill just above the bottom bar, at the left, clear of the slide dots and the "Updated" line. */
     .zip-hint--mobile {
       position: fixed; top: auto; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); left: 8px; transform: none;
-      padding: 0 10px; font-size: .64rem; line-height: 18px; z-index: 600;
+      padding: 0 10px; font-size: .7rem; line-height: 20px; z-index: 600;
     }
     .zip-hint--mobile::after { display: none; }
   }
-  @media (max-width: 420px) {
-    .outlook-card { padding: .4rem .6rem !important; }
-    .outlook-card .oc-sugg { font-size: .78rem; }
-    .glass.p-3:has(.outlook-card) { padding: .5rem !important; }
-  }
-  /* Narrow phones: the day name takes the top line and the moon phase moves beside the temperature,
-     so the two never run into each other. */
-  @media (max-width: 420px) {
-    .outlook-card .oc-label { grid-column: 1 / -1; grid-row: 1; }
-    .outlook-card .oc-temp  { grid-row: 2; }
-    .outlook-card .oc-phase { grid-column: 2; grid-row: 2; }
-    .outlook-card .oc-desc  { grid-column: 1; grid-row: 3; }
-    .outlook-card .oc-pop   { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
-    .outlook-card { padding-top: .3rem !important; padding-bottom: .3rem !important; }
-    .outlook-card .oc-sugg { line-height: 1.22; }
-    .outlook-card .oc-label { line-height: 1.2; }
-    .row.g-3:has(.outlook-card) { --bs-gutter-y: .3rem; }
-  }
-  /* ── Phone pass 3: one consistent phone design for Today, Planting Outlook and Extended Outlook ── */
-  @media (max-width: 576px) {
-    /* shared slide padding, with no leftover bottom padding */
-    .view-slide { padding: .35rem .35rem 0; }
 
-    /* shared card padding and spacing */
-    .glass.p-4, .glass.p-3, .glass.p-3:has(.outlook-card) { padding: .5rem !important; }
-    .card-dark.today-card, .card-dark.outlook-card { padding: .3rem .5rem !important; line-height: 1.3; }
-    .row.g-3, .row.g-3:has(.outlook-card) { --bs-gutter-y: .3rem; --bs-gutter-x: .3rem; }
-    .today-top { margin-bottom: .35rem !important; }
-
-    /* shared type scale: nothing below 12px */
-    .view-slide { font-size: .875rem; }
-    .metric-label { font-size: .75rem; }
-    .view-slide .small, .outlook-card .oc-sugg { font-size: .8125rem; }
-    .today-card .metric-value { font-size: 1.3rem; }
-    .today-head .metric-value { font-size: 1.5rem; }
-    .outlook-card .oc-temp, .outlook-card .oc-temp .fs-5, .outlook-card .fs-5 { font-size: 1.05rem !important; }
-    .badge-soft { font-size: .75rem; padding: 1px 8px; }
-    .legend-link { font-size: .8125rem; }
-
-    /* Today: weather and geomagnetic cards put their details beside the main value */
-    .today-sugg .fw-semibold { line-height: 1.3; }
-    .tc-weather, .tc-geo {
-      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: center;
+  /* Desktop: the "Set your location" hint opens below the box so it is never cut off at the top of the screen. */
+  @media (min-width: 576px) {
+    .zip-hint:not(.zip-hint--mobile) { bottom: auto; top: calc(100% + 8px); }
+    .zip-hint:not(.zip-hint--mobile)::after {
+      top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: rgba(99,179,237,.45);
     }
-    .tc-weather .metric-label, .tc-geo .metric-label { grid-column: 1 / -1; grid-row: 1; }
-    .tc-weather .metric-value, .tc-geo .metric-value { grid-column: 1; grid-row: 2 / span 2; white-space: nowrap; }
-    .tc-weather .muted, .tc-geo .tc-summary { grid-column: 2; grid-row: 2; }
-    .tc-weather .tc-pop { grid-column: 2; grid-row: 3; justify-self: start; margin-top: .15rem !important; }
-    .tc-geo .kp-bar { grid-column: 2; grid-row: 3; margin-top: .25rem !important; }
-    .tc-weather > .muted:last-child { grid-column: 1 / -1; grid-row: 2; }
+  }
 
-    /* Extended Outlook uses the same two-column day cards as the Planting Outlook */
-    .ext-card .oc-label { grid-column: 1 / -1; grid-row: 1; }
-    .ext-card .oc-temp  { grid-column: 1; grid-row: 2; }
-    .ext-card .oc-phase { grid-column: 2; grid-row: 2; }
-    .ext-card .oc-desc  { grid-column: 1; grid-row: 3; margin-top: 0 !important; }
-    .ext-card .oc-pop   { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
-    .ext-card .oc-sugg  { grid-column: 1 / -1; grid-row: 4; }
-    .ext-card .oc-bd    { grid-column: 1; grid-row: 3; margin-top: 0 !important; }
-    .ext-card .oc-desc  { grid-column: 1; grid-row: 3; }
-    .ext-card:not(:has(.oc-pop)) .oc-bd { grid-column: 2; justify-self: end; }
+  /* The other slides (almanac, outlooks, tips) keep the compact phone sizing from the previous update. */
+  @media (max-width: 576px) {
+    .view-slide:not(.fluid) { padding: .35rem .35rem 0; font-size: .875rem; }
+    .view-slide:not(.fluid) .glass.p-4, .view-slide:not(.fluid) .glass.p-3 { padding: .5rem !important; }
+    .view-slide:not(.fluid) .card-dark.p-3 { padding: .3rem .5rem !important; line-height: 1.3; }
+    .view-slide:not(.fluid) .row.g-3 { --bs-gutter-y: .3rem; --bs-gutter-x: .3rem; }
+    .view-slide:not(.fluid) .small { font-size: .8125rem; }
+    .view-slide:not(.fluid) .badge-soft { font-size: .75rem; padding: 1px 8px; }
+  }
+
+  /* ── Adaptive phone layout ──────────────────────────────────────────────────
+     Type, padding and gaps on the three main slides scale with the screen width and height.
+     Tall phones stay roomy and fill the space; short ones tighten up to a floor that is still easy to read.
+     --k and --kf are the space and type factors (1 = roomy, 0 = compact). The app steps them down only
+     when a slide would not otherwise fit (see measureDensity in the script). */
+  @media (max-width: 576px) {
+    #app-root {
+      --vh: 1svh;
+      --k: 1; --kf: 1;
+      --fs-hero:    clamp(23.2px, calc(23.2px + (min(6.2vw, 3vh) - 23.2px) * var(--kf)), 27px);
+      --fs-section: clamp(12.5px, calc(12.5px + (min(3.5vw, 1.65 * var(--vh)) - 12.5px) * var(--kf)), 14.5px);
+      --fs-ban:     clamp(12.8px, calc(12.8px + (min(3.4vw, 1.7 * var(--vh)) - 12.8px) * var(--kf)), 14.5px);
+      --fs-head:    clamp(24px, calc(24px + (min(8vw, 3.6 * var(--vh)) - 24px) * var(--kf)), 32px);
+      --fs-val:     clamp(20.8px, calc(20.8px + (min(6vw, 2.6 * var(--vh)) - 20.8px) * var(--kf)), 25.6px);
+      --fs-temp:    clamp(16.8px, calc(16.8px + (min(5vw, 2.3 * var(--vh)) - 16.8px) * var(--kf)), 21px);
+      --fs-body:    clamp(14px, calc(14px + (min(3.9vw, 2.05 * var(--vh)) - 14px) * var(--kf)), 16px);
+      --fs-small:   clamp(13px, calc(13px + (min(3.5vw, 1.85 * var(--vh)) - 13px) * var(--kf)), 15px);
+      --fs-label:   clamp(12px, calc(12px + (min(3.2vw, 1.6 * var(--vh)) - 12px) * var(--kf)), 13.5px);
+      --g1: clamp(.3rem,  calc(.3rem  + (1.7 * var(--vh) - .3rem)   * var(--k)), 1rem);   /* gap between cards */
+      --g2: clamp(.3rem,  calc(.3rem  + (2 * var(--vh) - .3rem)     * var(--k)), 1.2rem);  /* card padding, top and bottom */
+      --g3: clamp(.5rem,  calc(.5rem  + (4vw - .5rem)               * var(--k)), 1.1rem);  /* card padding, sides */
+      --g4: clamp(.5rem,  calc(.5rem  + (min(3.6vw, 2 * var(--vh)) - .5rem) * var(--k)), 1.1rem); /* panel padding */
+      --g5: clamp(.25rem, calc(.25rem + (1.5 * var(--vh) - .25rem)  * var(--k)), 1rem);   /* space around titles */
+      --g6: clamp(.1rem,  calc(.1rem  + (1.2 * var(--vh) - .1rem)    * var(--k)), .6rem);  /* space between lines in a card */
+      --lh: calc(1.28 + .17 * var(--k));
+      --tip: #b6c3d5;
+      --label: #b0c1d5;
+    }
+    @supports not (height: 1svh) { #app-root { --vh: 1vh; } }
+    :global(#app-root[data-density="1"]) { --k: .6; --kf: .85; }
+    :global(#app-root[data-density="2"]) { --k: .3; --kf: .6; }
+    :global(#app-root[data-density="3"]) { --k: 0;  --kf: .3; }
+    :global(#app-root[data-density="4"]) { --k: 0;  --kf: 0; }
+
+    /* header, alert banner, footer line */
+    .hero-title { font-size: var(--fs-hero); }
+    .ticker { padding: calc(4px + 3px * var(--k)) 10px; font-size: var(--fs-ban); line-height: 1.3; margin-bottom: var(--g5) !important; }
+    .updated-line { font-size: var(--fs-label) !important; }
+
+    /* slide frame: the slide is a column, and the panel fills whatever height is left */
+    .view-slide.fluid { padding: var(--g5) clamp(.35rem, 1.6vw, .6rem) 0; font-size: var(--fs-body); line-height: var(--lh); }
+    .view-slide.fluid.active { display: flex; flex-direction: column; }
+    :global(#slides-wrapper.measuring) .view-slide.fluid { display: flex !important; flex-direction: column; visibility: hidden; }
+    .view-slide.fluid .section-title { flex: none; font-size: var(--fs-section); margin-bottom: var(--g5); }
+    .view-slide.fluid .glass { flex: 1 0 auto; display: flex; flex-direction: column; padding: var(--g4) !important; border-radius: 16px; }
+    .view-slide.fluid .row.g-3 {
+      --bs-gutter-x: 0; --bs-gutter-y: 0; margin: 0; gap: var(--g1);
+      display: flex; flex-direction: column; flex-wrap: nowrap; flex: 1 0 auto;
+    }
+    .view-slide.fluid .row.g-3 > * { padding: 0; margin: 0; display: flex; flex-direction: column; flex: 1 0 auto; }
+    .view-slide.fluid .today-glass .row.g-3 > :nth-child(3) { flex-grow: .55; }
+    .view-slide.fluid .card-dark { flex: 1 1 auto; height: auto !important; padding: var(--g2) var(--g3) !important; line-height: var(--lh); }
+
+    /* shared type */
+    .view-slide.fluid .metric-label { font-size: var(--fs-label); letter-spacing: .05em; color: var(--label); }
+    .view-slide.fluid .metric-value { font-size: var(--fs-val); line-height: 1.15; }
+    .view-slide.fluid .today-head .metric-value { font-size: var(--fs-head); line-height: 1.1; }
+    .view-slide.fluid .small, .view-slide.fluid .oc-sugg, .view-slide.fluid .oc-desc, .view-slide.fluid .oc-phase { font-size: var(--fs-small); }
+    .view-slide.fluid .text-secondary { color: var(--tip) !important; }
+    .view-slide.fluid .badge-soft { font-size: var(--fs-label); padding: 1px 8px; color: #d3dded; }
+    .view-slide.fluid .legend-link { font-size: var(--fs-small); min-height: calc(32px + 12px * var(--k)); padding: .15rem 0 !important; }
+    .view-slide.fluid :global(.bd-icon)   { width: clamp(24px, 6.4vw, 28px); height: clamp(24px, 6.4vw, 28px); }
+    .view-slide.fluid :global(.moon-icon) { width: clamp(20px, 5.4vw, 24px); height: clamp(20px, 5.4vw, 24px); }
+
+    /* Today */
+    .view-slide.fluid .today-top { flex: none; margin-bottom: var(--g1) !important; gap: var(--g6) !important; }
+    .view-slide.fluid .today-sugg { text-align: left !important; width: 100%; }
+    .view-slide.fluid .today-sugg .fw-semibold { max-width: none !important; }
+    .view-slide.fluid .today-head > * + * { margin-top: var(--g6); }
+    .view-slide.fluid .tc-weather, .view-slide.fluid .tc-geo {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: center; align-content: center;
+    }
+    .view-slide.fluid .tc-notes { display: flex; flex-direction: column; justify-content: center; }
+    .view-slide.fluid .tc-weather .metric-label, .view-slide.fluid .tc-geo .metric-label { grid-column: 1 / -1; grid-row: 1; }
+    .view-slide.fluid .tc-weather .metric-value, .view-slide.fluid .tc-geo .metric-value { grid-column: 1; grid-row: 2 / span 2; white-space: nowrap; }
+    .view-slide.fluid .tc-weather .muted, .view-slide.fluid .tc-geo .tc-summary { grid-column: 2; grid-row: 2; }
+    .view-slide.fluid .tc-weather .tc-pop { grid-column: 2; grid-row: 3; justify-self: start; margin-top: var(--g6) !important; }
+    .view-slide.fluid .tc-geo .kp-bar { grid-column: 2; grid-row: 3; margin-top: var(--g6) !important; }
+    .view-slide.fluid .tc-weather > .muted:last-child { grid-column: 1 / -1; grid-row: 2; }
+
+    /* Planting Outlook and Extended Outlook: the same day card */
+    .view-slide.fluid .outlook-card {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; row-gap: 0;
+      align-items: center; align-content: center;
+    }
+    .view-slide.fluid .outlook-card > * { margin-top: 0 !important; }
+    .view-slide.fluid .oc-label { grid-column: 1 / -1; grid-row: 1; font-weight: 700; line-height: 1.25; }
+    .view-slide.fluid .oc-temp  { grid-column: 1; grid-row: 2; font-size: var(--fs-temp); }
+    .view-slide.fluid .oc-temp .fs-5, .view-slide.fluid .oc-temp.fs-6 { font-size: var(--fs-temp) !important; }
+    .view-slide.fluid .oc-phase { grid-column: 2; grid-row: 2; justify-content: flex-end; text-align: right; white-space: nowrap; }
+    .view-slide.fluid .oc-desc  { grid-column: 1 / -1; grid-row: 3; }
+    .view-slide.fluid .oc-pop   { grid-column: 2; grid-row: 4; justify-self: end; margin-top: var(--g6) !important; }
+    .view-slide.fluid .oc-bd    { grid-column: 1; grid-row: 4; margin-top: var(--g6) !important; }
+    .view-slide.fluid .oc-sugg  { grid-column: 1 / -1; grid-row: 5; margin-top: var(--g6) !important; }
+    /* Planting Outlook has no "BD:" line, so its POP badge sits beside the weather text instead */
+    .view-slide.fluid .outlook-card:not(.ext-card) .oc-desc { grid-column: 1; grid-row: 3; }
+    .view-slide.fluid .outlook-card:not(.ext-card) .oc-pop  { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
   }
 </style>
