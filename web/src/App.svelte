@@ -928,22 +928,22 @@
             <div class="row g-3">
               {#each forecast.slice(0,3) as item}
                 <div class="col-md-4">
-                  <div class="card-dark p-3 h-100">
-                    <div class="fw-bold">{item.display_label}</div>
-                    <div class="muted small d-flex align-items-center gap-1">
+                  <div class="card-dark p-3 h-100 outlook-card">
+                    <div class="fw-bold oc-label">{item.display_label}</div>
+                    <div class="muted small d-flex align-items-center gap-1 oc-phase">
                       {#if item.bd}{@html moonIconSvg(item.bd.phase)}{item.bd.phase}{/if}
                     </div>
-                    <div class="d-flex align-items-center mt-1 gap-1">
+                    <div class="d-flex align-items-center mt-1 gap-1 oc-temp">
                       {#if item.bd}{@html bdIconSvg(item.bd.type)}{/if}
                       <span class="fs-5 fw-semibold">{item.wx ? formatTemp(item.wx.temp_min, item.wx.temp_max) : '—'}</span>
                     </div>
                     {#if item.wx}
-                      <div class="badge-soft mt-1">POP {formatPop(item.wx.pop)}</div>
-                      <div class="muted small">{item.wx.description}</div>
+                      <div class="badge-soft mt-1 oc-pop">POP {formatPop(item.wx.pop)}</div>
+                      <div class="muted small oc-desc">{item.wx.description}</div>
                     {:else}
-                      <div class="muted small">Weather isn’t available for this day yet.</div>
+                      <div class="muted small oc-desc">Weather isn’t available for this day yet.</div>
                     {/if}
-                    <div class="small text-secondary mt-1">{item.suggestion}</div>
+                    <div class="small text-secondary mt-1 oc-sugg">{item.suggestion}</div>
                   </div>
                 </div>
               {/each}
@@ -1422,5 +1422,51 @@
     .suggestion-block .fw-semibold { max-width: none !important; }
     :global(.bd-icon) { width: 24px; height: 24px; }
     :global(.moon-icon) { width: 20px; height: 20px; }
+  }
+  /* ── Phone pass 2 ───────────────────────────────────────────────────────── */
+  /* The arrows are hidden on phones. This rule comes after the base .slide-nav rule, which used to win. */
+  @media (max-width: 576px) {
+    .slide-nav { display: none; }
+
+    /* Planting Outlook: each day card uses two columns so all three days fit, even on alert days. */
+    .outlook-card {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      column-gap: .6rem; row-gap: 0; align-items: center;
+    }
+    .outlook-card .oc-label { grid-column: 1; grid-row: 1; white-space: nowrap; line-height: 1.3; }
+    .outlook-card .oc-phase { grid-column: 2; grid-row: 1; justify-content: flex-end; text-align: right; white-space: nowrap; line-height: 1.3; }
+    .outlook-card .oc-temp  { grid-column: 1; grid-row: 2; margin-top: .1rem !important; }
+    .outlook-card .oc-pop   { grid-column: 2; grid-row: 2; justify-self: end; margin-top: .1rem !important; }
+    .outlook-card .oc-desc  { grid-column: 1 / -1; grid-row: 3; line-height: 1.3; }
+    .outlook-card .oc-sugg  { grid-column: 1 / -1; grid-row: 4; line-height: 1.3; }
+
+    /* Smaller alert banner on phones leaves more room for the cards. */
+    .ticker { padding: 4px 10px; font-size: .8rem; line-height: 1.3; margin-bottom: .25rem !important; }
+
+    /* New-visitor hint: a slim strip pinned to the very top of the screen, so it never covers the
+       slide dots, the "Updated" line or the bottom of the cards. */
+    .zip-hint--mobile {
+      position: fixed; top: auto; bottom: calc(60px + env(safe-area-inset-bottom, 0px)); left: 8px; transform: none;
+      padding: 0 10px; font-size: .64rem; line-height: 18px; z-index: 600;
+    }
+    .zip-hint--mobile::after { display: none; }
+  }
+  @media (max-width: 420px) {
+    .outlook-card { padding: .4rem .6rem !important; }
+    .outlook-card .oc-sugg { font-size: .78rem; }
+    .glass.p-3:has(.outlook-card) { padding: .5rem !important; }
+  }
+  /* Narrow phones: the day name takes the top line and the moon phase moves beside the temperature,
+     so the two never run into each other. */
+  @media (max-width: 420px) {
+    .outlook-card .oc-label { grid-column: 1 / -1; grid-row: 1; }
+    .outlook-card .oc-temp  { grid-row: 2; }
+    .outlook-card .oc-phase { grid-column: 2; grid-row: 2; }
+    .outlook-card .oc-desc  { grid-column: 1; grid-row: 3; }
+    .outlook-card .oc-pop   { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
+    .outlook-card { padding-top: .3rem !important; padding-bottom: .3rem !important; }
+    .outlook-card .oc-sugg { line-height: 1.22; }
+    .outlook-card .oc-label { line-height: 1.2; }
+    .row.g-3:has(.outlook-card) { --bs-gutter-y: .3rem; }
   }
 </style>
