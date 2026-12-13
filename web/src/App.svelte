@@ -1,6 +1,7 @@
 <script>
   import { onMount, afterUpdate } from 'svelte';
   import bd2026raw from '../../bd_calendar_2026.json';
+  import bd2027raw from '../../bd_calendar_2027.json';
 
   // ── Constants ───────────────────────────────────────────────────────────────
   const OWM_KEY = import.meta.env.VITE_OWM_API_KEY || '';
@@ -35,7 +36,8 @@
     { id: 'kosmogrow',  label: 'KosmoGrow Advantage' },
   ];
 
-  const bdCalendar = bd2026raw['2026'] || {};
+  // Merge all available years so dates in either year resolve.
+  const bdCalendar = { ...(bd2026raw['2026'] || {}), ...(bd2027raw['2027'] || {}) };
 
   // ── State ──────────────────────────────────────────────────────────────────
   let zip = (typeof localStorage !== 'undefined' && localStorage.getItem(LS_ZIP_KEY)) || DEFAULT_ZIP;
