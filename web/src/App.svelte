@@ -787,11 +787,10 @@
 
 <div class="container-fluid py-2" id="app-root">
   <!-- Header -->
-  <div class="d-flex align-items-center justify-content-between mb-2 flex-shrink-0 flex-wrap gap-2">
-    <div>
+  <div class="d-flex align-items-center justify-content-between mb-2 flex-shrink-0 flex-wrap gap-2 app-header">
+    <div class="header-text">
       <h1 class="hero-title fw-bold mb-0">KosmoStream</h1>
-      <div class="small text-secondary">Cosmic-aligned planting stream</div>
-      {#if locationName}<div class="small text-secondary d-sm-none loc-line">📍 {locationName}</div>{/if}
+      <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span>{#if locationName}<span class="loc-inline d-sm-none"> · 📍 {locationName}</span>{/if}</div>
       {#if loc && loc.country && loc.country !== 'US'}<div class="small est-note">🕒 Calendar times are Eastern (EST).</div>{/if}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap">
@@ -877,7 +876,7 @@
                 </div>
                 <button class="btn btn-link p-0 legend-link" on:click={() => showLegend = true}>What do these mean?</button>
               </div>
-              <div class="text-end">
+              <div class="text-end suggestion-block">
                 <div class="metric-label">Suggestion</div>
                 <div class="fw-semibold" style="max-width:280px;">{currentSuggestion}</div>
               </div>
@@ -1223,6 +1222,7 @@
 
   #slides-wrapper {
     flex: 1; position: relative; overflow: hidden; min-height: 0;
+    max-height: 100dvh; /* never taller than the dynamic viewport */
   }
 
   .view-slide {
@@ -1384,4 +1384,43 @@
     font-size: .75rem; cursor: pointer; transition: background .2s;
   }
   .bd-page-btn:hover, .bd-page-btn:focus { background: rgba(255,255,255,.22); outline: none; }
+  /* ── Phones: compact layout so more of each slide fits on screen ─────────── */
+  @media (max-width: 576px) {
+    #app-root { padding-top: .35rem !important; padding-left: .5rem !important; padding-right: .5rem !important; }
+    .app-header { margin-bottom: .25rem !important; gap: .35rem !important; flex-wrap: nowrap !important; }
+    .header-text { min-width: 0; }
+    .hero-title { font-size: 1.45rem; line-height: 1.15; }
+    .header-sub { font-size: .74rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .loc-inline { color: #c7d3e3; }
+    .est-note { font-size: .72rem; }
+    .app-header .legend-btn, .app-header a.pill-btn { min-height: 36px; min-width: 36px; width: 36px; height: 36px; padding: 0; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; }
+    .view-slide { padding: .35rem .35rem .6rem; }
+    .section-title { font-size: .78rem; margin-bottom: .25rem; }
+    .glass { border-radius: 14px; }
+    .glass.p-4, .glass.p-3 { padding: .75rem !important; }
+    .card-dark.p-3 { padding: .6rem .7rem !important; }
+    .row.g-3 { --bs-gutter-y: .5rem; --bs-gutter-x: .5rem; }
+    .row.g-2 { --bs-gutter-y: .4rem; }
+    .mb-3 { margin-bottom: .6rem !important; }
+    .legend-link { min-height: 32px; padding: .15rem 0 !important; font-size: .8rem; }
+    .slide-dots { margin: -12px 0; }
+    .ticker { padding: 6px 10px; font-size: .85rem; }
+  }
+  @media (max-width: 420px) and (max-height: 800px) {
+    .view-slide .card-dark { line-height: 1.3; }
+    .view-slide .card-dark .mt-1 { margin-top: .15rem !important; }
+    .view-slide .badge-soft { padding: 2px 8px; }
+    .glass.p-3 { padding: .6rem !important; }
+    .card-dark.p-3 { padding: .5rem .65rem !important; }
+  }
+  @media (max-width: 420px) {
+    .metric-value { font-size: 1.55rem; line-height: 1.15; }
+    .metric-label { font-size: .68rem; }
+    .fs-5 { font-size: 1.1rem !important; }
+    .view-slide { font-size: .92rem; }
+    .suggestion-block { text-align: left !important; width: 100%; }
+    .suggestion-block .fw-semibold { max-width: none !important; }
+    :global(.bd-icon) { width: 24px; height: 24px; }
+    :global(.moon-icon) { width: 20px; height: 20px; }
+  }
 </style>
