@@ -4,6 +4,7 @@
   import bd2027raw from '../../bd_calendar_2027.json';
   import VCard from './VCard.svelte';
   import './cards.css';
+  import './card-accent.css';
 
   // ── Constants ───────────────────────────────────────────────────────────────
   const OWM_KEY = import.meta.env.VITE_OWM_API_KEY || '';
@@ -108,6 +109,16 @@
 
   // UI panels
   let showSettings = false;
+  // Card style: 'clean' (default: thin top line plus a subtle tint) or 'glow' (the earlier left stripe).
+  const LS_CARD_STYLE_KEY = 'ks_card_style';
+  function loadCardStyle() {
+    try { return localStorage.getItem(LS_CARD_STYLE_KEY) === 'glow' ? 'glow' : 'clean'; } catch (e) { return 'clean'; }
+  }
+  let cardStyle = loadCardStyle();
+  function setCardStyle(v) {
+    cardStyle = v === 'glow' ? 'glow' : 'clean';
+    try { localStorage.setItem(LS_CARD_STYLE_KEY, cardStyle); } catch (e) {}
+  }
   let expanded = {};   // cards opened to their full tip, keyed by slide and day
   let screenPickerSelected = new Set(SLIDE_META.map(s => s.id));
 
@@ -937,7 +948,7 @@
 <svelte:window on:keydown={onKeydown} />
 <audio bind:this={audioEl} preload="none" style="display:none"></audio>
 
-<div class="container-fluid py-2" id="app-root">
+<div class="container-fluid py-2" id="app-root" class:card-style-clean={cardStyle === 'clean'} class:card-style-glow={cardStyle === 'glow'}>
   <!-- Header -->
   <div class="d-flex align-items-center justify-content-between mb-2 flex-shrink-0 flex-wrap gap-2 app-header">
     <div class="header-text">
@@ -1267,6 +1278,20 @@
           <option value="imperial">Imperial (°F)</option>
         </select>
       </div>
+      <!-- Card style -->
+      <fieldset class="card-style-field mb-3">
+        <legend class="form-label small mb-1">Card style</legend>
+        <div class="card-style-seg">
+          <label class="card-style-opt" class:active={cardStyle === 'clean'}>
+            <input type="radio" name="cardStyle" value="clean" checked={cardStyle === 'clean'} on:change={() => setCardStyle('clean')} />
+            <span>Clean</span>
+          </label>
+          <label class="card-style-opt" class:active={cardStyle === 'glow'}>
+            <input type="radio" name="cardStyle" value="glow" checked={cardStyle === 'glow'} on:change={() => setCardStyle('glow')} />
+            <span>Glow</span>
+          </label>
+        </div>
+      </fieldset>
       <div class="form-check form-switch mb-2">
         <input class="form-check-input" type="checkbox" id="toggleKiosk" bind:checked={kioskMode} />
         <label class="form-check-label" for="toggleKiosk">Kiosk mode (fullscreen)</label>
@@ -1398,6 +1423,17 @@
     position: fixed; inset: 0; background: rgba(5,9,16,.9); z-index: 2000;
     display: flex; align-items: center; justify-content: center; padding: 1rem;
   }
+  .card-style-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .card-style-seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .card-style-opt {
+    flex: 1 1 0; position: relative; display: flex; align-items: center; justify-content: center;
+    min-height: 44px; border-radius: 9px; cursor: pointer; font-weight: 600; color: #c3cfde; margin: 0;
+  }
+  .card-style-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .card-style-opt.active { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+  .card-style-opt:hover { color: #fff; }
+  .card-style-opt:has(input:focus-visible) { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
+
   .screen-picker {
     max-width: 420px; width: 100%; background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 1rem;
