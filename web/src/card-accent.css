@@ -1,0 +1,31 @@
+/* Card style.
+   "Clean" (default, class card-style-clean on #app-root): a thin 3px line of the day colour along the top
+   edge (split into the two colours, left then right, on a day that changes type) plus a very subtle tint of
+   the day colour over the whole card. Neutral border, no glow, no shadow, no sheen.
+   "Glow" (class card-style-glow): the earlier look, a coloured stripe down the left edge. */
+
+#app-root.card-style-clean .vcard {
+  padding-left: var(--g3, 1rem);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: none;
+  /* subtle tint (7%) of the day colour; a day that changes type is tinted with its first colour on the
+     left half and its second on the right. The base is a touch darker so text keeps AA contrast. */
+  background-color: rgba(255,255,255,.03);
+  background-image: linear-gradient(to right,
+    color-mix(in srgb, var(--c1) 7%, transparent) 0 50%,
+    color-mix(in srgb, var(--c2) 7%, transparent) 50% 100%);
+}
+@media (min-width: 577px) {
+  #app-root.card-style-clean .vcard { padding-left: 1.25rem; }
+}
+
+/* 3px line along the top edge */
+#app-root.card-style-clean .vcard::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 3px; width: auto;
+  background: linear-gradient(to right, var(--c1) 0 50%, var(--c2) 50% 100%);
+}
+
+/* keep the small "·" and the rest/rain tags at AA contrast on the tinted card */
+#app-root.card-style-clean .vc-sep { color: #b6c3d5; }
+#app-root.card-style-clean .vc-tag--rest { --t: #bccbdc; }
+#app-root.card-style-clean .vc-tag--rain { --t: #9ad2ff; }
