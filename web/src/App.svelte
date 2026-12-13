@@ -8,6 +8,7 @@
   const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
   const DEFAULT_ZIP = '10001';
   const LS_ZIP_KEY   = 'kosmostream_zip';
+  const LS_LOC_KEY   = 'kosmostream_location';
   const LS_PREFS_KEY = 'ks_prefs';
   const LS_SCREENS_KEY = 'ks_screens';
 
@@ -26,6 +27,26 @@
     'Blend compost teas, biodynamic preps, and biochar for a Kosmophytotrophia trio: long-lived fertility, microbial housing, and rhythmic resonance in the root zone.',
   ];
 
+  const US_STATES = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
+  const US_STATE_NAMES = Object.fromEntries('alabama:AL,alaska:AK,arizona:AZ,arkansas:AR,california:CA,colorado:CO,connecticut:CT,delaware:DE,florida:FL,georgia:GA,hawaii:HI,idaho:ID,illinois:IL,indiana:IN,iowa:IA,kansas:KS,kentucky:KY,louisiana:LA,maine:ME,maryland:MD,massachusetts:MA,michigan:MI,minnesota:MN,mississippi:MS,missouri:MO,montana:MT,nebraska:NE,nevada:NV,new hampshire:NH,new jersey:NJ,new mexico:NM,new york:NY,north carolina:NC,north dakota:ND,ohio:OH,oklahoma:OK,oregon:OR,pennsylvania:PA,rhode island:RI,south carolina:SC,south dakota:SD,tennessee:TN,texas:TX,utah:UT,vermont:VT,virginia:VA,washington:WA,west virginia:WV,wisconsin:WI,wyoming:WY'.split(',').map(x => x.split(':')));
+  const COUNTRY_ALIASES = { 'USA': 'US', 'UNITED STATES': 'US', 'UNITED STATES OF AMERICA': 'US', 'UK': 'GB', 'UNITED KINGDOM': 'GB', 'ENGLAND': 'GB', 'FRANCE': 'FR', 'GERMANY': 'DE', 'CANADA': 'CA', 'MEXICO': 'MX', 'SPAIN': 'ES', 'ITALY': 'IT', 'AUSTRALIA': 'AU', 'NEW ZEALAND': 'NZ', 'IRELAND': 'IE', 'NETHERLANDS': 'NL', 'PORTUGAL': 'PT', 'BRAZIL': 'BR', 'INDIA': 'IN', 'JAPAN': 'JP', 'SWITZERLAND': 'CH', 'BELGIUM': 'BE', 'AUSTRIA': 'AT', 'SWEDEN': 'SE', 'NORWAY': 'NO' };
+
+  // Short phrases used when a day changes type partway through (e.g. "Fruit to Root").
+  const TYPE_PHRASE = {
+    fruit: 'fruiting tasks',
+    root: 'root work and transplanting',
+    leaf: 'leafy greens and foliar feeding',
+    flower: 'pollinator support and light pruning',
+  };
+
+  const LEGEND = [
+    { key: 'fruit',  title: 'Fruit days',  text: 'Best for crops we grow for their fruit or seed: tomatoes, peppers, squash, beans, corn and grains.' },
+    { key: 'root',   title: 'Root days',   text: 'Best for carrots, beets, potatoes and onions, plus transplanting, mulching and soil work.' },
+    { key: 'leaf',   title: 'Leaf days',   text: 'Best for lettuce, spinach, cabbage, kale and herbs, and for watering and leafy feeds.' },
+    { key: 'flower', title: 'Flower days', text: 'Best for flowers and for broccoli, cauliflower and artichokes. A lovely day for pollinator plantings.' },
+    { key: 'rest',   title: 'Rest days',   text: 'A pause in the rhythm. Skip sowing and planting; tidy up, weed, compost or simply rest.' },
+  ];
+
   const SLIDE_META = [
     { id: 'current',    label: 'Current Conditions' },
     { id: 'outlook-3',  label: 'Planting Outlook' },
@@ -40,10 +61,21 @@
   const bdCalendar = { ...(bd2026raw['2026'] || {}), ...(bd2027raw['2027'] || {}) };
 
   // ── State ──────────────────────────────────────────────────────────────────
-  let zip = (typeof localStorage !== 'undefined' && localStorage.getItem(LS_ZIP_KEY)) || DEFAULT_ZIP;
+  const hasLS = typeof localStorage !== 'undefined';
+  // Last good location: { query, name, country, lat, lon }. A failed lookup never replaces it.
+  let loc = readSavedLocation();
+  let zip = (loc && loc.query) || (hasLS && localStorage.getItem(LS_ZIP_KEY)) || DEFAULT_ZIP;
   let zipInput = zip;
-  let zipNeedsSetup = typeof localStorage !== 'undefined' && localStorage.getItem(LS_ZIP_KEY) === null;
-  let locationName = '';
+  let zipNeedsSetup = hasLS && loc === null && localStorage.getItem(LS_ZIP_KEY) === null;
+  let locationName = (loc && loc.name) || '';
+  let locError = '';
+  let locating = false;
+  let weatherNote = '';
+  let hasData = false;
+  let lastRows = [];
+  let lastRowsKey = '';
+  let unitsSaved = false;
+  let showLegend = false;
 
   let forecast = [];   // [{date, display_label, wx, bd, suggestion}]
   let space = null;
@@ -63,7 +95,7 @@
   let slidesStarted = false;
 
   // Settings
-  let units = 'metric';
+  let units = defaultUnits(loc && loc.country);
   let scrollSeconds = 12;
   let muted = false;
   let kioskMode = false;
@@ -104,6 +136,40 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
   function todayISO() { return localISODate(new Date()); }
+  function addDaysISO(iso, n) {
+    const d = new Date(iso + 'T00:00:00');
+    d.setDate(d.getDate() + n);
+    return localISODate(d);
+  }
+
+  function readSavedLocation() {
+    if (typeof localStorage === 'undefined') return null;
+    try {
+      const v = JSON.parse(localStorage.getItem(LS_LOC_KEY) || 'null');
+      if (v && Number.isFinite(v.lat) && Number.isFinite(v.lon)) return v;
+    } catch { /* ignore bad data */ }
+    return null;
+  }
+
+  // Imperial for the US (by location, or by browser language before a location is known); metric elsewhere.
+  function defaultUnits(country) {
+    if (country) return country === 'US' ? 'imperial' : 'metric';
+    const lang = typeof navigator !== 'undefined' ? (navigator.language || '') : '';
+    return /^en-US$/i.test(lang) ? 'imperial' : 'metric';
+  }
+
+  // A day's type can change partway through ("Fruit to Root"). One rule everywhere:
+  // the day is shown as its LATER type (icon, colour, cellar note); both types are named in the text.
+  function bdParts(type) {
+    return String(type || '').toLowerCase().split(/\s+to\s+/).map(x => x.trim()).filter(Boolean);
+  }
+  function bdMain(type) {
+    const p = bdParts(type);
+    return p.length ? p[p.length - 1] : '';
+  }
+  function bdIsRest(t) { return t === 'rest' || t === 'barren'; }
+  function bdHasRest(type) { return bdParts(type).some(bdIsRest); }
+  function cap(w) { return w ? w.charAt(0).toUpperCase() + w.slice(1) : ''; }
 
   function formatDate(v) {
     if (!v) return '';
@@ -216,23 +282,86 @@
   }
 
   // ── OWM ───────────────────────────────────────────────────────────────────
-  async function geocodeZip(z) {
-    const res = await fetch(`https://api.openweathermap.org/geo/1.0/zip?zip=${encodeURIComponent(z + ',US')}&appid=${OWM_KEY}`);
-    if (!res.ok) throw new Error(`Geocode failed: HTTP ${res.status}`);
+  const friendly = msg => Object.assign(new Error(msg), { friendly: true });
+
+  async function owmGet(url, notFoundMsg) {
+    let res;
+    try { res = await fetch(url); }
+    catch { throw friendly('We couldn’t reach the weather service. Check your connection and try again.'); }
+    if (res.status === 404) throw friendly(notFoundMsg);
+    if (res.status === 401 || res.status === 403) throw friendly('Location lookup is unavailable right now. Please try again later.');
+    if (res.status === 429) throw friendly('The weather service is busy. Please try again in a minute.');
+    if (!res.ok) throw friendly('The weather service had a hiccup. Please try again.');
     return res.json();
   }
 
-  async function fetchForecast(lat, lon) {
-    const res = await fetch(`https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${OWM_KEY}&units=metric`);
-    if (!res.ok) throw new Error(`Weather failed: HTTP ${res.status}`);
-    const data = await res.json();
-    return aggregateAllDays(data.list || []);
+  function placeQueries(input) {
+    const parts = input.split(',').map(x => x.trim()).filter(Boolean);
+    const city = parts[0];
+    const asCountry = x => COUNTRY_ALIASES[x.toUpperCase()] || x.toUpperCase();
+    const asState = x => US_STATE_NAMES[x.toLowerCase()] || (US_STATES.has(x.toUpperCase()) ? x.toUpperCase() : null);
+    if (parts.length === 1) return [city];
+    if (parts.length === 2) {
+      const out = [];
+      const st = asState(parts[1]);
+      if (st) out.push(city + ',' + st + ',US');
+      const cc = asCountry(parts[1]);
+      if (/^[A-Z]{2}$/.test(cc)) out.push(city + ',' + cc);
+      if (!out.length) out.push(city + ',' + parts[1]);
+      return out;
+    }
+    const country = asCountry(parts[parts.length - 1]);
+    const state = asState(parts[1]) || parts[1];
+    return [city + ',' + state + ',' + country, city + ',' + country];
   }
 
-  function aggregateAllDays(list) {
+  function makeLoc(query, name, state, country, lat, lon) {
+    const bits = [name || query];
+    if (country === 'US') { if (state) bits.push(state); }
+    else if (country) bits.push(country);
+    return { query, name: bits.join(', '), country: country || '', lat: Number(lat), lon: Number(lon) };
+  }
+
+  // Accepts a ZIP/postal code or "City, State, Country". Throws a friendly Error if it can't be found.
+  async function resolveLocation(raw) {
+    const q = (raw || '').trim().replace(/\s+/g, ' ');
+    const notFound = 'We couldn’t find that place. Try a ZIP code like 19344, or “City, State, Country” like Lyon, FR.';
+    if (!q) throw friendly('Type a ZIP code or a place like “Lyon, FR”.');
+    if (q.length > 80 || !/^[\p{L}\p{N}\s,.'’-]+$/u.test(q))
+      throw friendly('Please use letters and numbers only, like “Portland, OR, US” or a ZIP code such as 19344.');
+    if (!OWM_KEY) throw friendly('Location lookup is unavailable right now. Please try again later.');
+    const usZip = q.match(/^(\d{5})(?:-\d{4})?$/);
+    const postal = q.match(/^([A-Za-z0-9][A-Za-z0-9 -]{1,9}),\s*([A-Za-z]{2})$/);
+    if (usZip || (postal && /\d/.test(postal[1]))) {
+      const code = usZip ? usZip[1] + ',US' : postal[1].trim() + ',' + postal[2].toUpperCase();
+      const z = await owmGet('https://api.openweathermap.org/geo/1.0/zip?zip=' + encodeURIComponent(code) + '&appid=' + OWM_KEY, notFound);
+      if (!z || !Number.isFinite(z.lat) || !Number.isFinite(z.lon)) throw friendly(notFound);
+      return makeLoc(q, z.name, null, z.country, z.lat, z.lon);
+    }
+    if (/^\d+$/.test(q)) throw friendly('ZIP codes have 5 digits. For other countries add the country, like “75001, FR”, or type a city name.');
+    if (!/\p{L}/u.test(q)) throw friendly(notFound);
+    for (const query of placeQueries(q)) {
+      const arr = await owmGet('https://api.openweathermap.org/geo/1.0/direct?q=' + encodeURIComponent(query) + '&limit=1&appid=' + OWM_KEY, notFound);
+      if (Array.isArray(arr) && arr.length && Number.isFinite(arr[0].lat) && Number.isFinite(arr[0].lon)) {
+        const pl = arr[0];
+        return makeLoc(q, pl.name, pl.state, pl.country, pl.lat, pl.lon);
+      }
+    }
+    throw friendly(notFound);
+  }
+
+  async function fetchForecast(lat, lon) {
+    const data = await owmGet('https://api.openweathermap.org/data/2.5/forecast?lat=' + lat + '&lon=' + lon + '&appid=' + OWM_KEY + '&units=metric',
+      'Weather isn’t available for that spot right now.');
+    const tz = Number.isFinite(data?.city?.timezone) ? data.city.timezone : -new Date().getTimezoneOffset() * 60;
+    return aggregateAllDays(data.list || [], tz);
+  }
+
+  // Group the 3-hour slots into days at the forecast location (tzOffset seconds from UTC).
+  function aggregateAllDays(list, tzOffset) {
     const buckets = {};
     for (const item of list) {
-      const d = localISODate(new Date(item.dt * 1000));
+      const d = new Date((item.dt + tzOffset) * 1000).toISOString().slice(0, 10);
       if (!buckets[d]) buckets[d] = [];
       buckets[d].push(item);
     }
@@ -281,7 +410,8 @@
   // ── Business logic ─────────────────────────────────────────────────────────
   function buildSuggestion(bdEntry, wxEntry, spaceEntry) {
     if (!bdEntry) return 'No BD data yet.';
-    const bdType = (bdEntry.type || '').toLowerCase();
+    const parts = bdParts(bdEntry.type);
+    const bdType = parts[parts.length - 1] || '';
     const pop = wxEntry?.pop ?? 0, tempMax = wxEntry?.temp_max ?? null, kp = spaceEntry?.kp_now ?? null;
     const base = { fruit: 'Favour fruiting tasks; avoid deep root pruning.',
       root: 'Deep watering and transplant roots; keep foliage handling light.',
@@ -290,6 +420,14 @@
       rest: 'Rest/maintenance only; skip sowing/planting.',
       barren: 'Rest/maintenance only; skip sowing/planting.' };
     let tip = base[bdType] || 'Balance tasks to match the day.';
+    if (parts.length > 1) {
+      if (parts.some(bdIsRest)) {
+        tip = 'Part of this day is a rest period: keep to light maintenance and hold off on sowing and planting.';
+      } else {
+        const a = parts[0], b = parts[1];
+        tip = 'Shifts from ' + cap(a) + ' to ' + cap(b) + ' during the day: ' + (TYPE_PHRASE[a] || a) + ' early, ' + (TYPE_PHRASE[b] || b) + ' later.';
+      }
+    }
     const ov = [];
     if (pop >= 0.5) ov.push('Rain likely; defer watering and protect seedlings.');
     if (tempMax != null && tempMax >= 30) ov.push('Heat ahead; avoid midday transplants.');
@@ -303,6 +441,8 @@
     const bdType = (bdEntry?.type || '').toLowerCase();
     if (bdType === 'rest' || bdType === 'barren')
       result.push({ level: 'danger', text: 'BD rest/barren period — avoid sowing/planting.' });
+    else if (bdHasRest(bdType))
+      result.push({ level: 'danger', text: 'Part of today is a BD rest period — avoid sowing/planting then.' });
     if (wxEntry) {
       const pop = (wxEntry.pop || 0) * 100;
       if (pop >= 60) result.push({ level: 'warning', text: `High rain chance today (${Math.round(pop)}% POP).` });
@@ -317,7 +457,7 @@
   }
 
   function bdDotColor(type) {
-    const t = (type || '').toLowerCase();
+    const t = bdMain(type);
     if (t.includes('fruit'))  return '#ffb347';
     if (t.includes('root'))   return '#d48c2f';
     if (t.includes('leaf'))   return '#76c893';
@@ -327,7 +467,7 @@
 
   // ── Inline SVG icons ───────────────────────────────────────────────────────
   function bdIconSvg(type) {
-    const t = (type || '').toLowerCase();
+    const t = bdMain(type);
     if (t.includes('fruit'))
       return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="64" r="28" fill="none" stroke="#ffb347" stroke-width="7"/><path d="M50 22 C36 8 22 22 32 34" fill="none" stroke="#76c893" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 C64 8 78 22 68 34" fill="none" stroke="#76c893" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="20" x2="50" y2="40" stroke="#76c893" stroke-width="7" stroke-linecap="round"/></svg>`;
     if (t.includes('root'))
@@ -373,7 +513,7 @@
   };
 
   function vinterCellar(bdEntry) {
-    return CELLAR_MAP[(bdEntry?.type || '').toLowerCase()] || { label: 'Unclassified Day', color: '#9fb3c8', text: 'Observe and record; defer evaluations until BD type clarifies.' };
+    return CELLAR_MAP[bdMain(bdEntry?.type)] || { label: 'Unclassified Day', color: '#9fb3c8', text: 'Observe and record; defer evaluations until BD type clarifies.' };
   }
 
   function vinterMoon(bdEntry) {
@@ -404,46 +544,81 @@
   }
 
   function vinterNextHint(bdEntry, ranges) {
-    const t = (bdEntry?.type || '').toLowerCase();
+    const t = bdMain(bdEntry?.type);
     const better = ['fruit', 'flower'];
     if (!better.includes(t) && ranges?.length) {
-      const next = ranges.find(r => better.includes((r.type || '').toLowerCase()));
+      const next = ranges.find(r => better.includes(bdMain(r.type)));
       if (next) return `Next tasting window: ${next.type} day — ${next.display_range}.`;
     }
     return '';
   }
 
   // ── Main refresh ───────────────────────────────────────────────────────────
+  // Days always start at TODAY (by the device's local date). Weather is filled in where the
+  // forecast has it; otherwise the day still shows its calendar guidance.
   async function refresh() {
-    if (!OWM_KEY) { error = 'OWM API key not configured (set VITE_OWM_API_KEY).'; loading = false; return; }
-    loading = true; error = '';
+    if (!hasData) loading = true;
+    error = '';
     try {
-      const [geo, spaceData] = await Promise.all([geocodeZip(zip), fetchKp().catch(() => null)]);
-      locationName = geo.name || zip;
-      const dailyRows = await fetchForecast(geo.lat, geo.lon);
-      space = spaceData;
       const today = todayISO();
-      forecast = dailyRows.map(row => ({
-        ...row, display_label: dayLabel(row.date, today),
-        bd: lookupBD(row.date), suggestion: buildSuggestion(lookupBD(row.date), row.wx, spaceData),
-      }));
+      const kpPromise = fetchKp().catch(() => null);
+      let rows = [], note = '';
+      try {
+        if (!OWM_KEY) throw friendly('Weather isn’t available right now.');
+        if (!loc) {
+          const resolved = await resolveLocation(zip);
+          loc = resolved; locationName = resolved.name;
+          if (!unitsSaved) units = defaultUnits(resolved.country);
+          if (hasLS && !zipNeedsSetup) localStorage.setItem(LS_LOC_KEY, JSON.stringify(resolved));
+        }
+        rows = await fetchForecast(loc.lat, loc.lon);
+        lastRows = rows; lastRowsKey = loc.lat + ',' + loc.lon;
+      } catch (err) {
+        note = (err && err.friendly) ? err.message : 'Weather isn’t available right now.';
+        if (loc && lastRowsKey === loc.lat + ',' + loc.lon && lastRows.length) {
+          rows = lastRows; note = 'Couldn’t refresh the weather just now. Showing the last update.';
+        }
+      }
+      space = (await kpPromise) || space;
+      const byDate = {};
+      for (const r of rows) byDate[r.date] = r.wx;
+      forecast = Array.from({ length: 6 }, (_, i) => {
+        const date = addDaysISO(today, i);
+        const w = byDate[date] || null;
+        const b = lookupBD(date);
+        return { date, wx: w, display_label: dayLabel(date, today), bd: b, suggestion: buildSuggestion(b, w, space) };
+      });
+      weatherNote = note;
       bdRanges   = buildBdRanges(today, 30);
       moonPhases = buildMoonPhases(today, 12, 90);
       lastUpdated = new Date().toISOString();
+      hasData = true;
     } catch (err) {
-      error = `Unable to load data: ${err?.message || 'unknown error'}`;
+      error = 'Unable to load data: ' + (err?.message || 'unknown error');
     } finally {
       loading = false;
     }
   }
 
-  function applyZip() {
-    const z = zipInput.trim();
-    if (!z) return;
-    zip = z;
-    if (typeof localStorage !== 'undefined') localStorage.setItem(LS_ZIP_KEY, zip);
-    zipNeedsSetup = false;
-    refresh();
+  // Only a location that resolves is kept. A failed lookup shows a message and leaves the last good one alone.
+  async function applyZip() {
+    if (locating) return;
+    locError = '';
+    locating = true;
+    try {
+      const resolved = await resolveLocation(zipInput);
+      loc = resolved; zip = resolved.query; locationName = resolved.name; zipNeedsSetup = false;
+      if (!unitsSaved) units = defaultUnits(resolved.country);
+      if (hasLS) {
+        localStorage.setItem(LS_LOC_KEY, JSON.stringify(resolved));
+        localStorage.setItem(LS_ZIP_KEY, resolved.query);
+      }
+      await refresh();
+    } catch (err) {
+      locError = (err && err.friendly) ? err.message : 'Something went wrong looking that up. Please try again.';
+    } finally {
+      locating = false;
+    }
   }
 
   // ── Slide management ───────────────────────────────────────────────────────
@@ -489,7 +664,7 @@
   function loadPrefs() {
     if (typeof localStorage === 'undefined') return;
     const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || '{}');
-    if (p.units)         units = p.units;
+    if (p.units)       { units = p.units; unitsSaved = true; }
     if (p.scrollSeconds) scrollSeconds = p.scrollSeconds;
     if (p.muted != null) muted = p.muted;
     if (p.kiosk)         kioskMode = p.kiosk;
@@ -498,7 +673,7 @@
   function savePrefs() {
     const chosen = Array.from(screenPickerSelected);
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(LS_PREFS_KEY, JSON.stringify({ units, scrollSeconds, muted, kiosk: kioskMode }));
+      localStorage.setItem(LS_PREFS_KEY, JSON.stringify({ ...(unitsSaved ? { units } : {}), scrollSeconds, muted, kiosk: kioskMode }));
       localStorage.setItem(LS_SCREENS_KEY, JSON.stringify(chosen));
     }
     visibleSlideIds = chosen.length ? chosen : SLIDE_META.map(s => s.id);
@@ -570,7 +745,8 @@
   }
 
   function onKeydown(e) {
-    if (showSettings) return;
+    if (e.key === 'Escape' && showLegend) { showLegend = false; return; }
+    if (showSettings || showLegend) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); advanceSlide(); }
     if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); prevSlideNav(); }
   }
@@ -607,7 +783,7 @@
 </script>
 
 <svelte:window on:keydown={onKeydown} />
-<audio bind:this={audioEl} preload="auto" style="display:none"></audio>
+<audio bind:this={audioEl} preload="none" style="display:none"></audio>
 
 <div class="container-fluid py-2" id="app-root">
   <!-- Header -->
@@ -615,6 +791,8 @@
     <div>
       <h1 class="hero-title fw-bold mb-0">KosmoStream</h1>
       <div class="small text-secondary">Cosmic-aligned planting stream</div>
+      {#if locationName}<div class="small text-secondary d-sm-none loc-line">📍 {locationName}</div>{/if}
+      {#if loc && loc.country && loc.country !== 'US'}<div class="small est-note">🕒 Calendar times are Eastern (EST).</div>{/if}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap">
       {#if locationName}<span class="badge-soft d-none d-sm-inline">{locationName} · {todayISO()}</span>{/if}
@@ -624,19 +802,24 @@
           <span class="zip-hint">📍 Set your location</span>
         {/if}
         <span class="zip-label" aria-hidden="true">📍</span>
-        <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" bind:value={zipInput}
+        <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} type="text" inputmode="text" maxlength="80" placeholder="ZIP or City, Country" bind:value={zipInput}
           on:keydown={e => e.key === 'Enter' && applyZip()}
+          on:input={() => locError = ''}
           on:focus={() => zipNeedsSetup = false}
-          aria-label="ZIP code" />
-        <button class="btn btn-sm btn-outline-light pill-btn" on:click={applyZip}>Go</button>
+          autocomplete="postal-code"
+          aria-label="ZIP code, or city and country" />
+        <button class="btn btn-sm btn-outline-light pill-btn" on:click={applyZip} disabled={locating}>{locating ? '…' : 'Go'}</button>
+        {#if locError}<div class="loc-error loc-error--desktop" role="alert">{locError}</div>{/if}
       </div>
       <div class="d-none d-sm-flex gap-2 align-items-center">
         <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>Settings</button>
         <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:click|stopPropagation={handleMusicButton}
-          title={muted ? 'Unmute' : 'Mute'}>
+          title={muted ? 'Unmute' : 'Mute'} aria-label="Background music" aria-pressed={musicStarted && !muted}>
           {muted ? '🔇' : '🔊'}
         </button>
       </div>
+      <button class="btn btn-sm btn-outline-light pill-btn legend-btn" on:click={() => showLegend = true}
+        aria-label="What the day types mean" title="What the day types mean">?</button>
       <a class="btn btn-sm btn-outline-light pill-btn"
          href="https://kosmogrow.com/kosmostream-guide.html"
          target="_blank"
@@ -646,6 +829,8 @@
          style="display:inline-flex;align-items:center;justify-content:center;">📚</a>
     </div>
   </div>
+
+  {#if weatherNote && !loading}<div class="weather-note small flex-shrink-0 mb-1" role="status">☁ {weatherNote}</div>{/if}
 
   <!-- Alerts ticker -->
   {#if !loading && alerts.length && !alertsCollapsed}
@@ -690,6 +875,7 @@
                 <div class="text-secondary d-flex align-items-center gap-1">
                   {#if bd}{@html bdIconSvg(bd.type)}{@html moonIconSvg(bd.phase)}{bd.phase}{/if}
                 </div>
+                <button class="btn btn-link p-0 legend-link" on:click={() => showLegend = true}>What do these mean?</button>
               </div>
               <div class="text-end">
                 <div class="metric-label">Suggestion</div>
@@ -704,7 +890,7 @@
                     <div class="metric-value">{formatTemp(wx.temp_min, wx.temp_max)}</div>
                     <div class="muted">{wx.description}</div>
                     <div class="badge-soft mt-2">POP {formatPop(wx.pop)}</div>
-                  {:else}<div class="muted">No weather data yet.</div>{/if}
+                  {:else}<div class="muted">{weatherNote ? 'Weather isn’t available right now.' : 'Today’s forecast has wrapped up. Tomorrow is in the Planting Outlook.'}</div>{/if}
                 </div>
               </div>
               <div class="col-md-4">
@@ -729,6 +915,7 @@
                   {#if bd}
                     <div class="fw-semibold">{bd.activities}</div>
                     {#if bd.notes}<div class="muted">{bd.notes}</div>{/if}
+                    {#if loc && loc.country && loc.country !== 'US'}<div class="muted small mt-2">Calendar times are Eastern (EST).</div>{/if}
                   {:else}<div class="muted">No BD data yet.</div>{/if}
                 </div>
               </div>
@@ -749,10 +936,14 @@
                     </div>
                     <div class="d-flex align-items-center mt-1 gap-1">
                       {#if item.bd}{@html bdIconSvg(item.bd.type)}{/if}
-                      <span class="fs-5 fw-semibold">{formatTemp(item.wx.temp_min, item.wx.temp_max)}</span>
+                      <span class="fs-5 fw-semibold">{item.wx ? formatTemp(item.wx.temp_min, item.wx.temp_max) : '—'}</span>
                     </div>
-                    <div class="badge-soft mt-1">POP {formatPop(item.wx.pop)}</div>
-                    <div class="muted small">{item.wx.description}</div>
+                    {#if item.wx}
+                      <div class="badge-soft mt-1">POP {formatPop(item.wx.pop)}</div>
+                      <div class="muted small">{item.wx.description}</div>
+                    {:else}
+                      <div class="muted small">Weather isn’t available for this day yet.</div>
+                    {/if}
                     <div class="small text-secondary mt-1">{item.suggestion}</div>
                   </div>
                 </div>
@@ -775,8 +966,12 @@
                     <div class="muted small d-flex align-items-center gap-1">
                       {#if item.bd}{@html moonIconSvg(item.bd.phase)}{item.bd.phase}{/if}
                     </div>
-                    <div class="fs-6 fw-semibold">{formatTemp(item.wx.temp_min, item.wx.temp_max)}</div>
-                    <div class="badge-soft mt-1">POP {formatPop(item.wx.pop)}</div>
+                    {#if item.wx}
+                      <div class="fs-6 fw-semibold">{formatTemp(item.wx.temp_min, item.wx.temp_max)}</div>
+                      <div class="badge-soft mt-1">POP {formatPop(item.wx.pop)}</div>
+                    {:else}
+                      <div class="muted small">Weather isn’t available for this day yet.</div>
+                    {/if}
                     {#if item.bd}<div class="small mt-1">BD: {item.bd.type}</div>{/if}
                     <div class="small text-secondary mt-1">{item.suggestion}</div>
                   </div>
@@ -805,9 +1000,9 @@
                         </div>
                       {/each}
                     </div>
+                  {:else}
+                    <div class="text-secondary">Moon phase dates will appear here shortly.</div>
                   {/if}
-                  <div class="fw-bold mb-2">Sun &amp; Moon Rise/Set</div>
-                  <div class="text-secondary small">Rise/set times are not available in the web version — run the local server for astronomical calculations.</div>
                 </div>
               </div>
             </div>
@@ -840,11 +1035,12 @@
             {:else}
               <div class="text-secondary">No biodynamic periods available.</div>
             {/if}
+            <div class="text-secondary mt-2" style="font-size:.75rem;">Days that change partway through show their later type.{#if loc && loc.country && loc.country !== 'US'} Calendar times are Eastern (EST).{/if}</div>
           </div>
 
           {:else if slide.id === 'vinter'}
           <!-- ── Slide 6: Vinter's Outlook ────────────────────────────────── -->
-          {#if bd && (wx || space)}
+          {#if bd}
           {@const cellar = vinterCellar(bd)}
           <div class="section-title">Vinter's Outlook</div>
           <div class="glass p-3">
@@ -900,8 +1096,8 @@
   <!-- Slide dots (mobile only) -->
   {#if !loading && !error && visibleSlides.length > 0}
     <div class="slide-dots d-flex d-sm-none">
-      {#each visibleSlides as _, i}
-        <button class="slide-dot" class:active={i === slideIndex} on:click={() => goToSlide(i)} aria-label="Slide {i+1}"></button>
+      {#each visibleSlides as sl, i}
+        <button class="slide-dot" class:active={i === slideIndex} on:click={() => goToSlide(i)} aria-label="Slide {i+1}: {sl.label}" aria-current={i === slideIndex ? 'true' : undefined}></button>
       {/each}
     </div>
   {/if}
@@ -920,22 +1116,47 @@
       <span class="zip-hint zip-hint--mobile">📍 Set your location</span>
     {/if}
     <span class="zip-label" aria-hidden="true">📍</span>
-    <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} style="min-width:0; flex:1;" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code"
+    <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} style="min-width:0; flex:1;" type="text" inputmode="text" maxlength="80" placeholder="ZIP or City, Country"
       bind:value={zipInput}
       on:keydown={e => e.key === 'Enter' && applyZip()}
+      on:input={() => locError = ''}
       on:focus={() => zipNeedsSetup = false}
-      aria-label="ZIP code" />
-    <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip}>Go</button>
+      autocomplete="postal-code"
+      aria-label="ZIP code, or city and country" />
+    <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : 'Go'}</button>
   </div>
   {#if alerts.length && alertsCollapsed}
     <button class="btn btn-sm alert-chip pill-btn flex-shrink-0" on:click={() => alertsCollapsed = false}
       title={alerts[0].text}>⚠</button>
   {/if}
   <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click|stopPropagation={handleMusicButton}
-    title={muted ? 'Unmute' : 'Mute'}>
+    title={muted ? 'Unmute' : 'Mute'} aria-label="Background music" aria-pressed={musicStarted && !muted}>
     {muted ? '🔇' : '🔊'}
   </button>
+  {#if locError}<div class="loc-error loc-error--mobile" role="alert">{locError}</div>{/if}
 </div>
+
+<!-- ── Legend overlay ─────────────────────────────────────────────────────── -->
+{#if showLegend}
+  <div class="screen-overlay" role="presentation" on:click={() => showLegend = false}>
+    <div class="screen-picker legend-dialog" role="dialog" aria-modal="true" aria-labelledby="legend-title" tabindex="-1" on:click|stopPropagation on:keydown|stopPropagation>
+      <h5 class="fw-bold mb-1" id="legend-title">What the day types mean</h5>
+      <p class="small text-secondary mb-2">Each day of the biodynamic calendar suits a different kind of garden work.</p>
+      {#each LEGEND as item}
+        <div class="legend-row">
+          {@html bdIconSvg(item.key)}
+          <div>
+            <div class="fw-semibold">{item.title}</div>
+            <div class="small text-secondary">{item.text}</div>
+          </div>
+        </div>
+      {/each}
+      <p class="small text-secondary mt-2 mb-1"><strong>Days that change.</strong> Some days shift partway through, like “Fruit to Root”. We show the later type, and the tip mentions both.</p>
+      <p class="small text-secondary mb-2">Calendar times are Eastern Standard Time (EST). Treat it all as traditional guidance, and let your own soil and weather have the final say.</p>
+      <button class="btn btn-primary w-100" on:click={() => showLegend = false}>Got it</button>
+    </div>
+  </div>
+{/if}
 
 <!-- ── Settings overlay ───────────────────────────────────────────────────── -->
 {#if showSettings}
@@ -962,7 +1183,7 @@
       <!-- Units -->
       <div class="mb-2">
         <label class="form-label small">Units</label>
-        <select class="form-select form-select-sm" bind:value={units}>
+        <select class="form-select form-select-sm" bind:value={units} on:change={() => unitsSaved = true}>
           <option value="metric">Metric (°C)</option>
           <option value="imperial">Imperial (°F)</option>
         </select>
@@ -1015,7 +1236,8 @@
   @media (max-width: 576px) {
     .view-slide { padding: .75rem .5rem; }
     .slide-nav  { display: none; }
-    #app-root   { padding-bottom: 64px; }
+    /* !important: Bootstrap's py-2 would otherwise win, leaving the dots and footer hidden under the bottom bar */
+    #app-root   { padding-bottom: 64px !important; }
   }
 
   .slide-nav {
@@ -1050,7 +1272,7 @@
   .kp-cell { height: 10px; border-radius: 4px; background: rgba(255,255,255,.1); }
 
   .zip-input {
-    width: 6rem; padding: .3rem .6rem; border-radius: 8px;
+    width: 11rem; padding: .3rem .6rem; border-radius: 8px;
     border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
     color: #e9edf5; font-size: .9rem; min-height: 44px;
   }
@@ -1123,12 +1345,34 @@
     padding-right: env(safe-area-inset-right, 0);
   }
 
-  .slide-dots { justify-content: center; gap: 8px; padding: 4px 0; flex-shrink: 0; }
+  /* Dots look small (8px) but each button is a 44px tap target. Negative margins keep the row's footprint compact. */
+  .slide-dots { justify-content: center; gap: 0; padding: 0; margin: -10px 0; flex-shrink: 0; flex-wrap: wrap; position: relative; z-index: 3; }
   .slide-dot {
-    width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
-    background: rgba(255,255,255,.3); transition: background .2s, transform .2s; flex-shrink: 0;
+    position: relative; width: 44px; height: 44px; border: none; padding: 0; margin: 0; cursor: pointer;
+    background: transparent; flex-shrink: 0; -webkit-tap-highlight-color: transparent;
   }
-  .slide-dot.active { background: #e9edf5; transform: scale(1.3); }
+  .slide-dot::before {
+    content: ''; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s;
+  }
+  .slide-dot.active::before { background: #e9edf5; transform: scale(1.3); }
+  .slide-dot:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: -6px; border-radius: 10px; }
+
+  .legend-btn { min-width: 44px; font-weight: 700; }
+  .legend-link { color: #7ec8e3; font-size: .85rem; text-decoration: underline; padding: .5rem 0 !important; min-height: 44px; display: inline-flex; align-items: center; }
+  .legend-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; background: rgba(18,26,44,.98); }
+  .legend-row { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem 0; }
+  .legend-row :global(.bd-icon) { margin-top: 2px; }
+  .loc-line { margin-top: 2px; }
+  .est-note { color: #f1c27d; margin-top: 2px; }
+  .weather-note { color: #f1c27d; padding: 0 .25rem; }
+  .loc-error {
+    background: rgba(60,18,24,.98); color: #ffd4d9; border: 1px solid rgba(231,76,60,.7); border-radius: 12px;
+    font-size: .8rem; line-height: 1.35; padding: 8px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.45);
+    animation: hint-pop .2s ease-out; z-index: 600;
+  }
+  .loc-error--mobile { position: absolute; bottom: calc(100% + 8px); left: 8px; right: 8px; }
+  .loc-error--desktop { position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: 80vw; }
 
   .alert-chip {
     background: linear-gradient(90deg,#d7263d,#f19a3e); color: #fff;
