@@ -98,7 +98,12 @@
   $: currentSuggestion = buildSuggestion(bd, wx, space);
 
   // ── Helpers ────────────────────────────────────────────────────────────────
-  function todayISO() { return new Date().toISOString().slice(0, 10); }
+  // Local calendar date as YYYY-MM-DD (not UTC, which rolls over in the evening in the Americas).
+  function localISODate(d) {
+    const pad = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function todayISO() { return localISODate(new Date()); }
 
   function formatDate(v) {
     if (!v) return '';
@@ -158,7 +163,7 @@
     const start = new Date(todayStr + 'T00:00:00');
     for (let i = 0; i < daysAhead; i++) {
       const d = new Date(start); d.setDate(start.getDate() + i);
-      const e = bdCalendar[d.toISOString().slice(0, 10)];
+      const e = bdCalendar[localISODate(d)];
       if (e) rows.push(e);
     }
     if (!rows.length) return [];
@@ -195,7 +200,7 @@
     const start = new Date(todayStr + 'T00:00:00');
     for (let i = 0; i < daysAhead; i++) {
       const d = new Date(start); d.setDate(start.getDate() + i);
-      const e = bdCalendar[d.toISOString().slice(0, 10)];
+      const e = bdCalendar[localISODate(d)];
       if (!e) continue;
       const pl = (e.phase || '').toLowerCase();
       for (const [key, name] of Object.entries(wanted)) {
@@ -227,7 +232,7 @@
   function aggregateAllDays(list) {
     const buckets = {};
     for (const item of list) {
-      const d = new Date(item.dt * 1000).toISOString().slice(0, 10);
+      const d = localISODate(new Date(item.dt * 1000));
       if (!buckets[d]) buckets[d] = [];
       buckets[d].push(item);
     }
