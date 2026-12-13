@@ -13,6 +13,7 @@
   const LS_ZIP_KEY   = 'kosmostream_zip';
   const LS_LOC_KEY   = 'kosmostream_location';
   const LS_PREFS_KEY = 'ks_prefs';
+  const LS_UNITS_MANUAL_KEY = 'ks_units_manual';
   const LS_SCREENS_KEY = 'ks_screens';
 
   const TRACKS = [
@@ -70,6 +71,8 @@
   // ── State ──────────────────────────────────────────────────────────────────
   const hasLS = typeof localStorage !== 'undefined';
   // Last good location: { query, name, country, lat, lon }. A failed lookup never replaces it.
+  // Countries that use °F: the US and its territories, plus Liberia, Myanmar and the Bahamas.
+  const FAHRENHEIT_COUNTRIES = new Set(['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'UM', 'LR', 'MM', 'BS']);
   let loc = readSavedLocation();
   let zip = (loc && loc.query) || (hasLS && localStorage.getItem(LS_ZIP_KEY)) || DEFAULT_ZIP;
   let zipInput = zip;
@@ -81,7 +84,7 @@
   let hasData = false;
   let lastRows = [];
   let lastRowsKey = '';
-  let unitsSaved = false;
+  let unitsManual = false;   // true only after the user picked units in Settings (ks_units_manual)
   let showLegend = false;
 
   let forecast = [];   // [{date, display_label, wx, bd, suggestion}]
@@ -172,9 +175,9 @@
     return null;
   }
 
-  // Imperial for the US (by location, or by browser language before a location is known); metric elsewhere.
+  // Imperial for those countries (or by browser language before a location is known); metric everywhere else.
   function defaultUnits(country) {
-    if (country) return country === 'US' ? 'imperial' : 'metric';
+    if (country) return FAHRENHEIT_COUNTRIES.has(String(country).toUpperCase()) ? 'imperial' : 'metric';
     const lang = typeof navigator !== 'undefined' ? (navigator.language || '') : '';
     return /^en-US$/i.test(lang) ? 'imperial' : 'metric';
   }
@@ -704,7 +707,7 @@
         if (!loc) {
           const resolved = await resolveLocation(zip);
           loc = resolved; locationName = resolved.name;
-          if (!unitsSaved) units = defaultUnits(resolved.country);
+          if (!unitsManual) units = defaultUnits(resolved.country);
           if (hasLS && !zipNeedsSetup) localStorage.setItem(LS_LOC_KEY, JSON.stringify(resolved));
         }
         rows = await fetchForecast(loc.lat, loc.lon);
@@ -744,7 +747,7 @@
     try {
       const resolved = await resolveLocation(zipInput);
       loc = resolved; zip = resolved.query; locationName = resolved.name; zipNeedsSetup = false;
-      if (!unitsSaved) units = defaultUnits(resolved.country);
+      if (!unitsManual) units = defaultUnits(resolved.country);
       if (hasLS) {
         localStorage.setItem(LS_LOC_KEY, JSON.stringify(resolved));
         localStorage.setItem(LS_ZIP_KEY, resolved.query);
@@ -801,16 +804,28 @@
   function loadPrefs() {
     if (typeof localStorage === 'undefined') return;
     const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || '{}');
-    if (p.units)       { units = p.units; unitsSaved = true; }
+    // Only a choice the user made in Settings counts. Older versions saved a units value even when the
+    // user never picked one, so a saved value without the manual flag is ignored and the location decides.
+    let manual = null;
+    try { manual = localStorage.getItem(LS_UNITS_MANUAL_KEY); } catch (e) {}
+    if (manual && (manual === 'metric' || manual === 'imperial')) { units = manual; unitsManual = true; }
+    else if (p.units && !manual) { /* stale value from an older version: ignore */ }
     if (p.scrollSeconds) scrollSeconds = p.scrollSeconds;
     if (p.muted != null) muted = p.muted;
     if (p.kiosk)         kioskMode = p.kiosk;
   }
 
+  // The user picked units in Settings: remember that choice and keep it when the location changes.
+  function chooseUnits(v) {
+    units = v === 'metric' ? 'metric' : 'imperial';
+    unitsManual = true;
+    try { localStorage.setItem(LS_UNITS_MANUAL_KEY, units); } catch (e) {}
+  }
+
   function savePrefs() {
     const chosen = Array.from(screenPickerSelected);
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(LS_PREFS_KEY, JSON.stringify({ ...(unitsSaved ? { units } : {}), scrollSeconds, muted, kiosk: kioskMode }));
+      localStorage.setItem(LS_PREFS_KEY, JSON.stringify({ ...(unitsManual ? { units } : {}), scrollSeconds, muted, kiosk: kioskMode }));
       localStorage.setItem(LS_SCREENS_KEY, JSON.stringify(chosen));
     }
     visibleSlideIds = chosen.length ? chosen : SLIDE_META.map(s => s.id);
@@ -1273,7 +1288,7 @@
       <!-- Units -->
       <div class="mb-2">
         <label class="form-label small">Units</label>
-        <select class="form-select form-select-sm" bind:value={units} on:change={() => unitsSaved = true}>
+        <select class="form-select form-select-sm" bind:value={units} on:change={() => chooseUnits(units)}>
           <option value="metric">Metric (°C)</option>
           <option value="imperial">Imperial (°F)</option>
         </select>
