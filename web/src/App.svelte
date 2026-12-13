@@ -2,6 +2,8 @@
   import { onMount, afterUpdate } from 'svelte';
   import bd2026raw from '../../bd_calendar_2026.json';
   import bd2027raw from '../../bd_calendar_2027.json';
+  import VCard from './VCard.svelte';
+  import './cards.css';
 
   // ── Constants ───────────────────────────────────────────────────────────────
   const OWM_KEY = import.meta.env.VITE_OWM_API_KEY || '';
@@ -47,15 +49,19 @@
     { key: 'rest',   title: 'Rest days',   text: 'A pause in the rhythm. Skip sowing and planting; tidy up, weed, compost or simply rest.' },
   ];
 
+  // "short" is the name shown with the slide dots.
   const SLIDE_META = [
-    { id: 'current',    label: 'Current Conditions' },
-    { id: 'outlook-3',  label: 'Planting Outlook' },
-    { id: 'outlook-7',  label: 'Extended Planting Outlook' },
-    { id: 'almanac',    label: 'Enhanced Almanac' },
-    { id: 'bd-outlook', label: 'Biodynamic Outlook' },
-    { id: 'vinter',     label: "Vinter's Outlook" },
-    { id: 'kosmogrow',  label: 'KosmoGrow Advantage' },
+    { id: 'current',    label: 'Current Conditions',        short: 'Today' },
+    { id: 'outlook-3',  label: 'Planting Outlook',          short: 'Next 3 days' },
+    { id: 'outlook-7',  label: 'Extended Planting Outlook', short: 'Week ahead' },
+    { id: 'almanac',    label: 'Enhanced Almanac',          short: 'Moon almanac' },
+    { id: 'bd-outlook', label: 'Biodynamic Outlook',        short: 'Month ahead' },
+    { id: 'vinter',     label: "Vinter's Outlook",          short: 'Cellar' },
+    { id: 'kosmogrow',  label: 'KosmoGrow Advantage',       short: 'KosmoGrow' },
   ];
+
+  // One colour per day type (used for the card stripe, the type label, the icons and the legend).
+  const TYPE_COLOR = { fruit: '#ff7b7b', root: '#cf9461', leaf: '#62d394', flower: '#c4a4ff', rest: '#9fb2c8' };
 
   // Merge all available years so dates in either year resolve.
   const bdCalendar = { ...(bd2026raw['2026'] || {}), ...(bd2027raw['2027'] || {}) };
@@ -102,7 +108,7 @@
 
   // UI panels
   let showSettings = false;
-  let alertsCollapsed = false;
+  let expanded = {};   // cards opened to their full tip, keyed by slide and day
   let screenPickerSelected = new Set(SLIDE_META.map(s => s.id));
 
   // Window width for responsive BD pager
@@ -128,6 +134,8 @@
   $: wx = forecast[0]?.wx || null;
   $: alerts = buildAlerts(bd, wx, space);
   $: currentSuggestion = buildSuggestion(bd, wx, space);
+  $: cards = buildCards(forecast, space, units, alerts);
+  $: geo = geoInfo(space);
   // Tooltip and screen-reader label for the music button: "Mute" only while music is playing, otherwise "Unmute" (a tap starts or unmutes it).
   $: musicLabel = musicStarted && !muted ? 'Mute' : 'Unmute';
 
@@ -215,14 +223,23 @@
   }
 
   // ── BD calendar helpers ────────────────────────────────────────────────────
+  // The free app never shows clock times, so any time written into the calendar text is removed.
+  function cleanNote(text) {
+    if (!text || text === '-') return null;
+    const out = String(text)
+      .replace(/\s*\b(?:at|around|from|until|by)\s+\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?/gi, '')
+      .replace(/\b\d{1,2}:\d{2}(?:\s?[ap]\.?m\.?)?/gi, '')
+      .replace(/\s{2,}/g, ' ').replace(/\s+([;,.])/g, '$1').replace(/^[\s;,]+|[\s;,]+$/g, '');
+    return out || null;
+  }
   function lookupBD(isoDate) {
     const e = bdCalendar[isoDate];
     if (!e) return null;
     return {
       type: e.type || '',
       phase: e.phase || '',
-      activities: e.activities || '',
-      notes: (e.notes && e.notes !== '-') ? e.notes : null,
+      activities: cleanNote(e.activities) || '',
+      notes: cleanNote(e.notes),
     };
   }
 
@@ -427,12 +444,12 @@
         tip = 'Part of this day is a rest period: keep to light maintenance and hold off on sowing and planting.';
       } else {
         const a = parts[0], b = parts[1];
-        tip = 'Shifts from ' + cap(a) + ' to ' + cap(b) + ' during the day: ' + (TYPE_PHRASE[a] || a) + ' early, ' + (TYPE_PHRASE[b] || b) + ' later.';
+        tip = 'Moves from ' + cap(a) + ' to ' + cap(b) + ': ' + (TYPE_PHRASE[a] || a) + ' first, then ' + (TYPE_PHRASE[b] || b) + '.';
       }
     }
     const ov = [];
     if (pop >= 0.5) ov.push('Rain likely; defer watering and protect seedlings.');
-    if (tempMax != null && tempMax >= 30) ov.push('Heat ahead; avoid midday transplants.');
+    if (tempMax != null && tempMax >= 30) ov.push('Heat ahead; hold off on transplanting.');
     if (kp != null && kp >= 5) ov.push('Space weather active (Kp ≥5); expect energetic conditions.');
     if (ov.length) tip += ' ' + ov.join(' ');
     return tip;
@@ -442,15 +459,15 @@
     const result = [];
     const bdType = (bdEntry?.type || '').toLowerCase();
     if (bdType === 'rest' || bdType === 'barren')
-      result.push({ level: 'danger', text: 'BD rest/barren period — avoid sowing/planting.' });
+      result.push({ kind: 'rest', level: 'danger', text: 'BD rest/barren period — avoid sowing/planting.' });
     else if (bdHasRest(bdType))
-      result.push({ level: 'danger', text: 'Part of today is a BD rest period — avoid sowing/planting then.' });
+      result.push({ kind: 'rest', level: 'danger', text: 'Includes a BD rest period — avoid sowing/planting.' });
     if (wxEntry) {
       const pop = (wxEntry.pop || 0) * 100;
-      if (pop >= 60) result.push({ level: 'warning', text: `High rain chance today (${Math.round(pop)}% POP).` });
+      if (pop >= 60) result.push({ kind: 'rain', level: 'warning', text: `High rain chance today (${Math.round(pop)}%).` });
     }
     if (spaceEntry?.kp_now != null && spaceEntry.kp_now >= 5)
-      result.push({ level: 'warning', text: `Space weather alert: Kp ${spaceEntry.kp_now}.` });
+      result.push({ kind: 'space', level: 'warning', text: `Space weather alert: Kp ${spaceEntry.kp_now}.` });
     return result;
   }
 
@@ -460,26 +477,26 @@
 
   function bdDotColor(type) {
     const t = bdMain(type);
-    if (t.includes('fruit'))  return '#ffb347';
-    if (t.includes('root'))   return '#d48c2f';
-    if (t.includes('leaf'))   return '#76c893';
-    if (t.includes('flower')) return '#ffd166';
-    return '#b0b8c2';
+    if (t.includes('fruit'))  return '#ff7b7b';
+    if (t.includes('root'))   return '#cf9461';
+    if (t.includes('leaf'))   return '#62d394';
+    if (t.includes('flower')) return '#c4a4ff';
+    return '#9fb2c8';
   }
 
   // ── Inline SVG icons ───────────────────────────────────────────────────────
   function bdIconSvg(type) {
     const t = bdMain(type);
     if (t.includes('fruit'))
-      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="64" r="28" fill="none" stroke="#ffb347" stroke-width="7"/><path d="M50 22 C36 8 22 22 32 34" fill="none" stroke="#76c893" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 C64 8 78 22 68 34" fill="none" stroke="#76c893" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="20" x2="50" y2="40" stroke="#76c893" stroke-width="7" stroke-linecap="round"/></svg>`;
+      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="64" r="28" fill="none" stroke="#ff7b7b" stroke-width="7"/><path d="M50 22 C36 8 22 22 32 34" fill="none" stroke="#62d394" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22 C64 8 78 22 68 34" fill="none" stroke="#62d394" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="50" y1="20" x2="50" y2="40" stroke="#62d394" stroke-width="7" stroke-linecap="round"/></svg>`;
     if (t.includes('root'))
-      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50,78 32,36 68,36" fill="none" stroke="#d48c2f" stroke-width="7" stroke-linejoin="round"/><path d="M50 20 C38 10 26 18 34 30" fill="none" stroke="#76c893" stroke-width="7" stroke-linecap="round"/><path d="M50 20 C62 10 74 18 66 30" fill="none" stroke="#76c893" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="20" x2="50" y2="40" stroke="#76c893" stroke-width="7" stroke-linecap="round"/></svg>`;
+      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50,78 32,36 68,36" fill="none" stroke="#cf9461" stroke-width="7" stroke-linejoin="round"/><path d="M50 20 C38 10 26 18 34 30" fill="none" stroke="#62d394" stroke-width="7" stroke-linecap="round"/><path d="M50 20 C62 10 74 18 66 30" fill="none" stroke="#62d394" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="20" x2="50" y2="40" stroke="#62d394" stroke-width="7" stroke-linecap="round"/></svg>`;
     if (t.includes('leaf'))
-      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 12 Q14 54 44 88 Q86 54 50 12" fill="#1f6f4a" stroke="#76c893" stroke-width="6" stroke-linejoin="round"/><path d="M50 21 Q48.5 48 46.5 78" fill="none" stroke="#b8f2c8" stroke-width="5" stroke-linecap="round"/><path d="M46 79 Q44.5 88 42.5 96" fill="none" stroke="#76c893" stroke-width="5" stroke-linecap="round"/><path d="M49 42 C42 46 37 54 35 62" fill="none" stroke="#b8f2c8" stroke-width="4" stroke-linecap="round"/><path d="M48 47 C55 50 60 57 62 64" fill="none" stroke="#b8f2c8" stroke-width="4" stroke-linecap="round"/></svg>`;
+      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 12 Q14 54 44 88 Q86 54 50 12" fill="#1f6f4a" stroke="#62d394" stroke-width="6" stroke-linejoin="round"/><path d="M50 21 Q48.5 48 46.5 78" fill="none" stroke="#b8f2c8" stroke-width="5" stroke-linecap="round"/><path d="M46 79 Q44.5 88 42.5 96" fill="none" stroke="#62d394" stroke-width="5" stroke-linecap="round"/><path d="M49 42 C42 46 37 54 35 62" fill="none" stroke="#b8f2c8" stroke-width="4" stroke-linecap="round"/><path d="M48 47 C55 50 60 57 62 64" fill="none" stroke="#b8f2c8" stroke-width="4" stroke-linecap="round"/></svg>`;
     if (t.includes('flower'))
-      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="13" fill="#ffd166" stroke="#ffd166" stroke-width="3"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#ffd166" stroke-width="5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#ffd166" stroke-width="5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#ffd166" stroke-width="5" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#ffd166" stroke-width="5" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#ffd166" stroke-width="5" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#ffd166" stroke-width="5" transform="rotate(300 50 50)"/></svg>`;
+      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="13" fill="#c4a4ff" stroke="#c4a4ff" stroke-width="3"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#c4a4ff" stroke-width="5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#c4a4ff" stroke-width="5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#c4a4ff" stroke-width="5" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#c4a4ff" stroke-width="5" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#c4a4ff" stroke-width="5" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="18" fill="none" stroke="#c4a4ff" stroke-width="5" transform="rotate(300 50 50)"/></svg>`;
     if (t.includes('rest') || t.includes('barren'))
-      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="36" fill="none" stroke="#b0b8c2" stroke-width="7"/><line x1="30" y1="50" x2="70" y2="50" stroke="#b0b8c2" stroke-width="7" stroke-linecap="round"/></svg>`;
+      return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="36" fill="none" stroke="#9fb2c8" stroke-width="7"/><line x1="30" y1="50" x2="70" y2="50" stroke="#9fb2c8" stroke-width="7" stroke-linecap="round"/></svg>`;
     return `<svg class="bd-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="36" fill="none" stroke="#9fb3c8" stroke-width="7"/></svg>`;
   }
 
@@ -506,11 +523,11 @@
 
   // ── Vinter helpers ─────────────────────────────────────────────────────────
   const CELLAR_MAP = {
-    fruit:  { label: 'Fruit Day',   color: '#f39c12', text: 'Ideal for tastings, bottling & blending — expect aromatic lift and expressive fruit character.' },
-    flower: { label: 'Flower Day',  color: '#74b9ff', text: 'Wines open expressively. Excellent for aromatic evaluations and careful racking.' },
-    root:   { label: 'Root Day',    color: '#a8b6c8', text: 'Wines trend closed and earthy. Defer bottling, tastings, and aromatic work.' },
-    leaf:   { label: 'Leaf Day',    color: '#76c893', text: 'Wines may show green notes. Minimal cellar intervention recommended.' },
-    rest:   { label: 'Rest Day',    color: '#a8b6c8', text: 'Postpone all critical cellar operations — rack, bottle, or taste another day.' },
+    fruit:  { label: 'Fruit Day',   color: '#ff7b7b', text: 'Ideal for tastings, bottling & blending — expect aromatic lift and expressive fruit character.' },
+    flower: { label: 'Flower Day',  color: '#c4a4ff', text: 'Wines open expressively. Excellent for aromatic evaluations and careful racking.' },
+    root:   { label: 'Root Day',    color: '#cf9461', text: 'Wines trend closed and earthy. Defer bottling, tastings, and aromatic work.' },
+    leaf:   { label: 'Leaf Day',    color: '#62d394', text: 'Wines may show green notes. Minimal cellar intervention recommended.' },
+    rest:   { label: 'Rest Day',    color: '#9fb2c8', text: 'Postpone all critical cellar operations — rack, bottle, or taste another day.' },
     barren: { label: 'Barren Day',  color: '#e74c3c', text: 'Barren period: avoid tastings, bottling, and aromatic evaluations entirely.' },
   };
 
@@ -553,6 +570,112 @@
       if (next) return `Next tasting window: ${next.type} day — ${next.display_range}.`;
     }
     return '';
+  }
+
+  // ── Day cards (shared by Today, Planting Outlook and Extended Outlook) ────────
+  const NEUTRAL_COLOR = '#9fb3c8';
+  const SHORT_PHRASE = { fruit: 'fruiting crops', root: 'root work', leaf: 'leafy greens', flower: 'flowers and pollinators', rest: 'light upkeep' };
+  const ACTION = { fruit: 'Sow and tend fruiting crops', root: 'Transplant and water the roots', leaf: 'Sow and feed leafy greens', flower: 'Support pollinators, prune lightly', rest: 'Skip sowing and planting' };
+  const DO_TEXT = { fruit: 'tend fruiting crops', root: 'transplant, mulch, water deep', leaf: 'foliar feeds, sow greens', flower: 'pollinator plantings, light pruning', rest: 'tidy up, weed, compost' };
+  const DO_SHORT = { fruit: 'tend fruit crops', root: 'transplant', leaf: 'sow greens', flower: 'plant for pollinators', rest: 'tidy up' };
+  const AVOID_SHORT = { fruit: 'deep root pruning', root: 'bruising leaves', leaf: 'dry soil', flower: 'heavy pruning', rest: 'sowing' };
+  const AVOID_TEXT = { fruit: 'deep root pruning', root: 'rough handling of leaves', leaf: 'letting soil dry out', flower: 'heavy pruning', rest: 'sowing and planting' };
+
+  function typeKey(t) { t = String(t || '').toLowerCase().trim(); return t === 'barren' ? 'rest' : t; }
+  function typeParts(type) {
+    return bdParts(type).map(typeKey).filter(k => TYPE_COLOR[k]).map(k => ({ key: k, label: cap(k), color: TYPE_COLOR[k] }));
+  }
+  function condIcon(icon, desc) {
+    const map = { '01': '☀️', '02': '🌤️', '03': '⛅', '04': '☁️', '09': '🌧️', '10': '🌦️', '11': '⛈️', '13': '🌨️', '50': '🌫️' };
+    const c = String(icon || '').slice(0, 2);
+    if (map[c]) return map[c];
+    const d = String(desc || '').toLowerCase();
+    if (d.includes('thunder')) return '⛈️';
+    if (d.includes('rain') || d.includes('drizzle') || d.includes('shower')) return '🌧️';
+    if (d.includes('snow')) return '🌨️';
+    if (d.includes('cloud')) return '☁️';
+    if (d.includes('clear') || d.includes('sun')) return '☀️';
+    return '🌡️';
+  }
+  function shortDayName(date, idx) {
+    if (idx === 0) return 'Today';
+    if (idx === 1) return 'Tomorrow';
+    const d = new Date(date + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.getDate();
+  }
+
+  function buildCards(list, spaceEntry, u, alertList) {
+    return (list || []).map((item, idx) => {
+      const parts = typeParts(item.bd && item.bd.type);
+      const hasRest = parts.some(p => p.key === 'rest');
+      const w = item.wx;
+      const pop = w ? (Number(w.pop) || 0) : 0;
+      const hot = !!(w && w.temp_max != null && w.temp_max >= 30);
+
+      let action, doList, avoidList;
+      if (!parts.length) {
+        action = 'No calendar guidance for this day'; doList = ['check back soon']; avoidList = ['planning around it'];
+      } else if (parts.length === 1) {
+        const k = parts[0].key;
+        action = ACTION[k]; doList = [DO_TEXT[k]]; avoidList = [AVOID_TEXT[k]];
+      } else {
+        const a = parts[0].key, b = parts[1].key;
+        action = hasRest ? 'Light upkeep only; hold off on sowing and planting' : cap(SHORT_PHRASE[a]) + ', then ' + SHORT_PHRASE[b];
+        doList = [DO_SHORT[a] + ', then ' + DO_SHORT[b]];
+        avoidList = Array.from(new Set([AVOID_SHORT[a], AVOID_SHORT[b]]));
+      }
+      if (pop >= 0.5) { doList = [...doList, 'cover seedlings']; avoidList = [...avoidList, 'overwatering']; }
+      if (hot) avoidList = [...avoidList, 'transplanting in the heat'];
+
+      const tags = [];
+      if (idx === 0) {
+        for (const a of (alertList || [])) {
+          if (a.kind === 'rest') tags.push({ kind: 'rest', icon: '⏸️', text: parts.length > 1 ? 'Includes rest' : 'No sowing', title: a.text });
+          else if (a.kind === 'rain') tags.push({ kind: 'rain', icon: '🌧️', text: 'Rain likely', title: a.text });
+          else if (a.kind === 'space') tags.push({ kind: 'space', icon: '⚡', text: (spaceEntry && spaceEntry.kp_now >= 5) ? 'Space storm' : 'Space unsettled', title: a.text });
+        }
+      }
+
+      const phase = item.bd ? item.bd.phase : '';
+      return {
+        key: item.date,
+        dayName: shortDayName(item.date, idx),
+        parts,
+        typeLabel: parts.length === 1 ? parts[0].label + ' day' : '',
+        c1: parts.length ? parts[0].color : NEUTRAL_COLOR,
+        c2: parts.length ? parts[parts.length - 1].color : NEUTRAL_COLOR,
+        iconSvg: bdIconSvg(item.bd ? item.bd.type : ''),
+        moonSvg: phase ? moonIconSvg(phase) : '',
+        phase,
+        action,
+        doText: doList.join(', '),
+        avoidText: avoidList.join(', '),
+        tags,
+        wx: w ? { icon: condIcon(w.icon, w.description), temp: formatTemp(w.temp_min, w.temp_max, u), desc: w.description || '', rain: Math.round(pop * 100) } : null,
+        full: item.suggestion,
+        activities: item.bd ? item.bd.activities : '',
+        notes: item.bd ? item.bd.notes : null,
+      };
+    });
+  }
+
+  // Space weather as a plain word: below Kp 4 is Calm, 4 is Unsettled, 5 and up is Stormy.
+  function geoInfo(sp) {
+    const kp = sp && sp.kp_now != null ? sp.kp_now : null;
+    if (kp == null) return { word: 'No data', color: '#b6c3d5', action: 'Space weather is unavailable right now', kp: null, max: null };
+    const max = sp.kp_max != null ? sp.kp_max : kp;
+    if (kp >= 5) return { word: 'Stormy', color: '#ff8cba', action: 'Energetic day: go easy and keep plans flexible', kp, max };
+    if (kp >= 4) return { word: 'Unsettled', color: '#f2c94c', action: 'A little restless: keep plans flexible', kp, max };
+    return { word: 'Calm', color: '#5ed0d0', action: 'Quiet skies, nothing to plan around', kp, max };
+  }
+
+  function toggleCard(key) {
+    const opening = !expanded[key];
+    const next = { ...expanded };
+    if (opening) next[key] = true; else delete next[key];
+    expanded = next;
+    // keep the slide on screen while someone is reading
+    scheduleNext(opening ? Math.max(scrollIntervalMs, 45000) : scrollIntervalMs);
   }
 
   // ── Main refresh ───────────────────────────────────────────────────────────
@@ -630,6 +753,7 @@
   }
 
   function goToSlide(newIdx) {
+    expanded = {};
     clearTimeout(slideTimer); clearTimeout(bdPageTimer);
     const count = visibleSlides.length;
     if (!count) return;
@@ -819,7 +943,6 @@
     <div class="header-text">
       <h1 class="hero-title fw-bold mb-0">KosmoStream</h1>
       <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span>{#if locationName}<span class="loc-inline d-sm-none"> · 📍 {locationName}</span>{/if}</div>
-      {#if loc && loc.country && loc.country !== 'US'}<div class="small est-note">🕒 Calendar times are Eastern (EST).</div>{/if}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap">
       {#if locationName}<span class="badge-soft d-none d-sm-inline">{locationName} · {todayISO()}</span>{/if}
@@ -859,15 +982,6 @@
 
   {#if weatherNote && !loading}<div class="weather-note small flex-shrink-0 mb-1" role="status">☁ {weatherNote}</div>{/if}
 
-  <!-- Alerts ticker -->
-  {#if !loading && alerts.length && !alertsCollapsed}
-    <div class="ticker mb-2 flex-shrink-0 d-flex align-items-center justify-content-between">
-      <span>{#each alerts as a, i}{#if i > 0} &nbsp;·&nbsp; {/if}{a.text}{/each}</span>
-      <button class="btn-close btn-close-white ms-3 flex-shrink-0" style="font-size:.6rem; opacity:.8;"
-        on:click={() => alertsCollapsed = true} aria-label="Dismiss alert"></button>
-    </div>
-  {/if}
-
   <!-- Slides area -->
   {#if loading}
     <div class="d-flex align-items-center justify-content-center" style="flex:1;">
@@ -892,119 +1006,59 @@
         <section class="view-slide" class:active={i === slideIndex} class:fluid={FLUID_SLIDES.includes(slide.id)} data-slide={slide.id}>
 
           {#if slide.id === 'current'}
-          <!-- ── Slide 1: Current Conditions ───────────────────────────────── -->
-          <div class="section-title">Current Conditions</div>
-          <div class="glass p-4 today-glass">
-            <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2 today-top">
-              <div class="today-head">
-                <div class="metric-label">Today</div>
-                <div class="metric-value">{bd?.type || 'No BD data'}</div>
-                <div class="text-secondary d-flex align-items-center gap-1">
-                  {#if bd}{@html bdIconSvg(bd.type)}{@html moonIconSvg(bd.phase)}{bd.phase}{/if}
+          <!-- ── Slide 1: Today ─────────────────────────────────────────────── -->
+          <div class="section-row">
+            <div class="section-title">Today</div>
+            <button class="btn btn-link p-0 legend-link" on:click={() => showLegend = true}>What do these mean?</button>
+          </div>
+          <div class="glass p-3">
+            <div class="cards cards--today">
+              {#if cards[0]}
+                <VCard card={cards[0]} open={!!expanded['current']} uid="vc-current" on:toggle={() => toggleCard('current')} />
+              {:else}
+                <div class="vcard vcard--static"><div class="vc-action">No data for today yet</div></div>
+              {/if}
+              <div class="vcard vcard--geo" role="group" aria-label="Space weather">
+                <div class="vc-head">
+                  <span class="vc-icon geo-ic" aria-hidden="true">🌌</span>
+                  <span class="vc-day">Space weather</span><span class="vc-sep" aria-hidden="true">·</span>
+                  <span class="vc-type geo-word" style="color:{geo.color}">{geo.word}</span>
                 </div>
-                <button class="btn btn-link p-0 legend-link" on:click={() => showLegend = true}>What do these mean?</button>
-              </div>
-              <div class="text-end suggestion-block today-sugg">
-                <div class="metric-label">Suggestion</div>
-                <div class="fw-semibold" style="max-width:280px;">{currentSuggestion}</div>
-              </div>
-            </div>
-            <div class="row g-3">
-              <div class="col-md-4">
-                <div class="card-dark p-3 h-100 today-card tc-weather">
-                  <div class="metric-label">Weather</div>
-                  {#if wx}
-                    <div class="metric-value">{formatTemp(wx.temp_min, wx.temp_max)}</div>
-                    <div class="muted">{wx.description}</div>
-                    <div class="badge-soft mt-2 tc-pop">POP {formatPop(wx.pop)}</div>
-                  {:else}<div class="muted">{weatherNote ? 'Weather isn’t available right now.' : 'Today’s forecast has wrapped up. Tomorrow is in the Planting Outlook.'}</div>{/if}
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="card-dark p-3 h-100 today-card tc-geo">
-                  <div class="metric-label">Geomagnetic Activity</div>
-                  {#if space}
-                    <div class="metric-value">Kp {space.kp_now ?? 'n/a'}</div>
-                    <div class="muted tc-summary">{space.summary}</div>
-                    {#if space.kp_now != null}
-                      <div class="kp-bar mt-2">
-                        {#each Array.from({length:9},(_,i)=>i+1) as seg}
-                          <div class="kp-cell" style={seg <= Math.floor(space.kp_now) ? `background:${kpSegColor(seg)}` : ''}></div>
-                        {/each}
-                      </div>
-                    {/if}
-                  {:else}<div class="muted">No space data yet.</div>{/if}
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="card-dark p-3 h-100 today-card tc-notes">
-                  <div class="metric-label">BD Notes</div>
-                  {#if bd}
-                    <div class="fw-semibold">{bd.activities}</div>
-                    {#if bd.notes}<div class="muted">{bd.notes}</div>{/if}
-                    {#if loc && loc.country && loc.country !== 'US'}<div class="muted small mt-2">Calendar times are Eastern (EST).</div>{/if}
-                  {:else}<div class="muted">No BD data yet.</div>{/if}
+                <div class="vc-action">{geo.action}</div>
+                <div class="geo-kp">
+                  {#if space && space.kp_now != null}
+                    <div class="kp-bar" role="img" aria-label="Kp index {space.kp_now} of 9">
+                      {#each Array.from({length:9},(_,i)=>i+1) as seg}
+                        <div class="kp-cell" style={seg <= Math.floor(space.kp_now) ? 'background:' + kpSegColor(seg) : ''}></div>
+                      {/each}
+                    </div>
+                    <span class="geo-print">Kp {space.kp_now}</span>
+                  {/if}
                 </div>
               </div>
             </div>
           </div>
 
           {:else if slide.id === 'outlook-3'}
-          <!-- ── Slide 2: Planting Outlook (3-day) ────────────────────────── -->
-          <div class="section-title">Planting Outlook</div>
+          <!-- ── Slide 2: Next 3 days ──────────────────────────────────────── -->
+          <div class="section-row"><div class="section-title">Next 3 days</div></div>
           <div class="glass p-3">
-            <div class="row g-3">
-              {#each forecast.slice(0,3) as item}
-                <div class="col-md-4">
-                  <div class="card-dark p-3 h-100 outlook-card">
-                    <div class="fw-bold oc-label">{item.display_label}</div>
-                    <div class="muted small d-flex align-items-center gap-1 oc-phase">
-                      {#if item.bd}{@html moonIconSvg(item.bd.phase)}{item.bd.phase}{/if}
-                    </div>
-                    <div class="d-flex align-items-center mt-1 gap-1 oc-temp">
-                      {#if item.bd}{@html bdIconSvg(item.bd.type)}{/if}
-                      <span class="fs-5 fw-semibold">{item.wx ? formatTemp(item.wx.temp_min, item.wx.temp_max) : '—'}</span>
-                    </div>
-                    {#if item.wx}
-                      <div class="badge-soft mt-1 oc-pop">POP {formatPop(item.wx.pop)}</div>
-                      <div class="muted small oc-desc">{item.wx.description}</div>
-                    {:else}
-                      <div class="muted small oc-desc">Weather isn’t available for this day yet.</div>
-                    {/if}
-                    <div class="small text-secondary mt-1 oc-sugg">{item.suggestion}</div>
-                  </div>
-                </div>
+            <div class="cards cards--3">
+              {#each cards.slice(0,3) as c (c.key)}
+                <VCard card={c} open={!!expanded['o3-' + c.key]} uid={'vc-o3-' + c.key} on:toggle={() => toggleCard('o3-' + c.key)} />
               {/each}
             </div>
           </div>
 
           {:else if slide.id === 'outlook-7'}
-          <!-- ── Slide 3: Extended Outlook ────────────────────────────────── -->
-          <div class="section-title">Extended Planting Outlook</div>
+          <!-- ── Slide 3: Week ahead ───────────────────────────────────────── -->
+          <div class="section-row"><div class="section-title">Week ahead</div></div>
           <div class="glass p-3">
-            <div class="row g-3">
-              {#each forecast.slice(3,6) as item}
-                <div class="col-12 col-md-4">
-                  <div class="card-dark p-3 h-100 outlook-card ext-card">
-                    <div class="fw-bold d-flex align-items-center gap-1 oc-label">
-                      {#if item.bd}{@html bdIconSvg(item.bd.type)}{/if}
-                      <span>{item.display_label}</span>
-                    </div>
-                    <div class="muted small d-flex align-items-center gap-1 oc-phase">
-                      {#if item.bd}{@html moonIconSvg(item.bd.phase)}{item.bd.phase}{/if}
-                    </div>
-                    {#if item.wx}
-                      <div class="fs-6 fw-semibold oc-temp">{formatTemp(item.wx.temp_min, item.wx.temp_max)}</div>
-                      <div class="badge-soft mt-1 oc-pop">POP {formatPop(item.wx.pop)}</div>
-                    {:else}
-                      <div class="muted small oc-desc">Weather isn’t available for this day yet.</div>
-                    {/if}
-                    {#if item.bd}<div class="small mt-1 oc-bd">BD: {item.bd.type}</div>{/if}
-                    <div class="small text-secondary mt-1 oc-sugg">{item.suggestion}</div>
-                  </div>
-                </div>
+            <div class="cards cards--3">
+              {#each cards.slice(3,6) as c (c.key)}
+                <VCard card={c} open={!!expanded['o7-' + c.key]} uid={'vc-o7-' + c.key} on:toggle={() => toggleCard('o7-' + c.key)} />
               {:else}
-                <div class="col-12"><div class="muted">Extended forecast not available yet.</div></div>
+                <div class="muted">Extended forecast not available yet.</div>
               {/each}
             </div>
           </div>
@@ -1062,7 +1116,7 @@
             {:else}
               <div class="text-secondary">No biodynamic periods available.</div>
             {/if}
-            <div class="text-secondary mt-2" style="font-size:.75rem;">Days that change partway through show their later type.{#if loc && loc.country && loc.country !== 'US'} Calendar times are Eastern (EST).{/if}</div>
+            <div class="text-secondary mt-2" style="font-size:.75rem;">Days that change show their second type here.</div>
           </div>
 
           {:else if slide.id === 'vinter'}
@@ -1122,9 +1176,10 @@
 
   <!-- Slide dots (mobile only) -->
   {#if !loading && !error && visibleSlides.length > 0}
+    <div class="dots-caption d-sm-none" aria-live="polite"><b>{visibleSlides[slideIndex] ? visibleSlides[slideIndex].short : ''}</b>&nbsp;<span>·&nbsp;{slideIndex + 1} of {visibleSlides.length}</span></div>
     <div class="slide-dots d-flex d-sm-none">
       {#each visibleSlides as sl, i}
-        <button class="slide-dot" class:active={i === slideIndex} on:click={() => goToSlide(i)} aria-label="Slide {i+1}: {sl.label}" aria-current={i === slideIndex ? 'true' : undefined}></button>
+        <button class="slide-dot" class:active={i === slideIndex} on:click={() => goToSlide(i)} aria-label="Slide {i+1} of {visibleSlides.length}: {sl.short}" title={sl.short} aria-current={i === slideIndex ? 'true' : undefined}></button>
       {/each}
     </div>
   {/if}
@@ -1152,10 +1207,6 @@
       aria-label="ZIP code, or city and country" />
     <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : 'Go'}</button>
   </div>
-  {#if alerts.length && alertsCollapsed}
-    <button class="btn btn-sm alert-chip pill-btn flex-shrink-0" on:click={() => alertsCollapsed = false}
-      title={alerts[0].text}>⚠</button>
-  {/if}
   <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click|stopPropagation={handleMusicButton}
     title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
     {muted ? '🔇' : '🔊'}
@@ -1173,13 +1224,14 @@
         <div class="legend-row">
           {@html bdIconSvg(item.key)}
           <div>
-            <div class="fw-semibold">{item.title}</div>
+            <div class="fw-semibold" style="color:{TYPE_COLOR[item.key]}">{item.title}</div>
             <div class="small text-secondary">{item.text}</div>
           </div>
         </div>
       {/each}
-      <p class="small text-secondary mt-2 mb-1"><strong>Days that change.</strong> Some days shift partway through, like “Fruit to Root”. We show the later type, and the tip mentions both.</p>
-      <p class="small text-secondary mb-2">Calendar times are Eastern Standard Time (EST). Treat it all as traditional guidance, and let your own soil and weather have the final say.</p>
+      <p class="small text-secondary mt-2 mb-1"><strong>Days that change.</strong> Some days move from one type to another, like Root → Flower. Both types are shown in order, with their own colours.</p>
+      <p class="small text-secondary mt-2 mb-1"><strong>Reading a card.</strong> The coloured stripe and label show the day type. Tags such as No sowing, Rain likely or Space storm flag today’s alerts. Space weather reads Calm, Unsettled or Stormy. Tap a card to read its full tip.</p>
+      <p class="small text-secondary mb-2">Treat it all as traditional guidance, and let your own soil and weather have the final say.</p>
       <button class="btn btn-primary w-100" on:click={() => showLegend = false}>Got it</button>
     </div>
   </div>
@@ -1290,11 +1342,9 @@
   .hero-title  { letter-spacing: .04em; }
   .section-title { letter-spacing: .05em; text-transform: uppercase; font-size: .9rem; color: #9fb3c8; margin-bottom: .4rem; }
   .metric-label  { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: #9fb3c8; }
-  .metric-value  { font-size: 2rem; font-weight: 700; }
   .badge-soft    { background: rgba(255,255,255,.12); color: #c7d3e3; border-radius: 10px; padding: 4px 8px; font-size: .8rem; }
   .muted         { color: #a8b6c8; }
   .pill-btn      { border-radius: 999px; min-height: 44px; }
-  .ticker        { background: linear-gradient(90deg,#d7263d,#f19a3e); color:#fff; border-radius:12px; padding:10px 14px; font-weight:600; box-shadow:0 6px 16px rgba(0,0,0,.35); }
 
   .kp-bar  { display: grid; grid-template-columns: repeat(9,1fr); gap: 4px; margin-top: 6px; }
   .kp-cell { height: 10px; border-radius: 4px; background: rgba(255,255,255,.1); }
@@ -1384,6 +1434,10 @@
     border-radius: 50%; background: rgba(255,255,255,.3); transition: background .2s, transform .2s;
   }
   .slide-dot.active::before { background: #e9edf5; transform: scale(1.3); }
+  .dots-caption { text-align: center; flex-shrink: 0; font-size: .8rem; line-height: 1.2; color: #c3cfde; padding-top: .15rem; }
+  .dots-caption b { color: #fff; font-weight: 700; }
+  .section-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .section-row .section-title { margin: 0; }
   .slide-dot:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: -6px; border-radius: 10px; }
 
   .legend-btn { min-width: 44px; font-weight: 700; }
@@ -1391,8 +1445,6 @@
   .legend-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; background: rgba(18,26,44,.98); }
   .legend-row { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem 0; }
   .legend-row :global(.bd-icon) { margin-top: 2px; }
-  .loc-line { margin-top: 2px; }
-  .est-note { color: #f1c27d; margin-top: 2px; }
   .weather-note { color: #f1c27d; padding: 0 .25rem; }
   .loc-error {
     background: rgba(60,18,24,.98); color: #ffd4d9; border: 1px solid rgba(231,76,60,.7); border-radius: 12px;
@@ -1402,10 +1454,6 @@
   .loc-error--mobile { position: absolute; bottom: calc(100% + 8px); left: 8px; right: 8px; }
   .loc-error--desktop { position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: 80vw; }
 
-  .alert-chip {
-    background: linear-gradient(90deg,#d7263d,#f19a3e); color: #fff;
-    border: none; font-size: .9rem; padding: 0 8px;
-  }
   .bd-page-btn {
     background: rgba(255,255,255,.12); color: #c7d3e3;
     border: none; border-radius: 10px; padding: 4px 8px;
@@ -1420,7 +1468,6 @@
     .hero-title { font-size: 1.45rem; line-height: 1.15; }
     .header-sub { font-size: .74rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .loc-inline { color: #c7d3e3; }
-    .est-note { font-size: .72rem; }
     .app-header .legend-btn, .app-header a.pill-btn { min-height: 36px; min-width: 36px; width: 36px; height: 36px; padding: 0; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; }
     .view-slide { padding: .35rem .35rem .6rem; }
     .section-title { font-size: .78rem; margin-bottom: .25rem; }
@@ -1432,7 +1479,6 @@
     .mb-3 { margin-bottom: .6rem !important; }
     .legend-link { min-height: 32px; padding: .15rem 0 !important; font-size: .8rem; }
     .slide-dots { margin: -12px 0; }
-    .ticker { padding: 6px 10px; font-size: .85rem; }
   }
   @media (max-width: 420px) and (max-height: 800px) {
     .view-slide .card-dark { line-height: 1.3; }
@@ -1442,12 +1488,8 @@
     .card-dark.p-3 { padding: .5rem .65rem !important; }
   }
   @media (max-width: 420px) {
-    .metric-value { font-size: 1.55rem; line-height: 1.15; }
     .metric-label { font-size: .75rem; }
-    .fs-5 { font-size: 1.1rem !important; }
     .view-slide { font-size: .92rem; }
-    .suggestion-block { text-align: left !important; width: 100%; }
-    .suggestion-block .fw-semibold { max-width: none !important; }
     :global(.bd-icon) { width: 24px; height: 24px; }
     :global(.moon-icon) { width: 20px; height: 20px; }
   }
@@ -1497,6 +1539,7 @@
       --fs-head:    clamp(24px, calc(24px + (min(8vw, 3.6 * var(--vh)) - 24px) * var(--kf)), 32px);
       --fs-val:     clamp(20.8px, calc(20.8px + (min(6vw, 2.6 * var(--vh)) - 20.8px) * var(--kf)), 25.6px);
       --fs-temp:    clamp(16.8px, calc(16.8px + (min(5vw, 2.3 * var(--vh)) - 16.8px) * var(--kf)), 21px);
+      --fs-act:     clamp(15px, calc(15px + (min(4.3vw, 2.2 * var(--vh)) - 15px) * var(--kf)), 17.5px);
       --fs-body:    clamp(14px, calc(14px + (min(3.9vw, 2.05 * var(--vh)) - 14px) * var(--kf)), 16px);
       --fs-small:   clamp(13px, calc(13px + (min(3.5vw, 1.85 * var(--vh)) - 13px) * var(--kf)), 15px);
       --fs-label:   clamp(12px, calc(12px + (min(3.2vw, 1.6 * var(--vh)) - 12px) * var(--kf)), 13.5px);
@@ -1516,68 +1559,20 @@
     :global(#app-root[data-density="3"]) { --k: 0;  --kf: .3; }
     :global(#app-root[data-density="4"]) { --k: 0;  --kf: 0; }
 
-    /* header, alert banner, footer line */
+    /* header and footer line */
     .hero-title { font-size: var(--fs-hero); }
-    .ticker { padding: calc(4px + 3px * var(--k)) 10px; font-size: var(--fs-ban); line-height: 1.3; margin-bottom: var(--g5) !important; }
     .updated-line { font-size: var(--fs-label) !important; }
+    .dots-caption { font-size: var(--fs-label); padding-bottom: 2px; }
 
     /* slide frame: the slide is a column, and the panel fills whatever height is left */
     .view-slide.fluid { padding: var(--g5) clamp(.35rem, 1.6vw, .6rem) 0; font-size: var(--fs-body); line-height: var(--lh); }
     .view-slide.fluid.active { display: flex; flex-direction: column; }
     :global(#slides-wrapper.measuring) .view-slide.fluid { display: flex !important; flex-direction: column; visibility: hidden; }
-    .view-slide.fluid .section-title { flex: none; font-size: var(--fs-section); margin-bottom: var(--g5); }
+    .view-slide.fluid .section-row { flex: none; margin-bottom: var(--g5); }
+    .view-slide.fluid .section-title { font-size: var(--fs-section); margin-bottom: 0; }
     .view-slide.fluid .glass { flex: 1 0 auto; display: flex; flex-direction: column; padding: var(--g4) !important; border-radius: 16px; }
-    .view-slide.fluid .row.g-3 {
-      --bs-gutter-x: 0; --bs-gutter-y: 0; margin: 0; gap: var(--g1);
-      display: flex; flex-direction: column; flex-wrap: nowrap; flex: 1 0 auto;
-    }
-    .view-slide.fluid .row.g-3 > * { padding: 0; margin: 0; display: flex; flex-direction: column; flex: 1 0 auto; }
-    .view-slide.fluid .today-glass .row.g-3 > :nth-child(3) { flex-grow: .55; }
-    .view-slide.fluid .card-dark { flex: 1 1 auto; height: auto !important; padding: var(--g2) var(--g3) !important; line-height: var(--lh); }
-
-    /* shared type */
-    .view-slide.fluid .metric-label { font-size: var(--fs-label); letter-spacing: .05em; color: var(--label); }
-    .view-slide.fluid .metric-value { font-size: var(--fs-val); line-height: 1.15; }
-    .view-slide.fluid .today-head .metric-value { font-size: var(--fs-head); line-height: 1.1; }
-    .view-slide.fluid .small, .view-slide.fluid .oc-sugg, .view-slide.fluid .oc-desc, .view-slide.fluid .oc-phase { font-size: var(--fs-small); }
-    .view-slide.fluid .text-secondary { color: var(--tip) !important; }
-    .view-slide.fluid .badge-soft { font-size: var(--fs-label); padding: 1px 8px; color: #d3dded; }
     .view-slide.fluid .legend-link { font-size: var(--fs-small); min-height: calc(32px + 12px * var(--k)); padding: .15rem 0 !important; }
-    .view-slide.fluid :global(.bd-icon)   { width: clamp(24px, 6.4vw, 28px); height: clamp(24px, 6.4vw, 28px); }
-    .view-slide.fluid :global(.moon-icon) { width: clamp(20px, 5.4vw, 24px); height: clamp(20px, 5.4vw, 24px); }
-
-    /* Today */
-    .view-slide.fluid .today-top { flex: none; margin-bottom: var(--g1) !important; gap: var(--g6) !important; }
-    .view-slide.fluid .today-sugg { text-align: left !important; width: 100%; }
-    .view-slide.fluid .today-sugg .fw-semibold { max-width: none !important; }
-    .view-slide.fluid .today-head > * + * { margin-top: var(--g6); }
-    .view-slide.fluid .tc-weather, .view-slide.fluid .tc-geo {
-      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: center; align-content: center;
-    }
-    .view-slide.fluid .tc-notes { display: flex; flex-direction: column; justify-content: center; }
-    .view-slide.fluid .tc-weather .metric-label, .view-slide.fluid .tc-geo .metric-label { grid-column: 1 / -1; grid-row: 1; }
-    .view-slide.fluid .tc-weather .metric-value, .view-slide.fluid .tc-geo .metric-value { grid-column: 1; grid-row: 2 / span 2; white-space: nowrap; }
-    .view-slide.fluid .tc-weather .muted, .view-slide.fluid .tc-geo .tc-summary { grid-column: 2; grid-row: 2; }
-    .view-slide.fluid .tc-weather .tc-pop { grid-column: 2; grid-row: 3; justify-self: start; margin-top: var(--g6) !important; }
-    .view-slide.fluid .tc-geo .kp-bar { grid-column: 2; grid-row: 3; margin-top: var(--g6) !important; }
-    .view-slide.fluid .tc-weather > .muted:last-child { grid-column: 1 / -1; grid-row: 2; }
-
-    /* Planting Outlook and Extended Outlook: the same day card */
-    .view-slide.fluid .outlook-card {
-      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; row-gap: 0;
-      align-items: center; align-content: center;
-    }
-    .view-slide.fluid .outlook-card > * { margin-top: 0 !important; }
-    .view-slide.fluid .oc-label { grid-column: 1 / -1; grid-row: 1; font-weight: 700; line-height: 1.25; }
-    .view-slide.fluid .oc-temp  { grid-column: 1; grid-row: 2; font-size: var(--fs-temp); }
-    .view-slide.fluid .oc-temp .fs-5, .view-slide.fluid .oc-temp.fs-6 { font-size: var(--fs-temp) !important; }
-    .view-slide.fluid .oc-phase { grid-column: 2; grid-row: 2; justify-content: flex-end; text-align: right; white-space: nowrap; }
-    .view-slide.fluid .oc-desc  { grid-column: 1 / -1; grid-row: 3; }
-    .view-slide.fluid .oc-pop   { grid-column: 2; grid-row: 4; justify-self: end; margin-top: var(--g6) !important; }
-    .view-slide.fluid .oc-bd    { grid-column: 1; grid-row: 4; margin-top: var(--g6) !important; }
-    .view-slide.fluid .oc-sugg  { grid-column: 1 / -1; grid-row: 5; margin-top: var(--g6) !important; }
-    /* Planting Outlook has no "BD:" line, so its POP badge sits beside the weather text instead */
-    .view-slide.fluid .outlook-card:not(.ext-card) .oc-desc { grid-column: 1; grid-row: 3; }
-    .view-slide.fluid .outlook-card:not(.ext-card) .oc-pop  { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
+    .view-slide.fluid .geo-ic { font-size: clamp(22px, 6vw, 26px); line-height: 1; }
+    .view-slide.fluid .geo-print { font-size: var(--fs-label); }
   }
 </style>
