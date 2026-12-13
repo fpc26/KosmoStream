@@ -866,9 +866,9 @@
           {#if slide.id === 'current'}
           <!-- ── Slide 1: Current Conditions ───────────────────────────────── -->
           <div class="section-title">Current Conditions</div>
-          <div class="glass p-4">
-            <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
-              <div>
+          <div class="glass p-4 today-glass">
+            <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2 today-top">
+              <div class="today-head">
                 <div class="metric-label">Today</div>
                 <div class="metric-value">{bd?.type || 'No BD data'}</div>
                 <div class="text-secondary d-flex align-items-center gap-1">
@@ -876,28 +876,28 @@
                 </div>
                 <button class="btn btn-link p-0 legend-link" on:click={() => showLegend = true}>What do these mean?</button>
               </div>
-              <div class="text-end suggestion-block">
+              <div class="text-end suggestion-block today-sugg">
                 <div class="metric-label">Suggestion</div>
                 <div class="fw-semibold" style="max-width:280px;">{currentSuggestion}</div>
               </div>
             </div>
             <div class="row g-3">
               <div class="col-md-4">
-                <div class="card-dark p-3 h-100">
+                <div class="card-dark p-3 h-100 today-card tc-weather">
                   <div class="metric-label">Weather</div>
                   {#if wx}
                     <div class="metric-value">{formatTemp(wx.temp_min, wx.temp_max)}</div>
                     <div class="muted">{wx.description}</div>
-                    <div class="badge-soft mt-2">POP {formatPop(wx.pop)}</div>
+                    <div class="badge-soft mt-2 tc-pop">POP {formatPop(wx.pop)}</div>
                   {:else}<div class="muted">{weatherNote ? 'Weather isn’t available right now.' : 'Today’s forecast has wrapped up. Tomorrow is in the Planting Outlook.'}</div>{/if}
                 </div>
               </div>
               <div class="col-md-4">
-                <div class="card-dark p-3 h-100">
+                <div class="card-dark p-3 h-100 today-card tc-geo">
                   <div class="metric-label">Geomagnetic Activity</div>
                   {#if space}
                     <div class="metric-value">Kp {space.kp_now ?? 'n/a'}</div>
-                    <div class="muted">{space.summary}</div>
+                    <div class="muted tc-summary">{space.summary}</div>
                     {#if space.kp_now != null}
                       <div class="kp-bar mt-2">
                         {#each Array.from({length:9},(_,i)=>i+1) as seg}
@@ -909,7 +909,7 @@
                 </div>
               </div>
               <div class="col-md-4">
-                <div class="card-dark p-3 h-100">
+                <div class="card-dark p-3 h-100 today-card tc-notes">
                   <div class="metric-label">BD Notes</div>
                   {#if bd}
                     <div class="fw-semibold">{bd.activities}</div>
@@ -957,22 +957,22 @@
             <div class="row g-3">
               {#each forecast.slice(3,6) as item}
                 <div class="col-12 col-md-4">
-                  <div class="card-dark p-3 h-100">
-                    <div class="fw-bold d-flex align-items-center gap-1">
+                  <div class="card-dark p-3 h-100 outlook-card ext-card">
+                    <div class="fw-bold d-flex align-items-center gap-1 oc-label">
                       {#if item.bd}{@html bdIconSvg(item.bd.type)}{/if}
                       <span>{item.display_label}</span>
                     </div>
-                    <div class="muted small d-flex align-items-center gap-1">
+                    <div class="muted small d-flex align-items-center gap-1 oc-phase">
                       {#if item.bd}{@html moonIconSvg(item.bd.phase)}{item.bd.phase}{/if}
                     </div>
                     {#if item.wx}
-                      <div class="fs-6 fw-semibold">{formatTemp(item.wx.temp_min, item.wx.temp_max)}</div>
-                      <div class="badge-soft mt-1">POP {formatPop(item.wx.pop)}</div>
+                      <div class="fs-6 fw-semibold oc-temp">{formatTemp(item.wx.temp_min, item.wx.temp_max)}</div>
+                      <div class="badge-soft mt-1 oc-pop">POP {formatPop(item.wx.pop)}</div>
                     {:else}
-                      <div class="muted small">Weather isn’t available for this day yet.</div>
+                      <div class="muted small oc-desc">Weather isn’t available for this day yet.</div>
                     {/if}
-                    {#if item.bd}<div class="small mt-1">BD: {item.bd.type}</div>{/if}
-                    <div class="small text-secondary mt-1">{item.suggestion}</div>
+                    {#if item.bd}<div class="small mt-1 oc-bd">BD: {item.bd.type}</div>{/if}
+                    <div class="small text-secondary mt-1 oc-sugg">{item.suggestion}</div>
                   </div>
                 </div>
               {:else}
@@ -1468,5 +1468,49 @@
     .outlook-card .oc-sugg { line-height: 1.22; }
     .outlook-card .oc-label { line-height: 1.2; }
     .row.g-3:has(.outlook-card) { --bs-gutter-y: .3rem; }
+  }
+  /* ── Phone pass 3: one consistent phone design for Today, Planting Outlook and Extended Outlook ── */
+  @media (max-width: 576px) {
+    /* shared slide padding, with no leftover bottom padding */
+    .view-slide { padding: .35rem .35rem 0; }
+
+    /* shared card padding and spacing */
+    .glass.p-4, .glass.p-3, .glass.p-3:has(.outlook-card) { padding: .5rem !important; }
+    .card-dark.today-card, .card-dark.outlook-card { padding: .3rem .5rem !important; line-height: 1.3; }
+    .row.g-3, .row.g-3:has(.outlook-card) { --bs-gutter-y: .3rem; --bs-gutter-x: .3rem; }
+    .today-top { margin-bottom: .35rem !important; }
+
+    /* shared type scale: nothing below 12px */
+    .view-slide { font-size: .875rem; }
+    .metric-label { font-size: .75rem; }
+    .view-slide .small, .outlook-card .oc-sugg { font-size: .8125rem; }
+    .today-card .metric-value { font-size: 1.3rem; }
+    .today-head .metric-value { font-size: 1.5rem; }
+    .outlook-card .oc-temp, .outlook-card .oc-temp .fs-5, .outlook-card .fs-5 { font-size: 1.05rem !important; }
+    .badge-soft { font-size: .75rem; padding: 1px 8px; }
+    .legend-link { font-size: .8125rem; }
+
+    /* Today: weather and geomagnetic cards put their details beside the main value */
+    .today-sugg .fw-semibold { line-height: 1.3; }
+    .tc-weather, .tc-geo {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: center;
+    }
+    .tc-weather .metric-label, .tc-geo .metric-label { grid-column: 1 / -1; grid-row: 1; }
+    .tc-weather .metric-value, .tc-geo .metric-value { grid-column: 1; grid-row: 2 / span 2; white-space: nowrap; }
+    .tc-weather .muted, .tc-geo .tc-summary { grid-column: 2; grid-row: 2; }
+    .tc-weather .tc-pop { grid-column: 2; grid-row: 3; justify-self: start; margin-top: .15rem !important; }
+    .tc-geo .kp-bar { grid-column: 2; grid-row: 3; margin-top: .25rem !important; }
+    .tc-weather > .muted:last-child { grid-column: 1 / -1; grid-row: 2; }
+
+    /* Extended Outlook uses the same two-column day cards as the Planting Outlook */
+    .ext-card .oc-label { grid-column: 1 / -1; grid-row: 1; }
+    .ext-card .oc-temp  { grid-column: 1; grid-row: 2; }
+    .ext-card .oc-phase { grid-column: 2; grid-row: 2; }
+    .ext-card .oc-desc  { grid-column: 1; grid-row: 3; margin-top: 0 !important; }
+    .ext-card .oc-pop   { grid-column: 2; grid-row: 3; margin-top: 0 !important; }
+    .ext-card .oc-sugg  { grid-column: 1 / -1; grid-row: 4; }
+    .ext-card .oc-bd    { grid-column: 1; grid-row: 3; margin-top: 0 !important; }
+    .ext-card .oc-desc  { grid-column: 1; grid-row: 3; }
+    .ext-card:not(:has(.oc-pop)) .oc-bd { grid-column: 2; justify-self: end; }
   }
 </style>
