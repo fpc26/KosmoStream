@@ -968,7 +968,8 @@
   <div class="d-flex align-items-center justify-content-between mb-2 flex-shrink-0 flex-wrap gap-2 app-header">
     <div class="header-text">
       <h1 class="hero-title fw-bold mb-0">KosmoStream</h1>
-      <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span>{#if locationName}<span class="loc-inline d-sm-none"> · 📍 {locationName}</span>{/if}</div>
+      <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span></div>
+      {#if locationName}<div class="header-loc d-sm-none" title={locationName}><span aria-hidden="true">📍</span> {locationName}</div>{/if}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap">
       {#if locationName}<span class="badge-soft d-none d-sm-inline">{locationName} · {todayISO()}</span>{/if}
@@ -1515,10 +1516,12 @@
   @media (max-width: 576px) {
     #app-root { padding-top: .35rem !important; padding-left: .5rem !important; padding-right: .5rem !important; }
     .app-header { margin-bottom: .25rem !important; gap: .35rem !important; flex-wrap: nowrap !important; }
-    .header-text { min-width: 0; }
+    /* Text column takes only the space left of the buttons; the buttons stay side by side. */
+    .header-text { min-width: 0; flex: 1 1 0; }
+    .app-header > :not(.header-text) { flex: 0 0 auto; flex-wrap: nowrap !important; }
+    .header-loc { font-size: .74rem; line-height: 1.25; color: #c7d3e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-title { font-size: 1.45rem; line-height: 1.15; }
     .header-sub { font-size: .74rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .loc-inline { color: #c7d3e3; }
     .app-header .legend-btn, .app-header a.pill-btn { min-height: 36px; min-width: 36px; width: 36px; height: 36px; padding: 0; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; }
     .view-slide { padding: .35rem .35rem .6rem; }
     .section-title { font-size: .78rem; margin-bottom: .25rem; }
