@@ -1,0 +1,2924 @@
+{
+  "2027": {
+    "2027-01-01": {
+      "date": "2027-01-01",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-02": {
+      "date": "2027-01-02",
+      "phase": "Waning Crescent",
+      "sign": "Virgo to Libra (01:56)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-03": {
+      "date": "2027-01-03",
+      "phase": "Waning Crescent",
+      "sign": "Libra to Scorpio (20:44)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-04": {
+      "date": "2027-01-04",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-05": {
+      "date": "2027-01-05",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-06": {
+      "date": "2027-01-06",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio to Sagittarius (03:16)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-07": {
+      "date": "2027-01-07",
+      "phase": "New Moon",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 15:25"
+    },
+    "2027-01-08": {
+      "date": "2027-01-08",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius to Capricorn (21:26)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-09": {
+      "date": "2027-01-09",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-10": {
+      "date": "2027-01-10",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-01-11": {
+      "date": "2027-01-11",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn to Aquarius (01:36)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-12": {
+      "date": "2027-01-12",
+      "phase": "Waxing Crescent",
+      "sign": "Aquarius to Pisces (19:37)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-13": {
+      "date": "2027-01-13",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-14": {
+      "date": "2027-01-14",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-15": {
+      "date": "2027-01-15",
+      "phase": "First Quarter",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-16": {
+      "date": "2027-01-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces to Aries (02:35)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-17": {
+      "date": "2027-01-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Aries to Taurus (17:28)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-18": {
+      "date": "2027-01-18",
+      "phase": "Waxing Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-19": {
+      "date": "2027-01-19",
+      "phase": "Waxing Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-01-20": {
+      "date": "2027-01-20",
+      "phase": "Waxing Gibbous",
+      "sign": "Taurus to Gemini (05:56)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-01-21": {
+      "date": "2027-01-21",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-01-22": {
+      "date": "2027-01-22",
+      "phase": "Full Moon",
+      "sign": "Gemini to Cancer (06:55)",
+      "type": "Flower to Leaf",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 07:17"
+    },
+    "2027-01-23": {
+      "date": "2027-01-23",
+      "phase": "Waning Gibbous",
+      "sign": "Cancer to Leo (10:45)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-01-24": {
+      "date": "2027-01-24",
+      "phase": "Waning Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-25": {
+      "date": "2027-01-25",
+      "phase": "Waning Gibbous",
+      "sign": "Leo to Virgo (22:04)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-26": {
+      "date": "2027-01-26",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-01-27": {
+      "date": "2027-01-27",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-28": {
+      "date": "2027-01-28",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-29": {
+      "date": "2027-01-29",
+      "phase": "Last Quarter",
+      "sign": "Virgo to Libra (08:37)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-30": {
+      "date": "2027-01-30",
+      "phase": "Waning Crescent",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-01-31": {
+      "date": "2027-01-31",
+      "phase": "Waning Crescent",
+      "sign": "Libra to Scorpio (02:59)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-01": {
+      "date": "2027-02-01",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-02-02": {
+      "date": "2027-02-02",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio to Sagittarius (09:32)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-03": {
+      "date": "2027-02-03",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-04": {
+      "date": "2027-02-04",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-05": {
+      "date": "2027-02-05",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius to Capricorn (03:43)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-06": {
+      "date": "2027-02-06",
+      "phase": "New Moon",
+      "sign": "Capricorn",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 10:56"
+    },
+    "2027-02-07": {
+      "date": "2027-02-07",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn to Aquarius (07:34)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-08": {
+      "date": "2027-02-08",
+      "phase": "Waxing Crescent",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-09": {
+      "date": "2027-02-09",
+      "phase": "Waxing Crescent",
+      "sign": "Aquarius to Pisces (01:16)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-10": {
+      "date": "2027-02-10",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-11": {
+      "date": "2027-02-11",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-12": {
+      "date": "2027-02-12",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces to Aries (08:39)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-13": {
+      "date": "2027-02-13",
+      "phase": "Waxing Crescent",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-14": {
+      "date": "2027-02-14",
+      "phase": "First Quarter",
+      "sign": "Aries to Taurus (00:33)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-15": {
+      "date": "2027-02-15",
+      "phase": "Waxing Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-16": {
+      "date": "2027-02-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Taurus to Gemini (15:17)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-02-17": {
+      "date": "2027-02-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-02-18": {
+      "date": "2027-02-18",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini to Cancer (17:45)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-02-19": {
+      "date": "2027-02-19",
+      "phase": "Waxing Gibbous",
+      "sign": "Cancer to Leo (21:58)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-02-20": {
+      "date": "2027-02-20",
+      "phase": "Full Moon",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 18:24"
+    },
+    "2027-02-21": {
+      "date": "2027-02-21",
+      "phase": "Waning Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-22": {
+      "date": "2027-02-22",
+      "phase": "Waning Gibbous",
+      "sign": "Leo to Virgo (08:47)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-23": {
+      "date": "2027-02-23",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-02-24": {
+      "date": "2027-02-24",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-25": {
+      "date": "2027-02-25",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo to Libra (17:06)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-26": {
+      "date": "2027-02-26",
+      "phase": "Waning Gibbous",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-02-27": {
+      "date": "2027-02-27",
+      "phase": "Waning Gibbous",
+      "sign": "Libra to Scorpio (10:33)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-02-28": {
+      "date": "2027-02-28",
+      "phase": "Last Quarter",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-01": {
+      "date": "2027-03-01",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio to Sagittarius (16:35)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-02": {
+      "date": "2027-03-02",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-03": {
+      "date": "2027-03-03",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-04": {
+      "date": "2027-03-04",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius to Capricorn (10:46)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-03-05": {
+      "date": "2027-03-05",
+      "phase": "Waning Crescent",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-06": {
+      "date": "2027-03-06",
+      "phase": "Waning Crescent",
+      "sign": "Capricorn to Aquarius (14:30)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-07": {
+      "date": "2027-03-07",
+      "phase": "Waning Crescent",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-08": {
+      "date": "2027-03-08",
+      "phase": "New Moon",
+      "sign": "Aquarius to Pisces (07:47)",
+      "type": "Flower to Leaf",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 04:30"
+    },
+    "2027-03-09": {
+      "date": "2027-03-09",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-10": {
+      "date": "2027-03-10",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-11": {
+      "date": "2027-03-11",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces to Aries (14:09)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-03-12": {
+      "date": "2027-03-12",
+      "phase": "Waxing Crescent",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-13": {
+      "date": "2027-03-13",
+      "phase": "Waxing Crescent",
+      "sign": "Aries to Taurus (06:00)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-03-14": {
+      "date": "2027-03-14",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-15": {
+      "date": "2027-03-15",
+      "phase": "First Quarter",
+      "sign": "Taurus to Gemini (21:53)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-16": {
+      "date": "2027-03-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-17": {
+      "date": "2027-03-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-03-18": {
+      "date": "2027-03-18",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini to Cancer (02:01)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-03-19": {
+      "date": "2027-03-19",
+      "phase": "Waxing Gibbous",
+      "sign": "Cancer to Leo (07:09)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-03-20": {
+      "date": "2027-03-20",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-03-21": {
+      "date": "2027-03-21",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo to Virgo (19:03)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-03-22": {
+      "date": "2027-03-22",
+      "phase": "Full Moon",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 05:44"
+    },
+    "2027-03-23": {
+      "date": "2027-03-23",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-03-24": {
+      "date": "2027-03-24",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-25": {
+      "date": "2027-03-25",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo to Libra (02:40)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-26": {
+      "date": "2027-03-26",
+      "phase": "Waning Gibbous",
+      "sign": "Libra to Scorpio (19:18)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-27": {
+      "date": "2027-03-27",
+      "phase": "Waning Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-28": {
+      "date": "2027-03-28",
+      "phase": "Waning Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-29": {
+      "date": "2027-03-29",
+      "phase": "Last Quarter",
+      "sign": "Scorpio to Sagittarius (00:33)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-30": {
+      "date": "2027-03-30",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-03-31": {
+      "date": "2027-03-31",
+      "phase": "Waning Crescent",
+      "sign": "Sagittarius to Capricorn (18:35)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-01": {
+      "date": "2027-04-01",
+      "phase": "Waning Crescent",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-02": {
+      "date": "2027-04-02",
+      "phase": "Waning Crescent",
+      "sign": "Capricorn to Aquarius (22:29)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-03": {
+      "date": "2027-04-03",
+      "phase": "Waning Crescent",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-04": {
+      "date": "2027-04-04",
+      "phase": "Waning Crescent",
+      "sign": "Aquarius to Pisces (15:42)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-05": {
+      "date": "2027-04-05",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-06": {
+      "date": "2027-04-06",
+      "phase": "New Moon",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 18:51"
+    },
+    "2027-04-07": {
+      "date": "2027-04-07",
+      "phase": "Waxing Crescent",
+      "sign": "Pisces to Aries (20:59)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-08": {
+      "date": "2027-04-08",
+      "phase": "Waxing Crescent",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-09": {
+      "date": "2027-04-09",
+      "phase": "Waxing Crescent",
+      "sign": "Aries to Taurus (12:02)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-04-10": {
+      "date": "2027-04-10",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-11": {
+      "date": "2027-04-11",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-12": {
+      "date": "2027-04-12",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus to Gemini (03:14)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-13": {
+      "date": "2027-04-13",
+      "phase": "First Quarter",
+      "sign": "Gemini",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-04-14": {
+      "date": "2027-04-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Gemini to Cancer (07:54)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-15": {
+      "date": "2027-04-15",
+      "phase": "Waxing Gibbous",
+      "sign": "Cancer to Leo (13:43)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-04-16": {
+      "date": "2027-04-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-17": {
+      "date": "2027-04-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-04-18": {
+      "date": "2027-04-18",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo to Virgo (03:12)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-04-19": {
+      "date": "2027-04-19",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-04-20": {
+      "date": "2027-04-20",
+      "phase": "Full Moon",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 17:27"
+    },
+    "2027-04-21": {
+      "date": "2027-04-21",
+      "phase": "Waning Gibbous",
+      "sign": "Virgo to Libra (11:45)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-04-22": {
+      "date": "2027-04-22",
+      "phase": "Waning Gibbous",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-23": {
+      "date": "2027-04-23",
+      "phase": "Waning Gibbous",
+      "sign": "Libra to Scorpio (04:10)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-24": {
+      "date": "2027-04-24",
+      "phase": "Waning Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-25": {
+      "date": "2027-04-25",
+      "phase": "Waning Gibbous",
+      "sign": "Scorpio to Sagittarius (08:52)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-26": {
+      "date": "2027-04-26",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-27": {
+      "date": "2027-04-27",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-28": {
+      "date": "2027-04-28",
+      "phase": "Last Quarter",
+      "sign": "Sagittarius to Capricorn (02:40)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-29": {
+      "date": "2027-04-29",
+      "phase": "Waning Crescent",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-04-30": {
+      "date": "2027-04-30",
+      "phase": "Waning Crescent",
+      "sign": "Capricorn to Aquarius (06:54)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-05-01": {
+      "date": "2027-05-01",
+      "phase": "Waning Crescent",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-02": {
+      "date": "2027-05-02",
+      "phase": "Waning Crescent",
+      "sign": "Aquarius to Pisces (00:30)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-03": {
+      "date": "2027-05-03",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-04": {
+      "date": "2027-05-04",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-05": {
+      "date": "2027-05-05",
+      "phase": "Waning Crescent",
+      "sign": "Pisces to Aries (05:40)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-06": {
+      "date": "2027-05-06",
+      "phase": "New Moon",
+      "sign": "Aries to Taurus (20:01)",
+      "type": "Fruit to Root",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 05:59"
+    },
+    "2027-05-07": {
+      "date": "2027-05-07",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-08": {
+      "date": "2027-05-08",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-09": {
+      "date": "2027-05-09",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus to Gemini (09:39)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-05-10": {
+      "date": "2027-05-10",
+      "phase": "Waxing Crescent",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-11": {
+      "date": "2027-05-11",
+      "phase": "Waxing Crescent",
+      "sign": "Gemini to Cancer (13:22)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-05-12": {
+      "date": "2027-05-12",
+      "phase": "First Quarter",
+      "sign": "Cancer to Leo (19:04)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-05-13": {
+      "date": "2027-05-13",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-14": {
+      "date": "2027-05-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-15": {
+      "date": "2027-05-15",
+      "phase": "Waxing Gibbous",
+      "sign": "Leo to Virgo (09:14)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-16": {
+      "date": "2027-05-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-17": {
+      "date": "2027-05-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-05-18": {
+      "date": "2027-05-18",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo to Libra (19:15)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-05-19": {
+      "date": "2027-05-19",
+      "phase": "Waxing Gibbous",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-05-20": {
+      "date": "2027-05-20",
+      "phase": "Full Moon",
+      "sign": "Libra to Scorpio (12:01)",
+      "type": "Rest",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 05:59"
+    },
+    "2027-05-21": {
+      "date": "2027-05-21",
+      "phase": "Waning Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-22": {
+      "date": "2027-05-22",
+      "phase": "Waning Gibbous",
+      "sign": "Scorpio to Sagittarius (16:43)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-23": {
+      "date": "2027-05-23",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-24": {
+      "date": "2027-05-24",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-25": {
+      "date": "2027-05-25",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius to Capricorn (10:21)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-05-26": {
+      "date": "2027-05-26",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-05-27": {
+      "date": "2027-05-27",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn to Aquarius (14:54)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-28": {
+      "date": "2027-05-28",
+      "phase": "Last Quarter",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-29": {
+      "date": "2027-05-29",
+      "phase": "Waning Crescent",
+      "sign": "Aquarius to Pisces (09:06)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-30": {
+      "date": "2027-05-30",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-05-31": {
+      "date": "2027-05-31",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-01": {
+      "date": "2027-06-01",
+      "phase": "Waning Crescent",
+      "sign": "Pisces to Aries (15:22)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-02": {
+      "date": "2027-06-02",
+      "phase": "Waning Crescent",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-03": {
+      "date": "2027-06-03",
+      "phase": "Waning Crescent",
+      "sign": "Aries to Taurus (05:43)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-04": {
+      "date": "2027-06-04",
+      "phase": "New Moon",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 14:40"
+    },
+    "2027-06-05": {
+      "date": "2027-06-05",
+      "phase": "Waxing Crescent",
+      "sign": "Taurus to Gemini (18:16)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-06": {
+      "date": "2027-06-06",
+      "phase": "Waxing Crescent",
+      "sign": "Gemini",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-06-07": {
+      "date": "2027-06-07",
+      "phase": "Waxing Crescent",
+      "sign": "Gemini to Cancer (20:29)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-06-08": {
+      "date": "2027-06-08",
+      "phase": "Waxing Crescent",
+      "sign": "Cancer",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-09": {
+      "date": "2027-06-09",
+      "phase": "Waxing Crescent",
+      "sign": "Cancer to Leo (01:22)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-10": {
+      "date": "2027-06-10",
+      "phase": "Waxing Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-11": {
+      "date": "2027-06-11",
+      "phase": "First Quarter",
+      "sign": "Leo to Virgo (14:39)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-12": {
+      "date": "2027-06-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-13": {
+      "date": "2027-06-13",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-06-14": {
+      "date": "2027-06-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-06-15": {
+      "date": "2027-06-15",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo to Libra (01:13)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-06-16": {
+      "date": "2027-06-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Libra to Scorpio (18:31)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-06-17": {
+      "date": "2027-06-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-06-18": {
+      "date": "2027-06-18",
+      "phase": "Full Moon",
+      "sign": "Scorpio to Sagittarius (23:36)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 19:45"
+    },
+    "2027-06-19": {
+      "date": "2027-06-19",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-20": {
+      "date": "2027-06-20",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-21": {
+      "date": "2027-06-21",
+      "phase": "Waning Gibbous",
+      "sign": "Sagittarius to Capricorn (17:17)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-22": {
+      "date": "2027-06-22",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-06-23": {
+      "date": "2027-06-23",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn to Aquarius (21:58)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-24": {
+      "date": "2027-06-24",
+      "phase": "Waning Gibbous",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-25": {
+      "date": "2027-06-25",
+      "phase": "Waning Gibbous",
+      "sign": "Aquarius to Pisces (16:39)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-26": {
+      "date": "2027-06-26",
+      "phase": "Last Quarter",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-27": {
+      "date": "2027-06-27",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-28": {
+      "date": "2027-06-28",
+      "phase": "Waning Crescent",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-29": {
+      "date": "2027-06-29",
+      "phase": "Waning Crescent",
+      "sign": "Pisces to Aries (00:39)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-06-30": {
+      "date": "2027-06-30",
+      "phase": "Waning Crescent",
+      "sign": "Aries to Taurus (15:48)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-01": {
+      "date": "2027-07-01",
+      "phase": "Waning Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-02": {
+      "date": "2027-07-02",
+      "phase": "Waning Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-03": {
+      "date": "2027-07-03",
+      "phase": "New Moon",
+      "sign": "Taurus to Gemini (04:34)",
+      "type": "Root to Flower",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 22:02"
+    },
+    "2027-07-04": {
+      "date": "2027-07-04",
+      "phase": "Waxing Crescent",
+      "sign": "Gemini",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-07-05": {
+      "date": "2027-07-05",
+      "phase": "Waxing Crescent",
+      "sign": "Gemini to Cancer (05:51)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-06": {
+      "date": "2027-07-06",
+      "phase": "Waxing Crescent",
+      "sign": "Cancer to Leo (09:52)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-07": {
+      "date": "2027-07-07",
+      "phase": "Waxing Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-08": {
+      "date": "2027-07-08",
+      "phase": "Waxing Crescent",
+      "sign": "Leo to Virgo (21:18)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-09": {
+      "date": "2027-07-09",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-10": {
+      "date": "2027-07-10",
+      "phase": "First Quarter",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-11": {
+      "date": "2027-07-11",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-07-12": {
+      "date": "2027-07-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Virgo to Libra (06:47)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-13": {
+      "date": "2027-07-13",
+      "phase": "Waxing Gibbous",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-14": {
+      "date": "2027-07-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Libra to Scorpio (00:12)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-07-15": {
+      "date": "2027-07-15",
+      "phase": "Waxing Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-07-16": {
+      "date": "2027-07-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Scorpio to Sagittarius (05:39)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-07-17": {
+      "date": "2027-07-17",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-07-18": {
+      "date": "2027-07-18",
+      "phase": "Full Moon",
+      "sign": "Sagittarius to Capricorn (23:32)",
+      "type": "Fruit to Root",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 10:45"
+    },
+    "2027-07-19": {
+      "date": "2027-07-19",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-20": {
+      "date": "2027-07-20",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-21": {
+      "date": "2027-07-21",
+      "phase": "Waning Gibbous",
+      "sign": "Capricorn to Aquarius (04:11)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-22": {
+      "date": "2027-07-22",
+      "phase": "Waning Gibbous",
+      "sign": "Aquarius to Pisces (23:00)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-23": {
+      "date": "2027-07-23",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-24": {
+      "date": "2027-07-24",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-25": {
+      "date": "2027-07-25",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-26": {
+      "date": "2027-07-26",
+      "phase": "Last Quarter",
+      "sign": "Pisces to Aries (08:25)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-27": {
+      "date": "2027-07-27",
+      "phase": "Waning Crescent",
+      "sign": "Aries",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-07-28": {
+      "date": "2027-07-28",
+      "phase": "Waning Crescent",
+      "sign": "Aries to Taurus (00:43)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-29": {
+      "date": "2027-07-29",
+      "phase": "Waning Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-30": {
+      "date": "2027-07-30",
+      "phase": "Waning Crescent",
+      "sign": "Taurus to Gemini (15:02)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-07-31": {
+      "date": "2027-07-31",
+      "phase": "Waning Crescent",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-01": {
+      "date": "2027-08-01",
+      "phase": "Waning Crescent",
+      "sign": "Gemini to Cancer (16:35)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-02": {
+      "date": "2027-08-02",
+      "phase": "New Moon",
+      "sign": "Cancer to Leo (20:15)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 05:05"
+    },
+    "2027-08-03": {
+      "date": "2027-08-03",
+      "phase": "Waxing Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-04": {
+      "date": "2027-08-04",
+      "phase": "Waxing Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-05": {
+      "date": "2027-08-05",
+      "phase": "Waxing Crescent",
+      "sign": "Leo to Virgo (06:04)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-06": {
+      "date": "2027-08-06",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-07": {
+      "date": "2027-08-07",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-08-08": {
+      "date": "2027-08-08",
+      "phase": "First Quarter",
+      "sign": "Virgo to Libra (13:19)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-08-09": {
+      "date": "2027-08-09",
+      "phase": "Waxing Gibbous",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-10": {
+      "date": "2027-08-10",
+      "phase": "Waxing Gibbous",
+      "sign": "Libra to Scorpio (06:12)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-11": {
+      "date": "2027-08-11",
+      "phase": "Waxing Gibbous",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-12": {
+      "date": "2027-08-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Scorpio to Sagittarius (11:34)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-08-13": {
+      "date": "2027-08-13",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-14": {
+      "date": "2027-08-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-08-15": {
+      "date": "2027-08-15",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius to Capricorn (05:36)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-16": {
+      "date": "2027-08-16",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-08-17": {
+      "date": "2027-08-17",
+      "phase": "Full Moon",
+      "sign": "Capricorn to Aquarius (10:10)",
+      "type": "Rest",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 02:29"
+    },
+    "2027-08-18": {
+      "date": "2027-08-18",
+      "phase": "Waning Gibbous",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-19": {
+      "date": "2027-08-19",
+      "phase": "Waning Gibbous",
+      "sign": "Aquarius to Pisces (04:48)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-20": {
+      "date": "2027-08-20",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-21": {
+      "date": "2027-08-21",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-22": {
+      "date": "2027-08-22",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces to Aries (14:33)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-23": {
+      "date": "2027-08-23",
+      "phase": "Waning Gibbous",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-24": {
+      "date": "2027-08-24",
+      "phase": "Last Quarter",
+      "sign": "Aries to Taurus (07:42)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-25": {
+      "date": "2027-08-25",
+      "phase": "Waning Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-26": {
+      "date": "2027-08-26",
+      "phase": "Waning Crescent",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-27": {
+      "date": "2027-08-27",
+      "phase": "Waning Crescent",
+      "sign": "Taurus to Gemini (00:02)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-28": {
+      "date": "2027-08-28",
+      "phase": "Waning Crescent",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-29": {
+      "date": "2027-08-29",
+      "phase": "Waning Crescent",
+      "sign": "Gemini to Cancer (02:56)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-08-30": {
+      "date": "2027-08-30",
+      "phase": "Waning Crescent",
+      "sign": "Cancer to Leo (06:58)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-08-31": {
+      "date": "2027-08-31",
+      "phase": "New Moon",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 12:41"
+    },
+    "2027-09-01": {
+      "date": "2027-09-01",
+      "phase": "Waxing Crescent",
+      "sign": "Leo to Virgo (16:26)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-02": {
+      "date": "2027-09-02",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-03": {
+      "date": "2027-09-03",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-09-04": {
+      "date": "2027-09-04",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo to Libra (21:38)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-05": {
+      "date": "2027-09-05",
+      "phase": "Waxing Crescent",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-06": {
+      "date": "2027-09-06",
+      "phase": "Waxing Crescent",
+      "sign": "Libra to Scorpio (13:32)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-09-07": {
+      "date": "2027-09-07",
+      "phase": "First Quarter",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-08": {
+      "date": "2027-09-08",
+      "phase": "Waxing Gibbous",
+      "sign": "Scorpio to Sagittarius (18:12)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-09": {
+      "date": "2027-09-09",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-10": {
+      "date": "2027-09-10",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-11": {
+      "date": "2027-09-11",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius to Capricorn (12:06)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-09-12": {
+      "date": "2027-09-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-13": {
+      "date": "2027-09-13",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn to Aquarius (16:38)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-09-14": {
+      "date": "2027-09-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-09-15": {
+      "date": "2027-09-15",
+      "phase": "Full Moon",
+      "sign": "Aquarius to Pisces (11:01)",
+      "type": "Rest",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 18:04"
+    },
+    "2027-09-16": {
+      "date": "2027-09-16",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-17": {
+      "date": "2027-09-17",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-18": {
+      "date": "2027-09-18",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces to Aries (20:04)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-19": {
+      "date": "2027-09-19",
+      "phase": "Waning Gibbous",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-20": {
+      "date": "2027-09-20",
+      "phase": "Waning Gibbous",
+      "sign": "Aries to Taurus (13:16)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-09-21": {
+      "date": "2027-09-21",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-22": {
+      "date": "2027-09-22",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-23": {
+      "date": "2027-09-23",
+      "phase": "Last Quarter",
+      "sign": "Taurus to Gemini (06:46)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-24": {
+      "date": "2027-09-24",
+      "phase": "Waning Crescent",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-25": {
+      "date": "2027-09-25",
+      "phase": "Waning Crescent",
+      "sign": "Gemini to Cancer (11:21)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-09-26": {
+      "date": "2027-09-26",
+      "phase": "Waning Crescent",
+      "sign": "Cancer to Leo (16:16)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-27": {
+      "date": "2027-09-27",
+      "phase": "Waning Crescent",
+      "sign": "Leo",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-09-28": {
+      "date": "2027-09-28",
+      "phase": "Waning Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-09-29": {
+      "date": "2027-09-29",
+      "phase": "New Moon",
+      "sign": "Leo to Virgo (02:47)",
+      "type": "Fruit to Root",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 21:36"
+    },
+    "2027-09-30": {
+      "date": "2027-09-30",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-01": {
+      "date": "2027-10-01",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-10-02": {
+      "date": "2027-10-02",
+      "phase": "Waxing Crescent",
+      "sign": "Virgo to Libra (07:19)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-03": {
+      "date": "2027-10-03",
+      "phase": "Waxing Crescent",
+      "sign": "Libra to Scorpio (22:21)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-04": {
+      "date": "2027-10-04",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-05": {
+      "date": "2027-10-05",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-06": {
+      "date": "2027-10-06",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio to Sagittarius (02:00)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-07": {
+      "date": "2027-10-07",
+      "phase": "First Quarter",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-08": {
+      "date": "2027-10-08",
+      "phase": "Waxing Gibbous",
+      "sign": "Sagittarius to Capricorn (19:26)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-09": {
+      "date": "2027-10-09",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-10": {
+      "date": "2027-10-10",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-11": {
+      "date": "2027-10-11",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn to Aquarius (00:00)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-12": {
+      "date": "2027-10-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Aquarius to Pisces (18:22)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-10-13": {
+      "date": "2027-10-13",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-10-14": {
+      "date": "2027-10-14",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-10-15": {
+      "date": "2027-10-15",
+      "phase": "Full Moon",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 08:47"
+    },
+    "2027-10-16": {
+      "date": "2027-10-16",
+      "phase": "Waning Gibbous",
+      "sign": "Pisces to Aries (02:33)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-17": {
+      "date": "2027-10-17",
+      "phase": "Waning Gibbous",
+      "sign": "Aries to Taurus (19:05)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-18": {
+      "date": "2027-10-18",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-19": {
+      "date": "2027-10-19",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-20": {
+      "date": "2027-10-20",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus to Gemini (12:09)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-10-21": {
+      "date": "2027-10-21",
+      "phase": "Waning Gibbous",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-22": {
+      "date": "2027-10-22",
+      "phase": "Last Quarter",
+      "sign": "Gemini to Cancer (17:28)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-23": {
+      "date": "2027-10-23",
+      "phase": "Waning Crescent",
+      "sign": "Cancer to Leo (23:10)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-10-24": {
+      "date": "2027-10-24",
+      "phase": "Waning Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-25": {
+      "date": "2027-10-25",
+      "phase": "Waning Crescent",
+      "sign": "Leo",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-10-26": {
+      "date": "2027-10-26",
+      "phase": "Waning Crescent",
+      "sign": "Leo to Virgo (11:26)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-10-27": {
+      "date": "2027-10-27",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-10-28": {
+      "date": "2027-10-28",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-10-29": {
+      "date": "2027-10-29",
+      "phase": "New Moon",
+      "sign": "Virgo to Libra (16:59)",
+      "type": "Root to Flower",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 08:37"
+    },
+    "2027-10-30": {
+      "date": "2027-10-30",
+      "phase": "Waxing Crescent",
+      "sign": "Libra",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-10-31": {
+      "date": "2027-10-31",
+      "phase": "Waxing Crescent",
+      "sign": "Libra to Scorpio (07:46)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-01": {
+      "date": "2027-11-01",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-02": {
+      "date": "2027-11-02",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio to Sagittarius (10:43)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-11-03": {
+      "date": "2027-11-03",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-04": {
+      "date": "2027-11-04",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-05": {
+      "date": "2027-11-05",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius to Capricorn (03:28)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-11-06": {
+      "date": "2027-11-06",
+      "phase": "First Quarter",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-07": {
+      "date": "2027-11-07",
+      "phase": "Waxing Gibbous",
+      "sign": "Capricorn to Aquarius (08:06)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-08": {
+      "date": "2027-11-08",
+      "phase": "Waxing Gibbous",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-09": {
+      "date": "2027-11-09",
+      "phase": "Waxing Gibbous",
+      "sign": "Aquarius to Pisces (02:44)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-10": {
+      "date": "2027-11-10",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-11-11": {
+      "date": "2027-11-11",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-11-12": {
+      "date": "2027-11-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces to Aries (10:52)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-11-13": {
+      "date": "2027-11-13",
+      "phase": "Full Moon",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 22:26"
+    },
+    "2027-11-14": {
+      "date": "2027-11-14",
+      "phase": "Waning Gibbous",
+      "sign": "Aries to Taurus (02:47)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-15": {
+      "date": "2027-11-15",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-16": {
+      "date": "2027-11-16",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus to Gemini (18:21)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-17": {
+      "date": "2027-11-17",
+      "phase": "Waning Gibbous",
+      "sign": "Gemini",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-18": {
+      "date": "2027-11-18",
+      "phase": "Waning Gibbous",
+      "sign": "Gemini to Cancer (22:51)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-11-19": {
+      "date": "2027-11-19",
+      "phase": "Waning Gibbous",
+      "sign": "Cancer",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-20": {
+      "date": "2027-11-20",
+      "phase": "Last Quarter",
+      "sign": "Cancer to Leo (04:32)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-21": {
+      "date": "2027-11-21",
+      "phase": "Waning Crescent",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-22": {
+      "date": "2027-11-22",
+      "phase": "Waning Crescent",
+      "sign": "Leo to Virgo (17:46)",
+      "type": "Fruit to Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-23": {
+      "date": "2027-11-23",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-24": {
+      "date": "2027-11-24",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-11-25": {
+      "date": "2027-11-25",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-26": {
+      "date": "2027-11-26",
+      "phase": "Waning Crescent",
+      "sign": "Virgo to Libra (01:09)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-11-27": {
+      "date": "2027-11-27",
+      "phase": "New Moon",
+      "sign": "Libra to Scorpio (16:25)",
+      "type": "Flower to Leaf",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 22:24"
+    },
+    "2027-11-28": {
+      "date": "2027-11-28",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-29": {
+      "date": "2027-11-29",
+      "phase": "Waxing Crescent",
+      "sign": "Scorpio to Sagittarius (19:21)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-11-30": {
+      "date": "2027-11-30",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-12-01": {
+      "date": "2027-12-01",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-02": {
+      "date": "2027-12-02",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius to Capricorn (11:40)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-12-03": {
+      "date": "2027-12-03",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-04": {
+      "date": "2027-12-04",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn to Aquarius (16:16)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-05": {
+      "date": "2027-12-05",
+      "phase": "Waxing Crescent",
+      "sign": "Aquarius",
+      "type": "Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-06": {
+      "date": "2027-12-06",
+      "phase": "First Quarter",
+      "sign": "Aquarius to Pisces (11:18)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-12-07": {
+      "date": "2027-12-07",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-08": {
+      "date": "2027-12-08",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces",
+      "type": "Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-09": {
+      "date": "2027-12-09",
+      "phase": "Waxing Gibbous",
+      "sign": "Pisces to Aries (20:32)",
+      "type": "Leaf to Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-10": {
+      "date": "2027-12-10",
+      "phase": "Waxing Gibbous",
+      "sign": "Aries",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "Optimum planting (pre-Full Moon)"
+    },
+    "2027-12-11": {
+      "date": "2027-12-11",
+      "phase": "Waxing Gibbous",
+      "sign": "Aries to Taurus (12:31)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-12-12": {
+      "date": "2027-12-12",
+      "phase": "Waxing Gibbous",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-13": {
+      "date": "2027-12-13",
+      "phase": "Full Moon",
+      "sign": "Taurus",
+      "type": "Root",
+      "activities": "Rest, meditate; pick medicinal herbs",
+      "notes": "Full Moon at 11:09"
+    },
+    "2027-12-14": {
+      "date": "2027-12-14",
+      "phase": "Waning Gibbous",
+      "sign": "Taurus to Gemini (03:03)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-15": {
+      "date": "2027-12-15",
+      "phase": "Waning Gibbous",
+      "sign": "Gemini",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-12-16": {
+      "date": "2027-12-16",
+      "phase": "Waning Gibbous",
+      "sign": "Gemini to Cancer (05:58)",
+      "type": "Flower to Leaf",
+      "activities": "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-17": {
+      "date": "2027-12-17",
+      "phase": "Waning Gibbous",
+      "sign": "Cancer to Leo (10:48)",
+      "type": "Rest",
+      "activities": "Rest, meditate",
+      "notes": "-"
+    },
+    "2027-12-18": {
+      "date": "2027-12-18",
+      "phase": "Waning Gibbous",
+      "sign": "Leo",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-19": {
+      "date": "2027-12-19",
+      "phase": "Waning Gibbous",
+      "sign": "Leo to Virgo (23:07)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; harvest/fertilize/transplant; mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-20": {
+      "date": "2027-12-20",
+      "phase": "Last Quarter",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-21": {
+      "date": "2027-12-21",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "Moon opp. Saturn (spray)"
+    },
+    "2027-12-22": {
+      "date": "2027-12-22",
+      "phase": "Waning Crescent",
+      "sign": "Virgo",
+      "type": "Root",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-23": {
+      "date": "2027-12-23",
+      "phase": "Waning Crescent",
+      "sign": "Virgo to Libra (07:19)",
+      "type": "Root to Flower",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-24": {
+      "date": "2027-12-24",
+      "phase": "Waning Crescent",
+      "sign": "Libra to Scorpio (23:19)",
+      "type": "Flower to Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-25": {
+      "date": "2027-12-25",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-26": {
+      "date": "2027-12-26",
+      "phase": "Waning Crescent",
+      "sign": "Scorpio",
+      "type": "Leaf",
+      "activities": "Rest/avoid sowing; harvest/store; fertilize/transplant; weed/mow/prune to reduce",
+      "notes": "-"
+    },
+    "2027-12-27": {
+      "date": "2027-12-27",
+      "phase": "New Moon",
+      "sign": "Scorpio to Sagittarius (02:53)",
+      "type": "Leaf to Fruit",
+      "activities": "Rest, meditate",
+      "notes": "New Moon at 15:12"
+    },
+    "2027-12-28": {
+      "date": "2027-12-28",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius",
+      "type": "Fruit",
+      "activities": "Sow/plant above-ground (esp. fruit plants, cereals, flowers); mow/graft/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-29": {
+      "date": "2027-12-29",
+      "phase": "Waxing Crescent",
+      "sign": "Sagittarius to Capricorn (19:17)",
+      "type": "Fruit to Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-30": {
+      "date": "2027-12-30",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn",
+      "type": "Root",
+      "activities": "Sow/plant below-ground (esp. roots); plant trees/shrubs; mow/prune for growth",
+      "notes": "-"
+    },
+    "2027-12-31": {
+      "date": "2027-12-31",
+      "phase": "Waxing Crescent",
+      "sign": "Capricorn to Aquarius (23:48)",
+      "type": "Root to Flower",
+      "activities": "Sow/plant above-ground (esp. flowers, cereals); mow/graft/prune for growth",
+      "notes": "-"
+    }
+  }
+}
