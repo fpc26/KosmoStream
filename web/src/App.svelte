@@ -968,7 +968,8 @@
   <div class="d-flex align-items-center justify-content-between mb-2 flex-shrink-0 flex-wrap gap-2 app-header">
     <div class="header-text">
       <h1 class="hero-title fw-bold mb-0">KosmoStream</h1>
-      <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span>{#if locationName}<span class="loc-inline d-sm-none"> · 📍 {locationName}</span>{/if}</div>
+      <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span></div>
+      {#if locationName}<div class="header-loc d-sm-none" title={locationName}><span aria-hidden="true">📍</span> {locationName}</div>{/if}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap">
       {#if locationName}<span class="badge-soft d-none d-sm-inline">{locationName} · {todayISO()}</span>{/if}
@@ -1035,7 +1036,6 @@
           <!-- ── Slide 1: Today ─────────────────────────────────────────────── -->
           <div class="section-row">
             <div class="section-title">Today</div>
-            <button class="btn btn-link p-0 legend-link" on:click={() => showLegend = true}>What do these mean?</button>
           </div>
           <div class="glass p-3">
             <div class="cards cards--today">
@@ -1492,7 +1492,6 @@
   .slide-dot:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: -6px; border-radius: 10px; }
 
   .legend-btn { min-width: 44px; font-weight: 700; }
-  .legend-link { color: #7ec8e3; font-size: .85rem; text-decoration: underline; padding: .5rem 0 !important; min-height: 44px; display: inline-flex; align-items: center; }
   .legend-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; background: rgba(18,26,44,.98); }
   .legend-row { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem 0; }
   .legend-row :global(.bd-icon) { margin-top: 2px; }
@@ -1515,10 +1514,12 @@
   @media (max-width: 576px) {
     #app-root { padding-top: .35rem !important; padding-left: .5rem !important; padding-right: .5rem !important; }
     .app-header { margin-bottom: .25rem !important; gap: .35rem !important; flex-wrap: nowrap !important; }
-    .header-text { min-width: 0; }
+    /* Text column takes only the space left of the buttons; the buttons stay side by side. */
+    .header-text { min-width: 0; flex: 1 1 0; }
+    .app-header > :not(.header-text) { flex: 0 0 auto; flex-wrap: nowrap !important; }
+    .header-loc { font-size: .74rem; line-height: 1.25; color: #c7d3e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-title { font-size: 1.45rem; line-height: 1.15; }
     .header-sub { font-size: .74rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .loc-inline { color: #c7d3e3; }
     .app-header .legend-btn, .app-header a.pill-btn { min-height: 36px; min-width: 36px; width: 36px; height: 36px; padding: 0; font-size: .95rem; display: inline-flex; align-items: center; justify-content: center; }
     .view-slide { padding: .35rem .35rem .6rem; }
     .section-title { font-size: .78rem; margin-bottom: .25rem; }
@@ -1528,7 +1529,6 @@
     .row.g-3 { --bs-gutter-y: .5rem; --bs-gutter-x: .5rem; }
     .row.g-2 { --bs-gutter-y: .4rem; }
     .mb-3 { margin-bottom: .6rem !important; }
-    .legend-link { min-height: 32px; padding: .15rem 0 !important; font-size: .8rem; }
     .slide-dots { margin: -12px 0; }
   }
   @media (max-width: 420px) and (max-height: 800px) {
@@ -1622,7 +1622,6 @@
     .view-slide.fluid .section-row { flex: none; margin-bottom: var(--g5); }
     .view-slide.fluid .section-title { font-size: var(--fs-section); margin-bottom: 0; }
     .view-slide.fluid .glass { flex: 1 0 auto; display: flex; flex-direction: column; padding: var(--g4) !important; border-radius: 16px; }
-    .view-slide.fluid .legend-link { font-size: var(--fs-small); min-height: calc(32px + 12px * var(--k)); padding: .15rem 0 !important; }
     .view-slide.fluid .geo-ic { font-size: clamp(22px, 6vw, 26px); line-height: 1; }
     .view-slide.fluid .geo-print { font-size: var(--fs-label); }
   }
