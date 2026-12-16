@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "name": "English"
+  },
+  "app": {
+    "tagline": "Cosmic-aligned planting stream",
+    "loading": "Loading data…",
+    "errorTitle": "Error",
+    "unableToLoad": "Unable to load data: {msg}",
+    "unknownError": "unknown error",
+    "updated": "Updated {time}"
+  },
+  "loc": {
+    "setLocation": "Set your location",
+    "placeholder": "ZIP or City, Country",
+    "aria": "ZIP code, or city and country",
+    "go": "Go"
+  },
+  "header": {
+    "settings": "Settings",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "legendButton": "What the day types mean",
+    "guideTitle": "KosmoStream Science Guide",
+    "guideLabel": "Science Guide"
+  },
+  "nav": {
+    "prev": "Previous",
+    "next": "Next",
+    "dotsCount": "{n} of {total}",
+    "dotAria": "Slide {n} of {total}: {name}"
+  },
+  "slides": {
+    "current": {
+      "label": "Current Conditions",
+      "short": "Today"
+    },
+    "outlook-3": {
+      "label": "Planting Outlook",
+      "short": "Next 3 days"
+    },
+    "outlook-7": {
+      "label": "Extended Planting Outlook",
+      "short": "Week ahead"
+    },
+    "almanac": {
+      "label": "Enhanced Almanac",
+      "short": "Moon almanac"
+    },
+    "bd-outlook": {
+      "label": "Biodynamic Outlook",
+      "short": "Month ahead"
+    },
+    "vinter": {
+      "label": "Vinter's Outlook",
+      "short": "Cellar"
+    },
+    "kosmogrow": {
+      "label": "KosmoGrow Advantage",
+      "short": "KosmoGrow"
+    }
+  },
+  "day": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "todayWith": "Today ({date})",
+    "tomorrowWith": "Tomorrow ({date})"
+  },
+  "type": {
+    "fruit": "Fruit",
+    "root": "Root",
+    "leaf": "Leaf",
+    "flower": "Flower",
+    "rest": "Rest",
+    "barren": "Barren",
+    "transition": "{a} to {b}"
+  },
+  "dayType": {
+    "fruit": "Fruit day",
+    "root": "Root day",
+    "leaf": "Leaf day",
+    "flower": "Flower day",
+    "rest": "Rest day",
+    "barren": "Barren day"
+  },
+  "phase": {},
+  "cal": {},
+  "today": {
+    "noData": "No data for today yet"
+  },
+  "geo": {
+    "label": "Space weather",
+    "noData": "No data",
+    "stormy": "Stormy",
+    "unsettled": "Unsettled",
+    "calm": "Calm",
+    "actionNoData": "Space weather is unavailable right now",
+    "actionStormy": "Energetic day: go easy and keep plans flexible",
+    "actionUnsettled": "A little restless: keep plans flexible",
+    "actionCalm": "Quiet skies, nothing to plan around",
+    "kpAria": "Kp index {kp} of 9"
+  },
+  "week": {
+    "none": "Extended forecast not available yet."
+  },
+  "almanac": {
+    "moonPhases": "Moon Phases",
+    "pending": "Moon phase dates will appear here shortly."
+  },
+  "bd": {
+    "pageTitle": "Tap to advance page",
+    "none": "No biodynamic periods available.",
+    "changeNote": "Days that change show their second type here."
+  },
+  "cellar": {
+    "guidance": "Cellar Timing Guidance",
+    "energy": "Energy of the Day",
+    "moonPhase": "Moon Phase",
+    "label": {
+      "fruit": "Fruit Day",
+      "flower": "Flower Day",
+      "root": "Root Day",
+      "leaf": "Leaf Day",
+      "rest": "Rest Day",
+      "barren": "Barren Day",
+      "unclassified": "Unclassified Day"
+    },
+    "text": {
+      "fruit": "Ideal for tastings, bottling & blending — expect aromatic lift and expressive fruit character.",
+      "flower": "Wines open expressively. Excellent for aromatic evaluations and careful racking.",
+      "root": "Wines trend closed and earthy. Defer bottling, tastings, and aromatic work.",
+      "leaf": "Wines may show green notes. Minimal cellar intervention recommended.",
+      "rest": "Postpone all critical cellar operations — rack, bottle, or taste another day.",
+      "barren": "Barren period: avoid tastings, bottling, and aromatic evaluations entirely.",
+      "unclassified": "Observe and record; defer evaluations until BD type clarifies."
+    },
+    "moon": {
+      "waxing": "Ascending Moon — wines open and oxygenate well. Suitable for racking.",
+      "waning": "Descending Moon — prefer bottling, capping, and settling. Wines integrate.",
+      "full": "Full Moon — energy peaks; wines can be volatile. Taste carefully and note results.",
+      "new": "New Moon — wines tend stable and closed. Suitable for filtration.",
+      "firstQuarter": "First Quarter — building energy. Suitable for oxygenation and aromatic lifting.",
+      "lastQuarter": "Last Quarter — winding energy. Favours racking for clarity and precision bottling.",
+      "phase": "Phase: {phase}.",
+      "unavailable": "Moon phase data unavailable."
+    },
+    "kp": {
+      "unavailable": "Geomagnetic data unavailable.",
+      "high": "⚡ Elevated geomagnetic activity (Kp {kp}) — heightened sensitivity during tastings.",
+      "mid": "Kp {kp} — mild activity; monitor aromatic consistency.",
+      "low": "Kp {kp} — quiet conditions; ideal for precision cellar work."
+    },
+    "temp": {
+      "ok": "Cellar temperatures within expected range.",
+      "hot": "⚠ High of {t}°C expected — verify cellar cooling is active.",
+      "cold": "❄ Cold high of {t}°C — check fermentation temps and heating."
+    },
+    "nextHint": "Next tasting window: {type} day — {range}."
+  },
+  "kosmo": {
+    "nugget": "Rotating Knowledge Nugget",
+    "tips": [
+      "Biochar is carbon-negative and its porous, negatively charged structure soaks up minerals and nutrients, then releases them slowly over decades.",
+      "Compost teas boost soil biome diversity, turning root zones into microbial parties that unlock nutrients for plants.",
+      "Biodynamic preparations provide rhythmic, resonance-based inputs that align soil and plant vitality with cosmic cycles.",
+      "Blend compost teas, biodynamic preps, and biochar for a Kosmophytotrophia trio: long-lived fertility, microbial housing, and rhythmic resonance in the root zone."
+    ],
+    "premium": "Premium lane for compost teas, biochar, biodynamic preps, and Kosmophytotrophia synergy. Tips rotate each pass."
+  },
+  "legend": {
+    "title": "What the day types mean",
+    "intro": "Each day of the biodynamic calendar suits a different kind of garden work.",
+    "items": {
+      "fruit": {
+        "title": "Fruit days",
+        "text": "Best for crops we grow for their fruit or seed: tomatoes, peppers, squash, beans, corn and grains."
+      },
+      "root": {
+        "title": "Root days",
+        "text": "Best for carrots, beets, potatoes and onions, plus transplanting, mulching and soil work."
+      },
+      "leaf": {
+        "title": "Leaf days",
+        "text": "Best for lettuce, spinach, cabbage, kale and herbs, and for watering and leafy feeds."
+      },
+      "flower": {
+        "title": "Flower days",
+        "text": "Best for flowers and for broccoli, cauliflower and artichokes. A lovely day for pollinator plantings."
+      },
+      "rest": {
+        "title": "Rest days",
+        "text": "A pause in the rhythm. Skip sowing and planting; tidy up, weed, compost or simply rest."
+      }
+    },
+    "changeTitle": "Days that change.",
+    "changeText": "Some days move from one type to another, like Root → Flower. Both types are shown in order, with their own colours.",
+    "readTitle": "Reading a card.",
+    "readText": "The coloured stripe and label show the day type. Tags such as No sowing, Rain likely or Space storm flag today’s alerts. Space weather reads Calm, Unsettled or Stormy. Tap a card to read its full tip.",
+    "finalNote": "Treat it all as traditional guidance, and let your own soil and weather have the final say.",
+    "gotIt": "Got it"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "screens": "Screens",
+    "selectAll": "Select all",
+    "units": "Units",
+    "metric": "Metric (°C)",
+    "imperial": "Imperial (°F)",
+    "cardStyle": "Card style",
+    "clean": "Clean",
+    "glow": "Glow",
+    "kiosk": "Kiosk mode (fullscreen)",
+    "scrollSpeed": "Scroll speed (seconds per slide)",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "card": {
+    "weather": "Weather",
+    "rain": "Rain {n}%",
+    "noForecast": "Forecast not available yet",
+    "do": "Do:",
+    "avoid": "Avoid:",
+    "showLess": "Show less",
+    "showFull": "Show full tip",
+    "forecast": "Forecast:",
+    "bestFor": "Best for:",
+    "note": "Note:",
+    "moon": "Moon:",
+    "moonAria": "Moon: {phase}",
+    "transAria": "{a}, then {b}"
+  },
+  "advice": {
+    "typePhrase": {
+      "fruit": "fruiting tasks",
+      "root": "root work and transplanting",
+      "leaf": "leafy greens and foliar feeding",
+      "flower": "pollinator support and light pruning"
+    },
+    "base": {
+      "fruit": "Favour fruiting tasks; avoid deep root pruning.",
+      "root": "Deep watering and transplant roots; keep foliage handling light.",
+      "leaf": "Foliar feed and sow leafy greens; steady moisture helps.",
+      "flower": "Support pollinators and light pruning only; good for blooms.",
+      "rest": "Rest/maintenance only; skip sowing/planting."
+    },
+    "fallback": "Balance tasks to match the day.",
+    "noData": "No BD data yet.",
+    "restPart": "Part of this day is a rest period: keep to light maintenance and hold off on sowing and planting.",
+    "moves": "Moves from {a} to {b}: {pa} first, then {pb}.",
+    "rain": "Rain likely; defer watering and protect seedlings.",
+    "heat": "Heat ahead; hold off on transplanting.",
+    "space": "Space weather active (Kp ≥5); expect energetic conditions."
+  },
+  "alerts": {
+    "rest": "BD rest/barren period — avoid sowing/planting.",
+    "includesRest": "Includes a BD rest period — avoid sowing/planting.",
+    "rain": "High rain chance today ({n}%).",
+    "space": "Space weather alert: Kp {kp}."
+  },
+  "tags": {
+    "includesRest": "Includes rest",
+    "noSowing": "No sowing",
+    "rainLikely": "Rain likely",
+    "spaceStorm": "Space storm",
+    "spaceUnsettled": "Space unsettled"
+  },
+  "plan": {
+    "short": {
+      "fruit": "fruiting crops",
+      "root": "root work",
+      "leaf": "leafy greens",
+      "flower": "flowers and pollinators",
+      "rest": "light upkeep"
+    },
+    "action": {
+      "fruit": "Sow and tend fruiting crops",
+      "root": "Transplant and water the roots",
+      "leaf": "Sow and feed leafy greens",
+      "flower": "Support pollinators, prune lightly",
+      "rest": "Skip sowing and planting"
+    },
+    "doText": {
+      "fruit": "tend fruiting crops",
+      "root": "transplant, mulch, water deep",
+      "leaf": "foliar feeds, sow greens",
+      "flower": "pollinator plantings, light pruning",
+      "rest": "tidy up, weed, compost"
+    },
+    "doShort": {
+      "fruit": "tend fruit crops",
+      "root": "transplant",
+      "leaf": "sow greens",
+      "flower": "plant for pollinators",
+      "rest": "tidy up"
+    },
+    "avoidShort": {
+      "fruit": "deep root pruning",
+      "root": "bruising leaves",
+      "leaf": "dry soil",
+      "flower": "heavy pruning",
+      "rest": "sowing"
+    },
+    "avoidText": {
+      "fruit": "deep root pruning",
+      "root": "rough handling of leaves",
+      "leaf": "letting soil dry out",
+      "flower": "heavy pruning",
+      "rest": "sowing and planting"
+    },
+    "noGuidance": "No calendar guidance for this day",
+    "checkBack": "check back soon",
+    "planningAround": "planning around it",
+    "lightUpkeep": "Light upkeep only; hold off on sowing and planting",
+    "then": "{a}, then {b}",
+    "coverSeedlings": "cover seedlings",
+    "overwatering": "overwatering",
+    "heatTransplant": "transplanting in the heat"
+  },
+  "errors": {
+    "unreachable": "We couldn’t reach the weather service. Check your connection and try again.",
+    "lookupUnavailable": "Location lookup is unavailable right now. Please try again later.",
+    "busy": "The weather service is busy. Please try again in a minute.",
+    "hiccup": "The weather service had a hiccup. Please try again.",
+    "notFound": "We couldn’t find that place. Try a ZIP code like 19344, or “City, State, Country” like Lyon, FR.",
+    "empty": "Type a ZIP code or a place like “Lyon, FR”.",
+    "badChars": "Please use letters and numbers only, like “Portland, OR, US” or a ZIP code such as 19344.",
+    "zipDigits": "ZIP codes have 5 digits. For other countries add the country, like “75001, FR”, or type a city name.",
+    "spotUnavailable": "Weather isn’t available for that spot right now.",
+    "wxUnavailable": "Weather isn’t available right now.",
+    "stale": "Couldn’t refresh the weather just now. Showing the last update.",
+    "lookupFailed": "Something went wrong looking that up. Please try again."
+  }
+}

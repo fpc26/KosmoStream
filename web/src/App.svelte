@@ -3,6 +3,7 @@
   import bd2026raw from '../../bd_calendar_2026.json';
   import bd2027raw from '../../bd_calendar_2027.json';
   import VCard from './VCard.svelte';
+  import { LANGS, LANG_NAMES, INTL_LOCALE, detectLang, loadLang, saveLang, makeT } from './i18n.js';
   import './cards.css';
   import './card-accent.css';
 
@@ -24,43 +25,17 @@
     'music/Winter Forecast Wonderland.mp3',
   ];
 
-  const KOSMO_TIPS = [
-    'Biochar is carbon-negative and its porous, negatively charged structure soaks up minerals and nutrients, then releases them slowly over decades.',
-    'Compost teas boost soil biome diversity, turning root zones into microbial parties that unlock nutrients for plants.',
-    'Biodynamic preparations provide rhythmic, resonance-based inputs that align soil and plant vitality with cosmic cycles.',
-    'Blend compost teas, biodynamic preps, and biochar for a Kosmophytotrophia trio: long-lived fertility, microbial housing, and rhythmic resonance in the root zone.',
-  ];
+  const KOSMO_TIP_COUNT = 4;   // tips live in src/locales/*.json (kosmo.tips)
 
   const US_STATES = new Set('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' '));
   const US_STATE_NAMES = Object.fromEntries('alabama:AL,alaska:AK,arizona:AZ,arkansas:AR,california:CA,colorado:CO,connecticut:CT,delaware:DE,florida:FL,georgia:GA,hawaii:HI,idaho:ID,illinois:IL,indiana:IN,iowa:IA,kansas:KS,kentucky:KY,louisiana:LA,maine:ME,maryland:MD,massachusetts:MA,michigan:MI,minnesota:MN,mississippi:MS,missouri:MO,montana:MT,nebraska:NE,nevada:NV,new hampshire:NH,new jersey:NJ,new mexico:NM,new york:NY,north carolina:NC,north dakota:ND,ohio:OH,oklahoma:OK,oregon:OR,pennsylvania:PA,rhode island:RI,south carolina:SC,south dakota:SD,tennessee:TN,texas:TX,utah:UT,vermont:VT,virginia:VA,washington:WA,west virginia:WV,wisconsin:WI,wyoming:WY'.split(',').map(x => x.split(':')));
   const COUNTRY_ALIASES = { 'USA': 'US', 'UNITED STATES': 'US', 'UNITED STATES OF AMERICA': 'US', 'UK': 'GB', 'UNITED KINGDOM': 'GB', 'ENGLAND': 'GB', 'FRANCE': 'FR', 'GERMANY': 'DE', 'CANADA': 'CA', 'MEXICO': 'MX', 'SPAIN': 'ES', 'ITALY': 'IT', 'AUSTRALIA': 'AU', 'NEW ZEALAND': 'NZ', 'IRELAND': 'IE', 'NETHERLANDS': 'NL', 'PORTUGAL': 'PT', 'BRAZIL': 'BR', 'INDIA': 'IN', 'JAPAN': 'JP', 'SWITZERLAND': 'CH', 'BELGIUM': 'BE', 'AUSTRIA': 'AT', 'SWEDEN': 'SE', 'NORWAY': 'NO' };
 
-  // Short phrases used when a day changes type partway through (e.g. "Fruit to Root").
-  const TYPE_PHRASE = {
-    fruit: 'fruiting tasks',
-    root: 'root work and transplanting',
-    leaf: 'leafy greens and foliar feeding',
-    flower: 'pollinator support and light pruning',
-  };
+  // Day types shown in the legend, in order. Their titles and text live in src/locales/*.json (legend.items).
+  const LEGEND = ['fruit', 'root', 'leaf', 'flower', 'rest'];
 
-  const LEGEND = [
-    { key: 'fruit',  title: 'Fruit days',  text: 'Best for crops we grow for their fruit or seed: tomatoes, peppers, squash, beans, corn and grains.' },
-    { key: 'root',   title: 'Root days',   text: 'Best for carrots, beets, potatoes and onions, plus transplanting, mulching and soil work.' },
-    { key: 'leaf',   title: 'Leaf days',   text: 'Best for lettuce, spinach, cabbage, kale and herbs, and for watering and leafy feeds.' },
-    { key: 'flower', title: 'Flower days', text: 'Best for flowers and for broccoli, cauliflower and artichokes. A lovely day for pollinator plantings.' },
-    { key: 'rest',   title: 'Rest days',   text: 'A pause in the rhythm. Skip sowing and planting; tidy up, weed, compost or simply rest.' },
-  ];
-
-  // "short" is the name shown with the slide dots.
-  const SLIDE_META = [
-    { id: 'current',    label: 'Current Conditions',        short: 'Today' },
-    { id: 'outlook-3',  label: 'Planting Outlook',          short: 'Next 3 days' },
-    { id: 'outlook-7',  label: 'Extended Planting Outlook', short: 'Week ahead' },
-    { id: 'almanac',    label: 'Enhanced Almanac',          short: 'Moon almanac' },
-    { id: 'bd-outlook', label: 'Biodynamic Outlook',        short: 'Month ahead' },
-    { id: 'vinter',     label: "Vinter's Outlook",          short: 'Cellar' },
-    { id: 'kosmogrow',  label: 'KosmoGrow Advantage',       short: 'KosmoGrow' },
-  ];
+  // Slide ids in order. Their names ("label", and "short" shown with the slide dots) live in src/locales/*.json (slides).
+  const SLIDE_META = ['current', 'outlook-3', 'outlook-7', 'almanac', 'bd-outlook', 'vinter', 'kosmogrow'].map(id => ({ id }));
 
   // One colour per day type (used for the card stripe, the type label, the icons and the legend).
   const TYPE_COLOR = { fruit: '#ff7b7b', root: '#cf9461', leaf: '#62d394', flower: '#c4a4ff', rest: '#9fb2c8' };
@@ -70,6 +45,10 @@
 
   // ── State ──────────────────────────────────────────────────────────────────
   const hasLS = typeof localStorage !== 'undefined';
+  // Language: saved choice, else the browser language, else English. t(key, vars) reads src/locales/<lang>.json.
+  let lang = detectLang();   // main.js has already loaded its strings
+  let t = makeT(lang);
+  function intl() { return INTL_LOCALE[lang] || 'en-US'; }
   // Last good location: { query, name, country, lat, lon }. A failed lookup never replaces it.
   // Countries that use °F: the US and its territories, plus Liberia, Myanmar and the Bahamas.
   const FAHRENHEIT_COUNTRIES = new Set(['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'UM', 'LR', 'MM', 'BS']);
@@ -146,12 +125,13 @@
   $: bdPageRanges = bdRanges.slice(bdPageIndex * bdPageSize, (bdPageIndex + 1) * bdPageSize);
   $: bd = forecast[0]?.bd || null;
   $: wx = forecast[0]?.wx || null;
-  $: alerts = buildAlerts(bd, wx, space);
-  $: currentSuggestion = buildSuggestion(bd, wx, space);
-  $: cards = buildCards(forecast, space, units, alerts);
-  $: geo = geoInfo(space);
+  // "lang" is passed so these rebuild when the language changes.
+  $: alerts = buildAlerts(bd, wx, space, lang);
+  $: currentSuggestion = buildSuggestion(bd, wx, space, lang);
+  $: cards = buildCards(forecast, space, units, alerts, lang);
+  $: geo = geoInfo(space, lang);
   // Tooltip and screen-reader label for the music button: "Mute" only while music is playing, otherwise "Unmute" (a tap starts or unmutes it).
-  $: musicLabel = musicStarted && !muted ? 'Mute' : 'Unmute';
+  $: musicLabel = musicStarted && !muted ? t('header.mute') : t('header.unmute');
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   // Local calendar date as YYYY-MM-DD (not UTC, which rolls over in the evening in the Americas).
@@ -197,7 +177,7 @@
 
   function formatDate(v) {
     if (!v) return '';
-    try { return new Date(v).toLocaleString(); } catch { return ''; }
+    try { return new Date(v).toLocaleString(intl()); } catch { return ''; }
   }
 
   function formatTemp(min, max, u) {
@@ -219,12 +199,15 @@
     const target = new Date(dateStr + 'T00:00:00');
     const delta = Math.round((target - today) / 86400000);
     const day = target.getDate();
-    const month = target.toLocaleDateString('en-US', { month: 'long' });
-    const prettyDate = `${month} ${day}${suffix(day)}`;
-    if (delta === 0) return `Today (${prettyDate})`;
-    if (delta === 1) return `Tomorrow (${prettyDate})`;
-    const weekday = target.toLocaleDateString('en-US', { weekday: 'long' });
-    return `${weekday} ${day}${suffix(day)}`;
+    const en = lang === 'en';
+    // English keeps its ordinals ("December 16th"); the other languages use the native form ("16 dicembre").
+    const prettyDate = en
+      ? `${target.toLocaleDateString('en-US', { month: 'long' })} ${day}${suffix(day)}`
+      : target.toLocaleDateString(intl(), { day: 'numeric', month: 'long' });
+    if (delta === 0) return t('day.todayWith', { date: prettyDate });
+    if (delta === 1) return t('day.tomorrowWith', { date: prettyDate });
+    const weekday = cap(target.toLocaleDateString(intl(), { weekday: 'long' }));
+    return en ? `${weekday} ${day}${suffix(day)}` : `${weekday} ${day}`;
   }
 
   function shuffle(arr) {
@@ -281,17 +264,32 @@
     }
     if (current) items.push(current);
     const todayD = new Date(todayStr + 'T00:00:00');
-    const fmt = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const fmt = shortDate;
     return items.map(it => {
       const s = new Date(it.start + 'T00:00:00'), e = new Date(it.end + 'T00:00:00');
       const deltaS = Math.round((s - todayD) / 86400000);
       const deltaE = Math.round((e - todayD) / 86400000);
-      const sl = deltaS === 0 ? 'Today' : deltaS === 1 ? 'Tomorrow' : fmt(s);
-      const el = deltaE === 0 ? 'Today' : deltaE === 1 ? 'Tomorrow' : fmt(e);
+      const sl = deltaS === 0 ? t('day.today') : deltaS === 1 ? t('day.tomorrow') : fmt(s);
+      const el = deltaE === 0 ? t('day.today') : deltaE === 1 ? t('day.tomorrow') : fmt(e);
       return { type: it.type, phase: it.phase, activities: it.activities,
         display_range: it.start === it.end ? sl : `${sl} – ${el}` };
     });
   }
+
+  // Short month and day in the chosen language: "Jan 3", "3 gen", "3 janv.", "3 ene".
+  function shortDate(d) {
+    if (typeof d === 'string') d = new Date(d + 'T00:00:00');
+    return d.toLocaleDateString(intl(), { month: 'short', day: 'numeric' });
+  }
+  // Day type as text in the chosen language, e.g. "Fruit to Root" -> "da Frutto a Radice".
+  function typeText(type) {
+    const p = bdParts(type).map(typeKey);
+    if (!p.length) return type || '';
+    const name = k => (TYPE_COLOR[k] || k === 'barren') ? t('type.' + k) : cap(k);
+    return p.length > 1 ? t('type.transition', { a: name(p[0]), b: name(p[1]) }) : name(p[0]);
+  }
+  function phaseText(phase) { return t.data('phase', phase || ''); }
+  function calText(text) { return t.data('cal', text || ''); }
 
   function buildMoonPhases(todayStr, limit = 12, daysAhead = 90) {
     const wanted = { 'new': 'New Moon', 'first quarter': 'First Quarter', 'full': 'Full Moon', 'last quarter': 'Last Quarter', 'third quarter': 'Last Quarter' };
@@ -320,11 +318,11 @@
   async function owmGet(url, notFoundMsg) {
     let res;
     try { res = await fetch(url); }
-    catch { throw friendly('We couldn’t reach the weather service. Check your connection and try again.'); }
+    catch { throw friendly(t('errors.unreachable')); }
     if (res.status === 404) throw friendly(notFoundMsg);
-    if (res.status === 401 || res.status === 403) throw friendly('Location lookup is unavailable right now. Please try again later.');
-    if (res.status === 429) throw friendly('The weather service is busy. Please try again in a minute.');
-    if (!res.ok) throw friendly('The weather service had a hiccup. Please try again.');
+    if (res.status === 401 || res.status === 403) throw friendly(t('errors.lookupUnavailable'));
+    if (res.status === 429) throw friendly(t('errors.busy'));
+    if (!res.ok) throw friendly(t('errors.hiccup'));
     return res.json();
   }
 
@@ -358,11 +356,11 @@
   // Accepts a ZIP/postal code or "City, State, Country". Throws a friendly Error if it can't be found.
   async function resolveLocation(raw) {
     const q = (raw || '').trim().replace(/\s+/g, ' ');
-    const notFound = 'We couldn’t find that place. Try a ZIP code like 19344, or “City, State, Country” like Lyon, FR.';
-    if (!q) throw friendly('Type a ZIP code or a place like “Lyon, FR”.');
+    const notFound = t('errors.notFound');
+    if (!q) throw friendly(t('errors.empty'));
     if (q.length > 80 || !/^[\p{L}\p{N}\s,.'’-]+$/u.test(q))
-      throw friendly('Please use letters and numbers only, like “Portland, OR, US” or a ZIP code such as 19344.');
-    if (!OWM_KEY) throw friendly('Location lookup is unavailable right now. Please try again later.');
+      throw friendly(t('errors.badChars'));
+    if (!OWM_KEY) throw friendly(t('errors.lookupUnavailable'));
     const usZip = q.match(/^(\d{5})(?:-\d{4})?$/);
     const postal = q.match(/^([A-Za-z0-9][A-Za-z0-9 -]{1,9}),\s*([A-Za-z]{2})$/);
     if (usZip || (postal && /\d/.test(postal[1]))) {
@@ -371,7 +369,7 @@
       if (!z || !Number.isFinite(z.lat) || !Number.isFinite(z.lon)) throw friendly(notFound);
       return makeLoc(q, z.name, null, z.country, z.lat, z.lon);
     }
-    if (/^\d+$/.test(q)) throw friendly('ZIP codes have 5 digits. For other countries add the country, like “75001, FR”, or type a city name.');
+    if (/^\d+$/.test(q)) throw friendly(t('errors.zipDigits'));
     if (!/\p{L}/u.test(q)) throw friendly(notFound);
     for (const query of placeQueries(q)) {
       const arr = await owmGet('https://api.openweathermap.org/geo/1.0/direct?q=' + encodeURIComponent(query) + '&limit=1&appid=' + OWM_KEY, notFound);
@@ -384,8 +382,8 @@
   }
 
   async function fetchForecast(lat, lon) {
-    const data = await owmGet('https://api.openweathermap.org/data/2.5/forecast?lat=' + lat + '&lon=' + lon + '&appid=' + OWM_KEY + '&units=metric',
-      'Weather isn’t available for that spot right now.');
+    const data = await owmGet('https://api.openweathermap.org/data/2.5/forecast?lat=' + lat + '&lon=' + lon + '&appid=' + OWM_KEY + '&units=metric&lang=' + lang,
+      t('errors.spotUnavailable'));
     const tz = Number.isFinite(data?.city?.timezone) ? data.city.timezone : -new Date().getTimezoneOffset() * 60;
     return aggregateAllDays(data.list || [], tz);
   }
@@ -442,29 +440,25 @@
 
   // ── Business logic ─────────────────────────────────────────────────────────
   function buildSuggestion(bdEntry, wxEntry, spaceEntry) {
-    if (!bdEntry) return 'No BD data yet.';
+    if (!bdEntry) return t('advice.noData');
     const parts = bdParts(bdEntry.type);
     const bdType = parts[parts.length - 1] || '';
     const pop = wxEntry?.pop ?? 0, tempMax = wxEntry?.temp_max ?? null, kp = spaceEntry?.kp_now ?? null;
-    const base = { fruit: 'Favour fruiting tasks; avoid deep root pruning.',
-      root: 'Deep watering and transplant roots; keep foliage handling light.',
-      leaf: 'Foliar feed and sow leafy greens; steady moisture helps.',
-      flower: 'Support pollinators and light pruning only; good for blooms.',
-      rest: 'Rest/maintenance only; skip sowing/planting.',
-      barren: 'Rest/maintenance only; skip sowing/planting.' };
-    let tip = base[bdType] || 'Balance tasks to match the day.';
+    const baseKey = typeKey(bdType);
+    let tip = ['fruit', 'root', 'leaf', 'flower', 'rest'].includes(baseKey) ? t('advice.base.' + baseKey) : t('advice.fallback');
     if (parts.length > 1) {
       if (parts.some(bdIsRest)) {
-        tip = 'Part of this day is a rest period: keep to light maintenance and hold off on sowing and planting.';
+        tip = t('advice.restPart');
       } else {
         const a = parts[0], b = parts[1];
-        tip = 'Moves from ' + cap(a) + ' to ' + cap(b) + ': ' + (TYPE_PHRASE[a] || a) + ' first, then ' + (TYPE_PHRASE[b] || b) + '.';
+        const phrase = k => ['fruit', 'root', 'leaf', 'flower'].includes(k) ? t('advice.typePhrase.' + k) : k;
+        tip = t('advice.moves', { a: typeText(a), b: typeText(b), pa: phrase(a), pb: phrase(b) });
       }
     }
     const ov = [];
-    if (pop >= 0.5) ov.push('Rain likely; defer watering and protect seedlings.');
-    if (tempMax != null && tempMax >= 30) ov.push('Heat ahead; hold off on transplanting.');
-    if (kp != null && kp >= 5) ov.push('Space weather active (Kp ≥5); expect energetic conditions.');
+    if (pop >= 0.5) ov.push(t('advice.rain'));
+    if (tempMax != null && tempMax >= 30) ov.push(t('advice.heat'));
+    if (kp != null && kp >= 5) ov.push(t('advice.space'));
     if (ov.length) tip += ' ' + ov.join(' ');
     return tip;
   }
@@ -473,15 +467,15 @@
     const result = [];
     const bdType = (bdEntry?.type || '').toLowerCase();
     if (bdType === 'rest' || bdType === 'barren')
-      result.push({ kind: 'rest', level: 'danger', text: 'BD rest/barren period — avoid sowing/planting.' });
+      result.push({ kind: 'rest', level: 'danger', text: t('alerts.rest') });
     else if (bdHasRest(bdType))
-      result.push({ kind: 'rest', level: 'danger', text: 'Includes a BD rest period — avoid sowing/planting.' });
+      result.push({ kind: 'rest', level: 'danger', text: t('alerts.includesRest') });
     if (wxEntry) {
       const pop = (wxEntry.pop || 0) * 100;
-      if (pop >= 60) result.push({ kind: 'rain', level: 'warning', text: `High rain chance today (${Math.round(pop)}%).` });
+      if (pop >= 60) result.push({ kind: 'rain', level: 'warning', text: t('alerts.rain', { n: Math.round(pop) }) });
     }
     if (spaceEntry?.kp_now != null && spaceEntry.kp_now >= 5)
-      result.push({ kind: 'space', level: 'warning', text: `Space weather alert: Kp ${spaceEntry.kp_now}.` });
+      result.push({ kind: 'space', level: 'warning', text: t('alerts.space', { kp: spaceEntry.kp_now }) });
     return result;
   }
 
@@ -536,68 +530,64 @@
   }
 
   // ── Vinter helpers ─────────────────────────────────────────────────────────
-  const CELLAR_MAP = {
-    fruit:  { label: 'Fruit Day',   color: '#ff7b7b', text: 'Ideal for tastings, bottling & blending — expect aromatic lift and expressive fruit character.' },
-    flower: { label: 'Flower Day',  color: '#c4a4ff', text: 'Wines open expressively. Excellent for aromatic evaluations and careful racking.' },
-    root:   { label: 'Root Day',    color: '#cf9461', text: 'Wines trend closed and earthy. Defer bottling, tastings, and aromatic work.' },
-    leaf:   { label: 'Leaf Day',    color: '#62d394', text: 'Wines may show green notes. Minimal cellar intervention recommended.' },
-    rest:   { label: 'Rest Day',    color: '#9fb2c8', text: 'Postpone all critical cellar operations — rack, bottle, or taste another day.' },
-    barren: { label: 'Barren Day',  color: '#e74c3c', text: 'Barren period: avoid tastings, bottling, and aromatic evaluations entirely.' },
-  };
+  // Cellar labels and text live in src/locales/*.json (cellar.label, cellar.text).
+  const CELLAR_COLOR = { fruit: '#ff7b7b', flower: '#c4a4ff', root: '#cf9461', leaf: '#62d394', rest: '#9fb2c8', barren: '#e74c3c' };
 
   function vinterCellar(bdEntry) {
-    return CELLAR_MAP[bdMain(bdEntry?.type)] || { label: 'Unclassified Day', color: '#9fb3c8', text: 'Observe and record; defer evaluations until BD type clarifies.' };
+    const k = bdMain(bdEntry?.type);
+    if (!CELLAR_COLOR[k]) return { label: t('cellar.label.unclassified'), color: '#9fb3c8', text: t('cellar.text.unclassified') };
+    return { label: t('cellar.label.' + k), color: CELLAR_COLOR[k], text: t('cellar.text.' + k) };
   }
 
   function vinterMoon(bdEntry) {
     const p = (bdEntry?.phase || '').toLowerCase();
-    if (p.includes('waxing') || p.includes('crescent')) return 'Ascending Moon — wines open and oxygenate well. Suitable for racking.';
-    if (p.includes('waning'))          return 'Descending Moon — prefer bottling, capping, and settling. Wines integrate.';
-    if (p.includes('full'))            return 'Full Moon — energy peaks; wines can be volatile. Taste carefully and note results.';
-    if (p.includes('new'))             return 'New Moon — wines tend stable and closed. Suitable for filtration.';
-    if (p.includes('first quarter'))   return 'First Quarter — building energy. Suitable for oxygenation and aromatic lifting.';
-    if (p.includes('last quarter') || p.includes('third quarter')) return 'Last Quarter — winding energy. Favours racking for clarity and precision bottling.';
-    return bdEntry?.phase ? `Phase: ${bdEntry.phase}.` : 'Moon phase data unavailable.';
+    if (p.includes('waxing') || p.includes('crescent')) return t('cellar.moon.waxing');
+    if (p.includes('waning'))          return t('cellar.moon.waning');
+    if (p.includes('full'))            return t('cellar.moon.full');
+    if (p.includes('new'))             return t('cellar.moon.new');
+    if (p.includes('first quarter'))   return t('cellar.moon.firstQuarter');
+    if (p.includes('last quarter') || p.includes('third quarter')) return t('cellar.moon.lastQuarter');
+    return bdEntry?.phase ? t('cellar.moon.phase', { phase: phaseText(bdEntry.phase) }) : t('cellar.moon.unavailable');
   }
 
   function vinterKp(spaceEntry) {
     const kp = spaceEntry?.kp_now;
-    if (kp == null) return 'Geomagnetic data unavailable.';
-    if (kp >= 5) return `⚡ Elevated geomagnetic activity (Kp ${kp}) — heightened sensitivity during tastings.`;
-    if (kp >= 3) return `Kp ${kp} — mild activity; monitor aromatic consistency.`;
-    return `Kp ${kp} — quiet conditions; ideal for precision cellar work.`;
+    if (kp == null) return t('cellar.kp.unavailable');
+    if (kp >= 5) return t('cellar.kp.high', { kp });
+    if (kp >= 3) return t('cellar.kp.mid', { kp });
+    return t('cellar.kp.low', { kp });
   }
 
   function vinterTemp(wxEntry) {
-    const t = wxEntry?.temp_max;
-    if (t == null) return 'Cellar temperatures within expected range.';
-    if (t >= 28) return `⚠ High of ${Math.round(t)}°C expected — verify cellar cooling is active.`;
-    if (t <= 5)  return `❄ Cold high of ${Math.round(t)}°C — check fermentation temps and heating.`;
-    return 'Cellar temperatures within expected range.';
+    const tmax = wxEntry?.temp_max;
+    if (tmax == null) return t('cellar.temp.ok');
+    if (tmax >= 28) return t('cellar.temp.hot', { t: Math.round(tmax) });
+    if (tmax <= 5)  return t('cellar.temp.cold', { t: Math.round(tmax) });
+    return t('cellar.temp.ok');
   }
 
   function vinterNextHint(bdEntry, ranges) {
-    const t = bdMain(bdEntry?.type);
+    const k = bdMain(bdEntry?.type);
     const better = ['fruit', 'flower'];
-    if (!better.includes(t) && ranges?.length) {
+    if (!better.includes(k) && ranges?.length) {
       const next = ranges.find(r => better.includes(bdMain(r.type)));
-      if (next) return `Next tasting window: ${next.type} day — ${next.display_range}.`;
+      if (next) {
+        const main = bdMain(next.type);
+        // English keeps "{type} day" with the full type ("Root to Flower day"); other languages name the day type.
+        return t('cellar.nextHint', { type: next.type, dayType: t('dayType.' + main).toLocaleLowerCase(intl()), range: next.display_range });
+      }
     }
     return '';
   }
 
   // ── Day cards (shared by Today, Planting Outlook and Extended Outlook) ────────
   const NEUTRAL_COLOR = '#9fb3c8';
-  const SHORT_PHRASE = { fruit: 'fruiting crops', root: 'root work', leaf: 'leafy greens', flower: 'flowers and pollinators', rest: 'light upkeep' };
-  const ACTION = { fruit: 'Sow and tend fruiting crops', root: 'Transplant and water the roots', leaf: 'Sow and feed leafy greens', flower: 'Support pollinators, prune lightly', rest: 'Skip sowing and planting' };
-  const DO_TEXT = { fruit: 'tend fruiting crops', root: 'transplant, mulch, water deep', leaf: 'foliar feeds, sow greens', flower: 'pollinator plantings, light pruning', rest: 'tidy up, weed, compost' };
-  const DO_SHORT = { fruit: 'tend fruit crops', root: 'transplant', leaf: 'sow greens', flower: 'plant for pollinators', rest: 'tidy up' };
-  const AVOID_SHORT = { fruit: 'deep root pruning', root: 'bruising leaves', leaf: 'dry soil', flower: 'heavy pruning', rest: 'sowing' };
-  const AVOID_TEXT = { fruit: 'deep root pruning', root: 'rough handling of leaves', leaf: 'letting soil dry out', flower: 'heavy pruning', rest: 'sowing and planting' };
+  // The short phrases for each day type (plan.short, plan.action, plan.doText, ...) live in src/locales/*.json.
+  const P = (group, k) => t('plan.' + group + '.' + k);
 
   function typeKey(t) { t = String(t || '').toLowerCase().trim(); return t === 'barren' ? 'rest' : t; }
   function typeParts(type) {
-    return bdParts(type).map(typeKey).filter(k => TYPE_COLOR[k]).map(k => ({ key: k, label: cap(k), color: TYPE_COLOR[k] }));
+    return bdParts(type).map(typeKey).filter(k => TYPE_COLOR[k]).map(k => ({ key: k, label: t('type.' + k), color: TYPE_COLOR[k] }));
   }
   function condIcon(icon, desc) {
     const map = { '01': '☀️', '02': '🌤️', '03': '⛅', '04': '☁️', '09': '🌧️', '10': '🌦️', '11': '⛈️', '13': '🌨️', '50': '🌫️' };
@@ -612,10 +602,10 @@
     return '🌡️';
   }
   function shortDayName(date, idx) {
-    if (idx === 0) return 'Today';
-    if (idx === 1) return 'Tomorrow';
+    if (idx === 0) return t('day.today');
+    if (idx === 1) return t('day.tomorrow');
     const d = new Date(date + 'T00:00:00');
-    return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.getDate();
+    return cap(d.toLocaleDateString(intl(), { weekday: 'short' })) + ' ' + d.getDate();
   }
 
   function buildCards(list, spaceEntry, u, alertList) {
@@ -628,25 +618,25 @@
 
       let action, doList, avoidList;
       if (!parts.length) {
-        action = 'No calendar guidance for this day'; doList = ['check back soon']; avoidList = ['planning around it'];
+        action = t('plan.noGuidance'); doList = [t('plan.checkBack')]; avoidList = [t('plan.planningAround')];
       } else if (parts.length === 1) {
         const k = parts[0].key;
-        action = ACTION[k]; doList = [DO_TEXT[k]]; avoidList = [AVOID_TEXT[k]];
+        action = P('action', k); doList = [P('doText', k)]; avoidList = [P('avoidText', k)];
       } else {
         const a = parts[0].key, b = parts[1].key;
-        action = hasRest ? 'Light upkeep only; hold off on sowing and planting' : cap(SHORT_PHRASE[a]) + ', then ' + SHORT_PHRASE[b];
-        doList = [DO_SHORT[a] + ', then ' + DO_SHORT[b]];
-        avoidList = Array.from(new Set([AVOID_SHORT[a], AVOID_SHORT[b]]));
+        action = hasRest ? t('plan.lightUpkeep') : cap(t('plan.then', { a: P('short', a), b: P('short', b) }));
+        doList = [t('plan.then', { a: P('doShort', a), b: P('doShort', b) })];
+        avoidList = Array.from(new Set([P('avoidShort', a), P('avoidShort', b)]));
       }
-      if (pop >= 0.5) { doList = [...doList, 'cover seedlings']; avoidList = [...avoidList, 'overwatering']; }
-      if (hot) avoidList = [...avoidList, 'transplanting in the heat'];
+      if (pop >= 0.5) { doList = [...doList, t('plan.coverSeedlings')]; avoidList = [...avoidList, t('plan.overwatering')]; }
+      if (hot) avoidList = [...avoidList, t('plan.heatTransplant')];
 
       const tags = [];
       if (idx === 0) {
         for (const a of (alertList || [])) {
-          if (a.kind === 'rest') tags.push({ kind: 'rest', icon: '⏸️', text: parts.length > 1 ? 'Includes rest' : 'No sowing', title: a.text });
-          else if (a.kind === 'rain') tags.push({ kind: 'rain', icon: '🌧️', text: 'Rain likely', title: a.text });
-          else if (a.kind === 'space') tags.push({ kind: 'space', icon: '⚡', text: (spaceEntry && spaceEntry.kp_now >= 5) ? 'Space storm' : 'Space unsettled', title: a.text });
+          if (a.kind === 'rest') tags.push({ kind: 'rest', icon: '⏸️', text: parts.length > 1 ? t('tags.includesRest') : t('tags.noSowing'), title: a.text });
+          else if (a.kind === 'rain') tags.push({ kind: 'rain', icon: '🌧️', text: t('tags.rainLikely'), title: a.text });
+          else if (a.kind === 'space') tags.push({ kind: 'space', icon: '⚡', text: (spaceEntry && spaceEntry.kp_now >= 5) ? t('tags.spaceStorm') : t('tags.spaceUnsettled'), title: a.text });
         }
       }
 
@@ -655,20 +645,20 @@
         key: item.date,
         dayName: shortDayName(item.date, idx),
         parts,
-        typeLabel: parts.length === 1 ? parts[0].label + ' day' : '',
+        typeLabel: parts.length === 1 ? t('dayType.' + parts[0].key) : '',
         c1: parts.length ? parts[0].color : NEUTRAL_COLOR,
         c2: parts.length ? parts[parts.length - 1].color : NEUTRAL_COLOR,
         iconSvg: bdIconSvg(item.bd ? item.bd.type : ''),
         moonSvg: phase ? moonIconSvg(phase) : '',
-        phase,
+        phase: phaseText(phase),
         action,
         doText: doList.join(', '),
         avoidText: avoidList.join(', '),
         tags,
         wx: w ? { icon: condIcon(w.icon, w.description), temp: formatTemp(w.temp_min, w.temp_max, u), desc: w.description || '', rain: Math.round(pop * 100) } : null,
-        full: item.suggestion,
-        activities: item.bd ? item.bd.activities : '',
-        notes: item.bd ? item.bd.notes : null,
+        full: buildSuggestion(item.bd, item.wx, spaceEntry),
+        activities: item.bd ? calText(item.bd.activities) : '',
+        notes: item.bd && item.bd.notes ? calText(item.bd.notes) : null,
       };
     });
   }
@@ -676,11 +666,11 @@
   // Space weather as a plain word: below Kp 4 is Calm, 4 is Unsettled, 5 and up is Stormy.
   function geoInfo(sp) {
     const kp = sp && sp.kp_now != null ? sp.kp_now : null;
-    if (kp == null) return { word: 'No data', color: '#b6c3d5', action: 'Space weather is unavailable right now', kp: null, max: null };
+    if (kp == null) return { word: t('geo.noData'), color: '#b6c3d5', action: t('geo.actionNoData'), kp: null, max: null };
     const max = sp.kp_max != null ? sp.kp_max : kp;
-    if (kp >= 5) return { word: 'Stormy', color: '#ff8cba', action: 'Energetic day: go easy and keep plans flexible', kp, max };
-    if (kp >= 4) return { word: 'Unsettled', color: '#f2c94c', action: 'A little restless: keep plans flexible', kp, max };
-    return { word: 'Calm', color: '#5ed0d0', action: 'Quiet skies, nothing to plan around', kp, max };
+    if (kp >= 5) return { word: t('geo.stormy'), color: '#ff8cba', action: t('geo.actionStormy'), kp, max };
+    if (kp >= 4) return { word: t('geo.unsettled'), color: '#f2c94c', action: t('geo.actionUnsettled'), kp, max };
+    return { word: t('geo.calm'), color: '#5ed0d0', action: t('geo.actionCalm'), kp, max };
   }
 
   function toggleCard(key) {
@@ -703,7 +693,7 @@
       const kpPromise = fetchKp().catch(() => null);
       let rows = [], note = '';
       try {
-        if (!OWM_KEY) throw friendly('Weather isn’t available right now.');
+        if (!OWM_KEY) throw friendly(t('errors.wxUnavailable'));
         if (!loc) {
           const resolved = await resolveLocation(zip);
           loc = resolved; locationName = resolved.name;
@@ -713,9 +703,9 @@
         rows = await fetchForecast(loc.lat, loc.lon);
         lastRows = rows; lastRowsKey = loc.lat + ',' + loc.lon;
       } catch (err) {
-        note = (err && err.friendly) ? err.message : 'Weather isn’t available right now.';
+        note = (err && err.friendly) ? err.message : t('errors.wxUnavailable');
         if (loc && lastRowsKey === loc.lat + ',' + loc.lon && lastRows.length) {
-          rows = lastRows; note = 'Couldn’t refresh the weather just now. Showing the last update.';
+          rows = lastRows; note = t('errors.stale');
         }
       }
       space = (await kpPromise) || space;
@@ -733,7 +723,7 @@
       lastUpdated = new Date().toISOString();
       hasData = true;
     } catch (err) {
-      error = 'Unable to load data: ' + (err?.message || 'unknown error');
+      error = t('app.unableToLoad', { msg: err?.message || t('app.unknownError') });
     } finally {
       loading = false;
     }
@@ -754,7 +744,7 @@
       }
       await refresh();
     } catch (err) {
-      locError = (err && err.friendly) ? err.message : 'Something went wrong looking that up. Please try again.';
+      locError = (err && err.friendly) ? err.message : t('errors.lookupFailed');
     } finally {
       locating = false;
     }
@@ -774,7 +764,7 @@
     slideIndex = ((newIdx % count) + count) % count;
     const slide = visibleSlides[slideIndex];
     if (slide?.id === 'bd-outlook') { bdPageIndex = 0; bdPagerStart(); }
-    else if (slide?.id === 'kosmogrow') { kosmoTipIndex = (kosmoTipIndex + 1) % KOSMO_TIPS.length; scheduleNext(scrollIntervalMs); }
+    else if (slide?.id === 'kosmogrow') { kosmoTipIndex = (kosmoTipIndex + 1) % KOSMO_TIP_COUNT; scheduleNext(scrollIntervalMs); }
     else { scheduleNext(scrollIntervalMs); }
   }
 
@@ -801,6 +791,16 @@
   }
 
   // ── Settings ───────────────────────────────────────────────────────────────
+  // The language applies at once and is remembered (like the card style). Page translation stays off (translate="no").
+  async function setLang(v) {
+    if (!LANGS.includes(v) || v === lang) return;
+    v = await loadLang(v);
+    lang = v; t = makeT(v); saveLang(v);
+    if (typeof document !== 'undefined') document.documentElement.lang = v;
+    locError = '';
+    if (hasData) refresh();   // rebuilds the day texts and fetches weather descriptions in the new language
+  }
+
   function loadPrefs() {
     if (typeof localStorage === 'undefined') return;
     const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || '{}');
@@ -929,6 +929,7 @@
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
   onMount(() => {
+    document.documentElement.lang = lang;
     loadPrefs();
     const saved = loadScreens();
     visibleSlideIds = saved; screenPickerSelected = new Set(saved);
@@ -963,46 +964,47 @@
 <svelte:window on:keydown={onKeydown} />
 <audio bind:this={audioEl} preload="none" style="display:none"></audio>
 
+{#key lang}
 <div class="container-fluid py-2" id="app-root" class:card-style-clean={cardStyle === 'clean'} class:card-style-glow={cardStyle === 'glow'}>
   <!-- Header -->
   <div class="d-flex align-items-center justify-content-between mb-2 flex-shrink-0 flex-wrap gap-2 app-header">
     <div class="header-text">
       <h1 class="hero-title fw-bold mb-0">KosmoStream</h1>
-      <div class="small text-secondary header-sub"><span>Cosmic-aligned planting stream</span></div>
+      <div class="small text-secondary header-sub"><span>{t('app.tagline')}</span></div>
       {#if locationName}<div class="header-loc d-sm-none" title={locationName}><span aria-hidden="true">📍</span> {locationName}</div>{/if}
     </div>
     <div class="d-flex gap-2 align-items-center flex-wrap">
-      {#if locationName}<span class="badge-soft d-none d-sm-inline">{locationName} · {todayISO()}</span>{/if}
+      {#if locationName}<span class="badge-soft d-none d-sm-inline notranslate">{locationName} · {todayISO()}</span>{/if}
       <!-- ZIP input (desktop only — mobile gets it in the bottom bar) -->
       <div class="d-none d-sm-flex gap-1 align-items-center" style="position:relative;">
         {#if zipNeedsSetup}
-          <span class="zip-hint">📍 Set your location</span>
+          <span class="zip-hint">📍 {t('loc.setLocation')}</span>
         {/if}
         <span class="zip-label" aria-hidden="true">📍</span>
-        <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} type="text" inputmode="text" maxlength="80" placeholder="ZIP or City, Country" bind:value={zipInput}
+        <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} type="text" inputmode="text" maxlength="80" placeholder={t('loc.placeholder')} bind:value={zipInput}
           on:keydown={e => e.key === 'Enter' && applyZip()}
           on:input={() => locError = ''}
           on:focus={() => zipNeedsSetup = false}
           autocomplete="postal-code"
-          aria-label="ZIP code, or city and country" />
-        <button class="btn btn-sm btn-outline-light pill-btn" on:click={applyZip} disabled={locating}>{locating ? '…' : 'Go'}</button>
+          aria-label={t('loc.aria')} />
+        <button class="btn btn-sm btn-outline-light pill-btn" on:click={applyZip} disabled={locating}>{locating ? '…' : t('loc.go')}</button>
         {#if locError}<div class="loc-error loc-error--desktop" role="alert">{locError}</div>{/if}
       </div>
       <div class="d-none d-sm-flex gap-2 align-items-center">
-        <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>Settings</button>
+        <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>{t('header.settings')}</button>
         <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:click|stopPropagation={handleMusicButton}
           title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
           {muted ? '🔇' : '🔊'}
         </button>
       </div>
       <button class="btn btn-sm btn-outline-light pill-btn legend-btn" on:click={() => showLegend = true}
-        aria-label="What the day types mean" title="What the day types mean">?</button>
+        aria-label={t('header.legendButton')} title={t('header.legendButton')}>?</button>
       <a class="btn btn-sm btn-outline-light pill-btn"
          href="https://kosmogrow.com/kosmostream-guide.html"
          target="_blank"
          rel="noopener noreferrer"
-         title="KosmoStream Science Guide"
-         aria-label="Science Guide"
+         title={t('header.guideTitle')}
+         aria-label={t('header.guideLabel')}
          style="display:inline-flex;align-items:center;justify-content:center;">📚</a>
     </div>
   </div>
@@ -1014,20 +1016,20 @@
     <div class="d-flex align-items-center justify-content-center" style="flex:1;">
       <div class="glass p-4 text-center">
         <div class="spinner-border text-light mb-2" role="status"></div>
-        <div>Loading data…</div>
+        <div>{t('app.loading')}</div>
       </div>
     </div>
   {:else if error}
     <div class="d-flex align-items-center justify-content-center" style="flex:1;">
       <div class="glass p-4 text-center" style="max-width:480px; border-color:#e74c3c;">
-        <div style="color:#e74c3c; font-weight:600; margin-bottom:.5rem;">Error</div>
+        <div style="color:#e74c3c; font-weight:600; margin-bottom:.5rem;">{t('app.errorTitle')}</div>
         <div class="text-secondary">{error}</div>
       </div>
     </div>
   {:else}
     <div id="slides-wrapper" on:touchstart={onTouchStart} on:touchend={onTouchEnd}>
-      <button class="slide-nav slide-nav-prev" on:click={prevSlideNav} aria-label="Previous">&#8249;</button>
-      <button class="slide-nav slide-nav-next" on:click={advanceSlide} aria-label="Next">&#8250;</button>
+      <button class="slide-nav slide-nav-prev" on:click={prevSlideNav} aria-label={t('nav.prev')}>&#8249;</button>
+      <button class="slide-nav slide-nav-next" on:click={advanceSlide} aria-label={t('nav.next')}>&#8250;</button>
 
       {#each visibleSlides as slide, i}
         <section class="view-slide" class:active={i === slideIndex} class:fluid={FLUID_SLIDES.includes(slide.id)} data-slide={slide.id}>
@@ -1035,25 +1037,25 @@
           {#if slide.id === 'current'}
           <!-- ── Slide 1: Today ─────────────────────────────────────────────── -->
           <div class="section-row">
-            <div class="section-title">Today</div>
+            <div class="section-title">{t('slides.current.short')}</div>
           </div>
           <div class="glass p-3">
             <div class="cards cards--today">
               {#if cards[0]}
-                <VCard card={cards[0]} open={!!expanded['current']} uid="vc-current" on:toggle={() => toggleCard('current')} />
+                <VCard {t} card={cards[0]} open={!!expanded['current']} uid="vc-current" on:toggle={() => toggleCard('current')} />
               {:else}
-                <div class="vcard vcard--static"><div class="vc-action">No data for today yet</div></div>
+                <div class="vcard vcard--static"><div class="vc-action">{t('today.noData')}</div></div>
               {/if}
-              <div class="vcard vcard--geo" role="group" aria-label="Space weather">
+              <div class="vcard vcard--geo" role="group" aria-label={t('geo.label')}>
                 <div class="vc-head">
                   <span class="vc-icon geo-ic" aria-hidden="true">🌌</span>
-                  <span class="vc-day">Space weather</span><span class="vc-sep" aria-hidden="true">·</span>
+                  <span class="vc-day">{t('geo.label')}</span><span class="vc-sep" aria-hidden="true">·</span>
                   <span class="vc-type geo-word" style="color:{geo.color}">{geo.word}</span>
                 </div>
                 <div class="vc-action">{geo.action}</div>
                 <div class="geo-kp">
                   {#if space && space.kp_now != null}
-                    <div class="kp-bar" role="img" aria-label="Kp index {space.kp_now} of 9">
+                    <div class="kp-bar" role="img" aria-label={t('geo.kpAria', { kp: space.kp_now })}>
                       {#each Array.from({length:9},(_,i)=>i+1) as seg}
                         <div class="kp-cell" style={seg <= Math.floor(space.kp_now) ? 'background:' + kpSegColor(seg) : ''}></div>
                       {/each}
@@ -1067,48 +1069,48 @@
 
           {:else if slide.id === 'outlook-3'}
           <!-- ── Slide 2: Next 3 days ──────────────────────────────────────── -->
-          <div class="section-row"><div class="section-title">Next 3 days</div></div>
+          <div class="section-row"><div class="section-title">{t('slides.outlook-3.short')}</div></div>
           <div class="glass p-3">
             <div class="cards cards--3">
               {#each cards.slice(0,3) as c (c.key)}
-                <VCard card={c} open={!!expanded['o3-' + c.key]} uid={'vc-o3-' + c.key} on:toggle={() => toggleCard('o3-' + c.key)} />
+                <VCard {t} card={c} open={!!expanded['o3-' + c.key]} uid={'vc-o3-' + c.key} on:toggle={() => toggleCard('o3-' + c.key)} />
               {/each}
             </div>
           </div>
 
           {:else if slide.id === 'outlook-7'}
           <!-- ── Slide 3: Week ahead ───────────────────────────────────────── -->
-          <div class="section-row"><div class="section-title">Week ahead</div></div>
+          <div class="section-row"><div class="section-title">{t('slides.outlook-7.short')}</div></div>
           <div class="glass p-3">
             <div class="cards cards--3">
               {#each cards.slice(3,6) as c (c.key)}
-                <VCard card={c} open={!!expanded['o7-' + c.key]} uid={'vc-o7-' + c.key} on:toggle={() => toggleCard('o7-' + c.key)} />
+                <VCard {t} card={c} open={!!expanded['o7-' + c.key]} uid={'vc-o7-' + c.key} on:toggle={() => toggleCard('o7-' + c.key)} />
               {:else}
-                <div class="muted">Extended forecast not available yet.</div>
+                <div class="muted">{t('week.none')}</div>
               {/each}
             </div>
           </div>
 
           {:else if slide.id === 'almanac'}
           <!-- ── Slide 4: Enhanced Almanac ────────────────────────────────── -->
-          <div class="section-title">Enhanced Almanac</div>
+          <div class="section-title">{t('slides.almanac.label')}</div>
           <div class="glass p-3">
             <div class="row g-3">
               <div class="col-12">
                 <div class="card-dark p-3">
                   {#if moonPhases.length}
-                    <div class="fw-bold mb-2">Moon Phases</div>
+                    <div class="fw-bold mb-2">{t('almanac.moonPhases')}</div>
                     <div class="d-flex flex-wrap gap-2 mb-3">
                       {#each moonPhases as m}
                         <div class="d-flex align-items-center gap-2 px-2 py-1 rounded" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);">
                           {@html moonIconSvg(m.phase)}
-                          <span class="small">{m.phase}</span>
-                          <span class="text-secondary small">{m.date}</span>
+                          <span class="small">{phaseText(m.phase)}</span>
+                          <span class="text-secondary small notranslate moon-date" data-date={m.date}>{shortDate(m.date)}</span>
                         </div>
                       {/each}
                     </div>
                   {:else}
-                    <div class="text-secondary">Moon phase dates will appear here shortly.</div>
+                    <div class="text-secondary">{t('almanac.pending')}</div>
                   {/if}
                 </div>
               </div>
@@ -1118,8 +1120,8 @@
           {:else if slide.id === 'bd-outlook'}
           <!-- ── Slide 5: Biodynamic Outlook ──────────────────────────────── -->
           <div class="d-flex justify-content-between align-items-center mb-1">
-            <div class="section-title mb-0">Biodynamic Outlook</div>
-            {#if bdTotalPages > 1}<button class="badge-soft bd-page-btn" on:click={advanceBdPage} title="Tap to advance page">{bdPageIndex+1} / {bdTotalPages}</button>{/if}
+            <div class="section-title mb-0">{t('slides.bd-outlook.label')}</div>
+            {#if bdTotalPages > 1}<button class="badge-soft bd-page-btn" on:click={advanceBdPage} title={t('bd.pageTitle')}>{bdPageIndex+1} / {bdTotalPages}</button>{/if}
           </div>
           <div class="glass p-3">
             {#if bdPageRanges.length}
@@ -1130,31 +1132,31 @@
                       <div class="d-flex align-items-center mb-1 gap-1">
                         {@html bdIconSvg(r.type)}
                         {#if r.phase}{@html moonIconSvg(r.phase)}{/if}
-                        <div class="fw-semibold small">{r.display_range}</div>
+                        <div class="fw-semibold small notranslate bd-range">{r.display_range}</div>
                       </div>
-                      <div class="small text-uppercase">{r.type}</div>
-                      <div class="text-secondary" style="font-size:.8rem;">{r.phase}</div>
-                      {#if r.activities}<div class="text-secondary" style="font-size:.8rem;">{r.activities}</div>{/if}
+                      <div class="small text-uppercase">{typeText(r.type)}</div>
+                      <div class="text-secondary" style="font-size:.8rem;">{phaseText(r.phase)}</div>
+                      {#if r.activities}<div class="text-secondary" style="font-size:.8rem;">{calText(r.activities)}</div>{/if}
                     </div>
                   </div>
                 {/each}
               </div>
             {:else}
-              <div class="text-secondary">No biodynamic periods available.</div>
+              <div class="text-secondary">{t('bd.none')}</div>
             {/if}
-            <div class="text-secondary mt-2" style="font-size:.75rem;">Days that change show their second type here.</div>
+            <div class="text-secondary mt-2" style="font-size:.75rem;">{t('bd.changeNote')}</div>
           </div>
 
           {:else if slide.id === 'vinter'}
           <!-- ── Slide 6: Vinter's Outlook ────────────────────────────────── -->
           {#if bd}
           {@const cellar = vinterCellar(bd)}
-          <div class="section-title">Vinter's Outlook</div>
+          <div class="section-title">{t('slides.vinter.label')}</div>
           <div class="glass p-3">
             <div class="row g-3">
               <div class="col-12 col-lg-6">
                 <div class="card-dark p-3 h-100">
-                  <div class="fw-bold mb-2">Cellar Timing Guidance</div>
+                  <div class="fw-bold mb-2">{t('cellar.guidance')}</div>
                   <div class="mb-2" style="line-height:1.5;">
                     <span class="fw-bold" style="color:{cellar.color}">{cellar.label}</span><br>
                     <span class="text-secondary" style="line-height:1.5;">{cellar.text}</span>
@@ -1164,10 +1166,10 @@
               </div>
               <div class="col-12 col-lg-6">
                 <div class="card-dark p-3 h-100">
-                  <div class="fw-bold mb-2">Energy of the Day</div>
+                  <div class="fw-bold mb-2">{t('cellar.energy')}</div>
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="metric-label">Moon Phase</span>
-                    <span class="fw-semibold text-end small">{bd.phase || '—'}</span>
+                    <span class="metric-label">{t('cellar.moonPhase')}</span>
+                    <span class="fw-semibold text-end small">{bd.phase ? phaseText(bd.phase) : '—'}</span>
                   </div>
                   <div class="text-secondary small mb-2">{vinterKp(space)}</div>
                   <div class="text-secondary small">{vinterTemp(wx)}</div>
@@ -1179,19 +1181,19 @@
             </div>
           </div>
           {:else}
-          <div class="section-title">Vinter's Outlook</div>
-          <div class="glass p-4"><div class="muted">Loading data…</div></div>
+          <div class="section-title">{t('slides.vinter.label')}</div>
+          <div class="glass p-4"><div class="muted">{t('app.loading')}</div></div>
           {/if}
 
           {:else if slide.id === 'kosmogrow'}
           <!-- ── Slide 7: KosmoGrow Advantage ─────────────────────────────── -->
-          <div class="section-title">KosmoGrow Advantage</div>
+          <div class="section-title">{t('slides.kosmogrow.label')}</div>
           <div class="glass p-3">
             <div class="card-dark p-3 mb-3">
-              <div class="fw-bold">Rotating Knowledge Nugget</div>
-              <div class="text-secondary mt-1" style="line-height:1.5;">{KOSMO_TIPS[kosmoTipIndex]}</div>
+              <div class="fw-bold">{t('kosmo.nugget')}</div>
+              <div class="text-secondary mt-1" style="line-height:1.5;">{t('kosmo.tips')[kosmoTipIndex]}</div>
             </div>
-            <div class="text-secondary small">Premium lane for compost teas, biochar, biodynamic preps, and Kosmophytotrophia synergy. Tips rotate each pass.</div>
+            <div class="text-secondary small">{t('kosmo.premium')}</div>
           </div>
           {/if}
 
@@ -1202,36 +1204,37 @@
 
   <!-- Slide dots (mobile only) -->
   {#if !loading && !error && visibleSlides.length > 0}
-    <div class="dots-caption d-sm-none" aria-live="polite"><b>{visibleSlides[slideIndex] ? visibleSlides[slideIndex].short : ''}</b>&nbsp;<span>·&nbsp;{slideIndex + 1} of {visibleSlides.length}</span></div>
+    <div class="dots-caption d-sm-none" aria-live="polite"><b>{visibleSlides[slideIndex] ? t('slides.' + visibleSlides[slideIndex].id + '.short') : ''}</b>&nbsp;<span>·&nbsp;{t('nav.dotsCount', { n: slideIndex + 1, total: visibleSlides.length })}</span></div>
     <div class="slide-dots d-flex d-sm-none">
       {#each visibleSlides as sl, i}
-        <button class="slide-dot" class:active={i === slideIndex} on:click={() => goToSlide(i)} aria-label="Slide {i+1} of {visibleSlides.length}: {sl.short}" title={sl.short} aria-current={i === slideIndex ? 'true' : undefined}></button>
+        <button class="slide-dot" class:active={i === slideIndex} on:click={() => goToSlide(i)} aria-label={t('nav.dotAria', { n: i + 1, total: visibleSlides.length, name: t('slides.' + sl.id + '.short') })} title={t('slides.' + sl.id + '.short')} aria-current={i === slideIndex ? 'true' : undefined}></button>
       {/each}
     </div>
   {/if}
 
   <!-- Last updated -->
   {#if lastUpdated && !loading}
-    <div class="text-secondary updated-line" style="font-size:.7rem; text-align:right; flex-shrink:0; padding:.25rem .5rem;">Updated {formatDate(lastUpdated)}</div>
+    <div class="text-secondary updated-line notranslate" data-updated={lastUpdated} style="font-size:.7rem; text-align:right; flex-shrink:0; padding:.25rem .5rem;">{t('app.updated', { time: formatDate(lastUpdated) })}</div>
   {/if}
 </div>
+{/key}
 
 <!-- ── Mobile bottom bar (portrait only) ────────────────────────────────── -->
 <div class="bottom-bar d-flex d-sm-none align-items-center gap-2 px-3">
-  <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={() => showSettings = true}>Settings</button>
+  <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={() => showSettings = true}>{t('header.settings')}</button>
   <div class="d-flex gap-1 align-items-center flex-grow-1" style="min-width:0; position:relative;">
     {#if zipNeedsSetup}
-      <span class="zip-hint zip-hint--mobile">📍 Set your location</span>
+      <span class="zip-hint zip-hint--mobile">📍 {t('loc.setLocation')}</span>
     {/if}
     <span class="zip-label" aria-hidden="true">📍</span>
-    <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} style="min-width:0; flex:1;" type="text" inputmode="text" maxlength="80" placeholder="ZIP or City, Country"
+    <input class="zip-input" class:zip-needs-setup={zipNeedsSetup} style="min-width:0; flex:1;" type="text" inputmode="text" maxlength="80" placeholder={t('loc.placeholder')}
       bind:value={zipInput}
       on:keydown={e => e.key === 'Enter' && applyZip()}
       on:input={() => locError = ''}
       on:focus={() => zipNeedsSetup = false}
       autocomplete="postal-code"
-      aria-label="ZIP code, or city and country" />
-    <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : 'Go'}</button>
+      aria-label={t('loc.aria')} />
+    <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : t('loc.go')}</button>
   </div>
   <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click|stopPropagation={handleMusicButton}
     title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
@@ -1244,21 +1247,21 @@
 {#if showLegend}
   <div class="screen-overlay" role="presentation" on:click={() => showLegend = false}>
     <div class="screen-picker legend-dialog" role="dialog" aria-modal="true" aria-labelledby="legend-title" tabindex="-1" on:click|stopPropagation on:keydown|stopPropagation>
-      <h5 class="fw-bold mb-1" id="legend-title">What the day types mean</h5>
-      <p class="small text-secondary mb-2">Each day of the biodynamic calendar suits a different kind of garden work.</p>
-      {#each LEGEND as item}
+      <h5 class="fw-bold mb-1" id="legend-title">{t('legend.title')}</h5>
+      <p class="small text-secondary mb-2">{t('legend.intro')}</p>
+      {#each LEGEND as key}
         <div class="legend-row">
-          {@html bdIconSvg(item.key)}
+          {@html bdIconSvg(key)}
           <div>
-            <div class="fw-semibold" style="color:{TYPE_COLOR[item.key]}">{item.title}</div>
-            <div class="small text-secondary">{item.text}</div>
+            <div class="fw-semibold" style="color:{TYPE_COLOR[key]}">{t('legend.items.' + key + '.title')}</div>
+            <div class="small text-secondary">{t('legend.items.' + key + '.text')}</div>
           </div>
         </div>
       {/each}
-      <p class="small text-secondary mt-2 mb-1"><strong>Days that change.</strong> Some days move from one type to another, like Root → Flower. Both types are shown in order, with their own colours.</p>
-      <p class="small text-secondary mt-2 mb-1"><strong>Reading a card.</strong> The coloured stripe and label show the day type. Tags such as No sowing, Rain likely or Space storm flag today’s alerts. Space weather reads Calm, Unsettled or Stormy. Tap a card to read its full tip.</p>
-      <p class="small text-secondary mb-2">Treat it all as traditional guidance, and let your own soil and weather have the final say.</p>
-      <button class="btn btn-primary w-100" on:click={() => showLegend = false}>Got it</button>
+      <p class="small text-secondary mt-2 mb-1"><strong>{t('legend.changeTitle')}</strong> {t('legend.changeText')}</p>
+      <p class="small text-secondary mt-2 mb-1"><strong>{t('legend.readTitle')}</strong> {t('legend.readText')}</p>
+      <p class="small text-secondary mb-2">{t('legend.finalNote')}</p>
+      <button class="btn btn-primary w-100" on:click={() => showLegend = false}>{t('legend.gotIt')}</button>
     </div>
   </div>
 {/if}
@@ -1267,57 +1270,64 @@
 {#if showSettings}
   <div class="screen-overlay">
     <div class="screen-picker">
-      <h5 class="fw-bold">Settings</h5>
+      <h5 class="fw-bold">{t('settings.title')}</h5>
+      <!-- Language (applies at once and is remembered) -->
+      <div class="mb-3">
+        <label class="form-label small" for="cfg-lang">{t('settings.language')}</label>
+        <select id="cfg-lang" class="form-select form-select-sm" value={lang} on:change={e => setLang(e.currentTarget.value)}>
+          {#each LANGS as l}<option value={l} lang={l}>{LANG_NAMES[l]}</option>{/each}
+        </select>
+      </div>
       <!-- Screens -->
       <div class="mb-3">
         <div class="d-flex justify-content-between align-items-center mb-1">
-          <label class="form-label small fw-semibold mb-0">Screens</label>
+          <span class="form-label small fw-semibold mb-0" id="cfg-screens-label">{t('settings.screens')}</span>
           <button class="btn btn-link btn-sm p-0 text-secondary" style="font-size:.75rem;"
-            on:click={() => { screenPickerSelected = new Set(SLIDE_META.map(s=>s.id)); }}>Select all</button>
+            on:click={() => { screenPickerSelected = new Set(SLIDE_META.map(s=>s.id)); }}>{t('settings.selectAll')}</button>
         </div>
-        <div style="max-height:160px; overflow-y:auto;">
+        <div style="max-height:160px; overflow-y:auto;" role="group" aria-labelledby="cfg-screens-label">
           {#each SLIDE_META as s}
             <div class="form-check mb-1">
               <input class="form-check-input" type="checkbox" id="cfg-{s.id}" checked={screenPickerSelected.has(s.id)}
                 on:change={() => toggleScreen(s.id)} />
-              <label class="form-check-label" for="cfg-{s.id}">{s.label}</label>
+              <label class="form-check-label" for="cfg-{s.id}">{t('slides.' + s.id + '.label')}</label>
             </div>
           {/each}
         </div>
       </div>
       <!-- Units -->
       <div class="mb-2">
-        <label class="form-label small">Units</label>
-        <select class="form-select form-select-sm" bind:value={units} on:change={() => chooseUnits(units)}>
-          <option value="metric">Metric (°C)</option>
-          <option value="imperial">Imperial (°F)</option>
+        <label class="form-label small" for="cfg-units">{t('settings.units')}</label>
+        <select id="cfg-units" class="form-select form-select-sm" bind:value={units} on:change={() => chooseUnits(units)}>
+          <option value="metric">{t('settings.metric')}</option>
+          <option value="imperial">{t('settings.imperial')}</option>
         </select>
       </div>
       <!-- Card style -->
       <fieldset class="card-style-field mb-3">
-        <legend class="form-label small mb-1">Card style</legend>
+        <legend class="form-label small mb-1">{t('settings.cardStyle')}</legend>
         <div class="card-style-seg">
           <label class="card-style-opt" class:active={cardStyle === 'clean'}>
             <input type="radio" name="cardStyle" value="clean" checked={cardStyle === 'clean'} on:change={() => setCardStyle('clean')} />
-            <span>Clean</span>
+            <span>{t('settings.clean')}</span>
           </label>
           <label class="card-style-opt" class:active={cardStyle === 'glow'}>
             <input type="radio" name="cardStyle" value="glow" checked={cardStyle === 'glow'} on:change={() => setCardStyle('glow')} />
-            <span>Glow</span>
+            <span>{t('settings.glow')}</span>
           </label>
         </div>
       </fieldset>
       <div class="form-check form-switch mb-2">
         <input class="form-check-input" type="checkbox" id="toggleKiosk" bind:checked={kioskMode} />
-        <label class="form-check-label" for="toggleKiosk">Kiosk mode (fullscreen)</label>
+        <label class="form-check-label" for="toggleKiosk">{t('settings.kiosk')}</label>
       </div>
       <div class="mb-3">
-        <label class="form-label small">Scroll speed (seconds per slide)</label>
-        <input type="number" min="5" max="60" step="1" class="form-control form-control-sm" bind:value={scrollSeconds} />
+        <label class="form-label small" for="cfg-scroll">{t('settings.scrollSpeed')}</label>
+        <input id="cfg-scroll" type="number" min="5" max="60" step="1" class="form-control form-control-sm" bind:value={scrollSeconds} />
       </div>
       <div class="d-flex gap-2">
-        <button class="btn btn-primary w-100" on:click={savePrefs}>Save</button>
-        <button class="btn btn-outline-light" on:click={() => showSettings = false}>Cancel</button>
+        <button class="btn btn-primary w-100" on:click={savePrefs}>{t('settings.save')}</button>
+        <button class="btn btn-outline-light" on:click={() => showSettings = false}>{t('settings.cancel')}</button>
       </div>
     </div>
   </div>
