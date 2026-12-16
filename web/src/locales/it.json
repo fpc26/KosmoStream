@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "name": "Italiano"
+  },
+  "app": {
+    "tagline": "Il flusso della semina in sintonia con il cosmo",
+    "loading": "Caricamento dati…",
+    "errorTitle": "Errore",
+    "unableToLoad": "Impossibile caricare i dati: {msg}",
+    "unknownError": "errore sconosciuto",
+    "updated": "Aggiornato: {time}"
+  },
+  "loc": {
+    "setLocation": "Imposta la tua località",
+    "placeholder": "CAP o Città, Paese",
+    "aria": "Codice postale, oppure città e paese",
+    "go": "Vai"
+  },
+  "header": {
+    "settings": "Impostazioni",
+    "mute": "Disattiva audio",
+    "unmute": "Attiva audio",
+    "legendButton": "Cosa significano i tipi di giorno",
+    "guideTitle": "Guida scientifica di KosmoStream",
+    "guideLabel": "Guida scientifica"
+  },
+  "nav": {
+    "prev": "Precedente",
+    "next": "Successiva",
+    "dotsCount": "{n} di {total}",
+    "dotAria": "Schermata {n} di {total}: {name}"
+  },
+  "slides": {
+    "current": {
+      "label": "Condizioni attuali",
+      "short": "Oggi"
+    },
+    "outlook-3": {
+      "label": "Previsioni per la semina",
+      "short": "Prossimi 3 giorni"
+    },
+    "outlook-7": {
+      "label": "Previsioni estese per la semina",
+      "short": "Settimana in arrivo"
+    },
+    "almanac": {
+      "label": "Almanacco avanzato",
+      "short": "Almanacco lunare"
+    },
+    "bd-outlook": {
+      "label": "Prospettiva biodinamica",
+      "short": "Prossimo mese"
+    },
+    "vinter": {
+      "label": "Prospettiva per la cantina",
+      "short": "Cantina"
+    },
+    "kosmogrow": {
+      "label": "Il vantaggio KosmoGrow",
+      "short": "KosmoGrow"
+    }
+  },
+  "day": {
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "todayWith": "Oggi ({date})",
+    "tomorrowWith": "Domani ({date})"
+  },
+  "type": {
+    "fruit": "Frutto",
+    "root": "Radice",
+    "leaf": "Foglia",
+    "flower": "Fiore",
+    "rest": "Riposo",
+    "barren": "Sterile",
+    "transition": "da {a} a {b}"
+  },
+  "dayType": {
+    "fruit": "Giorno frutto",
+    "root": "Giorno radice",
+    "leaf": "Giorno foglia",
+    "flower": "Giorno fiore",
+    "rest": "Giorno di riposo",
+    "barren": "Giorno sterile"
+  },
+  "phase": {
+    "New Moon": "Luna nuova",
+    "First Quarter": "Primo quarto",
+    "Full Moon": "Luna piena",
+    "Last Quarter": "Ultimo quarto",
+    "Third Quarter": "Ultimo quarto",
+    "Waxing Crescent": "Falce crescente",
+    "Waxing Gibbous": "Gibbosa crescente",
+    "Waning Gibbous": "Gibbosa calante",
+    "Waning Crescent": "Falce calante"
+  },
+  "cal": {
+    "Rest/avoid sowing": "Riposo/evitare le semine",
+    "harvest/store": "raccolta/conservazione",
+    "fertilize/transplant": "concimazione/trapianto",
+    "weed/mow/prune to reduce": "diserbo/sfalcio/potatura per contenere",
+    "Rest, meditate": "Riposo, meditazione",
+    "Sow/plant above-ground (esp. fruit plants, cereals, flowers)": "Semina/messa a dimora delle colture fuori terra (spec. piante da frutto, cereali, fiori)",
+    "Sow/plant above-ground (esp. leaf plants, cereals, herbs, cucumbers)": "Semina/messa a dimora delle colture fuori terra (spec. piante da foglia, cereali, erbe aromatiche, cetrioli)",
+    "Sow/plant above-ground (esp. flowers, cereals)": "Semina/messa a dimora delle colture fuori terra (spec. fiori, cereali)",
+    "Sow/plant below-ground (esp. roots)": "Semina/messa a dimora delle colture sotterranee (spec. radici)",
+    "mow/graft/prune for growth": "sfalcio/innesto/potatura per stimolare la crescita",
+    "mow/prune for growth": "sfalcio/potatura per stimolare la crescita",
+    "mow/prune to reduce": "sfalcio/potatura per contenere",
+    "plant trees/shrubs": "messa a dimora di alberi/arbusti",
+    "harvest/fertilize/transplant": "raccolta/concimazione/trapianto",
+    "pick medicinal herbs": "raccolta delle erbe officinali",
+    "Optimum planting (pre-Full Moon)": "Messa a dimora ottimale (prima della luna piena)",
+    "Moon opp. Saturn (spray)": "Luna in opposizione a Saturno (irrorazioni)",
+    "New Moon": "Luna nuova",
+    "First Quarter": "Primo quarto",
+    "Full Moon": "Luna piena",
+    "Last Quarter": "Ultimo quarto",
+    "Third Quarter": "Ultimo quarto",
+    "Waxing Crescent": "Falce crescente",
+    "Waxing Gibbous": "Gibbosa crescente",
+    "Waning Gibbous": "Gibbosa calante",
+    "Waning Crescent": "Falce calante"
+  },
+  "today": {
+    "noData": "Ancora nessun dato per oggi"
+  },
+  "geo": {
+    "label": "Meteo spaziale",
+    "noData": "Nessun dato",
+    "stormy": "Tempestoso",
+    "unsettled": "Instabile",
+    "calm": "Calmo",
+    "actionNoData": "Il meteo spaziale non è disponibile al momento",
+    "actionStormy": "Giornata energica: vai con calma e tieni i piani flessibili",
+    "actionUnsettled": "Un po’ irrequieto: tieni i piani flessibili",
+    "actionCalm": "Cielo tranquillo, niente di cui tener conto",
+    "kpAria": "Indice Kp {kp} su 9"
+  },
+  "week": {
+    "none": "Previsioni estese non ancora disponibili."
+  },
+  "almanac": {
+    "moonPhases": "Fasi lunari",
+    "pending": "Le date delle fasi lunari appariranno qui a breve."
+  },
+  "bd": {
+    "pageTitle": "Tocca per passare alla pagina successiva",
+    "none": "Nessun periodo biodinamico disponibile.",
+    "changeNote": "Qui i giorni che cambiano mostrano il loro secondo tipo."
+  },
+  "cellar": {
+    "guidance": "Indicazioni per la cantina",
+    "energy": "Energia del giorno",
+    "moonPhase": "Fase lunare",
+    "label": {
+      "fruit": "Giorno frutto",
+      "flower": "Giorno fiore",
+      "root": "Giorno radice",
+      "leaf": "Giorno foglia",
+      "rest": "Giorno di riposo",
+      "barren": "Giorno sterile",
+      "unclassified": "Giorno non classificato"
+    },
+    "text": {
+      "fruit": "Ideale per degustazioni, imbottigliamento e assemblaggi — aspettati slancio aromatico e un frutto espressivo.",
+      "flower": "I vini si aprono con espressività. Ottimo per le valutazioni aromatiche e per travasi accurati.",
+      "root": "I vini tendono a chiudersi e a mostrare note terrose. Rimanda imbottigliamento, degustazioni e lavori sugli aromi.",
+      "leaf": "I vini possono mostrare note verdi. Si consiglia un intervento minimo in cantina.",
+      "rest": "Rimanda tutte le operazioni di cantina importanti — travasa, imbottiglia o degusta un altro giorno.",
+      "barren": "Periodo sterile: evita del tutto degustazioni, imbottigliamento e valutazioni aromatiche.",
+      "unclassified": "Osserva e prendi nota; rimanda le valutazioni finché il tipo di giorno non è chiaro."
+    },
+    "moon": {
+      "waxing": "Luna crescente — i vini si aprono e si ossigenano bene. Adatta ai travasi.",
+      "waning": "Luna calante — preferisci imbottigliamento, tappatura e decantazione. I vini si armonizzano.",
+      "full": "Luna piena — l’energia è al culmine; i vini possono essere instabili. Degusta con attenzione e annota i risultati.",
+      "new": "Luna nuova — i vini tendono a essere stabili e chiusi. Adatta alla filtrazione.",
+      "firstQuarter": "Primo quarto — energia in crescita. Adatto all’ossigenazione e a dare slancio agli aromi.",
+      "lastQuarter": "Ultimo quarto — energia in calo. Favorisce i travasi per la limpidezza e gli imbottigliamenti di precisione.",
+      "phase": "Fase: {phase}.",
+      "unavailable": "Dati sulla fase lunare non disponibili."
+    },
+    "kp": {
+      "unavailable": "Dati geomagnetici non disponibili.",
+      "high": "⚡ Attività geomagnetica elevata (Kp {kp}) — sensibilità accentuata durante le degustazioni.",
+      "mid": "Kp {kp} — attività lieve; tieni d’occhio la costanza degli aromi.",
+      "low": "Kp {kp} — condizioni tranquille; ideale per i lavori di cantina di precisione."
+    },
+    "temp": {
+      "ok": "Temperature di cantina entro i valori previsti.",
+      "hot": "⚠ Prevista una massima di {t}°C — verifica che il raffreddamento della cantina sia attivo.",
+      "cold": "❄ Massima fredda di {t}°C — controlla le temperature di fermentazione e il riscaldamento."
+    },
+    "nextHint": "Prossima finestra per le degustazioni: {dayType} — {range}."
+  },
+  "kosmo": {
+    "nugget": "Pillola di sapere a rotazione",
+    "tips": [
+      "Il biochar è a carbonio negativo e la sua struttura porosa, con carica negativa, assorbe minerali e nutrienti per poi rilasciarli lentamente nel corso di decenni.",
+      "I tè di compost aumentano la diversità del bioma del suolo e trasformano la zona delle radici in una festa microbica che libera nutrienti per le piante.",
+      "I preparati biodinamici forniscono apporti ritmici, basati sulla risonanza, che allineano la vitalità del suolo e delle piante ai cicli cosmici.",
+      "Unisci tè di compost, preparati biodinamici e biochar per un trio Kosmophytotrophia: fertilità duratura, casa per i microbi e risonanza ritmica nella zona delle radici."
+    ],
+    "premium": "Spazio premium dedicato a tè di compost, biochar, preparati biodinamici e sinergia Kosmophytotrophia. I consigli cambiano a ogni passaggio."
+  },
+  "legend": {
+    "title": "Cosa significano i tipi di giorno",
+    "intro": "Ogni giorno del calendario biodinamico si presta a un diverso tipo di lavoro nell’orto.",
+    "items": {
+      "fruit": {
+        "title": "Giorni frutto",
+        "text": "Ideali per le colture che coltiviamo per il frutto o il seme: pomodori, peperoni, zucche, fagioli, mais e cereali."
+      },
+      "root": {
+        "title": "Giorni radice",
+        "text": "Ideali per carote, barbabietole, patate e cipolle, oltre a trapianti, pacciamatura e lavori del terreno."
+      },
+      "leaf": {
+        "title": "Giorni foglia",
+        "text": "Ideali per lattuga, spinaci, cavoli, cavolo riccio ed erbe aromatiche, e per irrigazioni e concimazioni fogliari."
+      },
+      "flower": {
+        "title": "Giorni fiore",
+        "text": "Ideali per i fiori e per broccoli, cavolfiori e carciofi. Una bella giornata per piantare fiori per gli impollinatori."
+      },
+      "rest": {
+        "title": "Giorni di riposo",
+        "text": "Una pausa nel ritmo. Niente semine né messe a dimora: metti in ordine, togli le erbacce, fai il compost o semplicemente riposati."
+      }
+    },
+    "changeTitle": "Giorni che cambiano.",
+    "changeText": "Alcuni giorni passano da un tipo all’altro, come Radice → Fiore. Entrambi i tipi sono mostrati in ordine, ciascuno con il suo colore.",
+    "readTitle": "Come leggere una scheda.",
+    "readText": "La striscia colorata e l’etichetta indicano il tipo di giorno. Etichette come Niente semine, Pioggia probabile o Tempesta spaziale segnalano gli avvisi di oggi. Il meteo spaziale indica Calmo, Instabile o Tempestoso. Tocca una scheda per leggere il consiglio completo.",
+    "finalNote": "Consideralo tutto come una guida tradizionale e lascia l’ultima parola al tuo terreno e al tuo meteo.",
+    "gotIt": "Ho capito"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": "Lingua",
+    "screens": "Schermate",
+    "selectAll": "Seleziona tutto",
+    "units": "Unità di misura",
+    "metric": "Metrico (°C)",
+    "imperial": "Imperiale (°F)",
+    "cardStyle": "Stile delle schede",
+    "clean": "Pulito",
+    "glow": "Luminoso",
+    "kiosk": "Modalità chiosco (schermo intero)",
+    "scrollSpeed": "Velocità di scorrimento (secondi per schermata)",
+    "save": "Salva",
+    "cancel": "Annulla"
+  },
+  "card": {
+    "weather": "Meteo",
+    "rain": "Pioggia {n}%",
+    "noForecast": "Previsioni non ancora disponibili",
+    "do": "Da fare:",
+    "avoid": "Da evitare:",
+    "showLess": "Mostra meno",
+    "showFull": "Mostra il consiglio completo",
+    "forecast": "Previsioni:",
+    "bestFor": "Ideale per:",
+    "note": "Nota:",
+    "moon": "Luna:",
+    "moonAria": "Luna: {phase}",
+    "transAria": "{a}, poi {b}"
+  },
+  "advice": {
+    "typePhrase": {
+      "fruit": "lavori sulle colture da frutto",
+      "root": "lavori sulle radici e trapianti",
+      "leaf": "ortaggi a foglia e concimazione fogliare",
+      "flower": "sostegno agli impollinatori e potature leggere"
+    },
+    "base": {
+      "fruit": "Privilegia i lavori sulle colture da frutto; evita potature profonde delle radici.",
+      "root": "Irrigazioni profonde e trapianti; maneggia il fogliame con delicatezza.",
+      "leaf": "Concimazione fogliare e semina di ortaggi a foglia; un’umidità costante aiuta.",
+      "flower": "Sostieni gli impollinatori e fai solo potature leggere; buono per le fioriture.",
+      "rest": "Solo riposo e manutenzione; niente semine né messe a dimora."
+    },
+    "fallback": "Distribuisci i lavori in base al tipo di giorno.",
+    "noData": "Ancora nessun dato biodinamico.",
+    "restPart": "Parte di questa giornata è un periodo di riposo: limitati a piccoli lavori di manutenzione e rimanda semine e messe a dimora.",
+    "moves": "Passa da {a} a {b}: prima {pa}, poi {pb}.",
+    "rain": "Pioggia probabile; rimanda le irrigazioni e proteggi le piantine.",
+    "heat": "In arrivo il caldo; rimanda i trapianti.",
+    "space": "Meteo spaziale attivo (Kp ≥5); aspettati condizioni energiche."
+  },
+  "alerts": {
+    "rest": "Periodo biodinamico di riposo — evita semine e messe a dimora.",
+    "includesRest": "Include un periodo biodinamico di riposo — evita semine e messe a dimora.",
+    "rain": "Alta probabilità di pioggia oggi ({n}%).",
+    "space": "Allerta meteo spaziale: Kp {kp}."
+  },
+  "tags": {
+    "includesRest": "Include riposo",
+    "noSowing": "Niente semine",
+    "rainLikely": "Pioggia probabile",
+    "spaceStorm": "Tempesta spaziale",
+    "spaceUnsettled": "Spazio instabile"
+  },
+  "plan": {
+    "short": {
+      "fruit": "colture da frutto",
+      "root": "lavori sulle radici",
+      "leaf": "ortaggi a foglia",
+      "flower": "fiori e impollinatori",
+      "rest": "piccola manutenzione"
+    },
+    "action": {
+      "fruit": "Semina e cura le colture da frutto",
+      "root": "Trapianta e irriga le radici",
+      "leaf": "Semina e concima gli ortaggi a foglia",
+      "flower": "Sostieni gli impollinatori, pota con leggerezza",
+      "rest": "Niente semine né messe a dimora"
+    },
+    "doText": {
+      "fruit": "curare le colture da frutto",
+      "root": "trapiantare, pacciamare, irrigare a fondo",
+      "leaf": "concimazioni fogliari, seminare ortaggi a foglia",
+      "flower": "fiori per gli impollinatori, potature leggere",
+      "rest": "mettere in ordine, diserbare, fare il compost"
+    },
+    "doShort": {
+      "fruit": "curare le colture da frutto",
+      "root": "trapiantare",
+      "leaf": "seminare ortaggi a foglia",
+      "flower": "piantare per gli impollinatori",
+      "rest": "mettere in ordine"
+    },
+    "avoidShort": {
+      "fruit": "potature profonde delle radici",
+      "root": "ammaccare le foglie",
+      "leaf": "terreno secco",
+      "flower": "potature drastiche",
+      "rest": "seminare"
+    },
+    "avoidText": {
+      "fruit": "potature profonde delle radici",
+      "root": "maneggiare le foglie con poca cura",
+      "leaf": "lasciar seccare il terreno",
+      "flower": "potature drastiche",
+      "rest": "seminare e mettere a dimora"
+    },
+    "noGuidance": "Nessuna indicazione del calendario per questo giorno",
+    "checkBack": "ricontrollare tra poco",
+    "planningAround": "pianificare in base a questo giorno",
+    "lightUpkeep": "Solo piccola manutenzione; rimanda semine e messe a dimora",
+    "then": "{a}, poi {b}",
+    "coverSeedlings": "coprire le piantine",
+    "overwatering": "annaffiare troppo",
+    "heatTransplant": "trapiantare con il caldo"
+  },
+  "errors": {
+    "unreachable": "Non riusciamo a raggiungere il servizio meteo. Controlla la connessione e riprova.",
+    "lookupUnavailable": "La ricerca della località non è disponibile al momento. Riprova più tardi.",
+    "busy": "Il servizio meteo è occupato. Riprova tra un minuto.",
+    "hiccup": "Il servizio meteo ha avuto un intoppo. Riprova.",
+    "notFound": "Non abbiamo trovato quel luogo. Prova un codice postale come 19344, oppure “Città, Stato, Paese” come Lyon, FR.",
+    "empty": "Scrivi un codice postale o un luogo come “Lyon, FR”.",
+    "badChars": "Usa solo lettere e numeri, come “Portland, OR, US” o un codice postale come 19344.",
+    "zipDigits": "I codici ZIP statunitensi hanno 5 cifre. Per gli altri paesi aggiungi il paese, come “20121, IT”, oppure scrivi il nome di una città.",
+    "spotUnavailable": "Il meteo per quel luogo non è disponibile al momento.",
+    "wxUnavailable": "Il meteo non è disponibile al momento.",
+    "stale": "Non è stato possibile aggiornare il meteo. Mostro l’ultimo aggiornamento.",
+    "lookupFailed": "Qualcosa è andato storto durante la ricerca. Riprova."
+  }
+}
