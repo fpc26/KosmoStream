@@ -131,7 +131,7 @@
   $: cards = buildCards(forecast, space, units, alerts, lang);
   $: geo = geoInfo(space, lang);
   // Tooltip and screen-reader label for the music button: "Mute" only while music is playing, otherwise "Unmute" (a tap starts or unmutes it).
-  $: musicLabel = musicStarted && !muted ? t('header.mute') : t('header.unmute');
+  $: musicLabel = musicStarted && !muted && !playBlocked ? t('header.mute') : t('header.unmute');
 
   // ── Helpers ────────────────────────────────────────────────────────────────
   // Local calendar date as YYYY-MM-DD (not UTC, which rolls over in the evening in the Americas).
@@ -851,16 +851,221 @@
   }
 
   // ── Music ──────────────────────────────────────────────────────────────────
+  // Two ways to play the playlist through one <audio> element that the speaker tap unlocks:
+  // 1. Streaming (Media Source Extensions, where MP3 is supported): the element gets one MediaSource
+  //    and play() is called once, inside the tap. Later tracks are appended to the same stream, so the
+  //    source never changes and play() is never called again. Mobile browsers that block autoplay
+  //    (for example Brave on Android) can refuse play() outside a tap, which stops a playlist that
+  //    swaps the src and calls play() again when a track ends.
+  // 2. Classic (fallback): swap the src and call play() when a track ends, as before.
+  let mse = null;
+  let sourceBuffer = null;
+  let mseActive = false;
+  let mseGen = 0;            // bumps when streaming stops, so stale async steps do nothing
+  let mseAppending = false;
+  let mseQueue = [];         // fetched tracks waiting to be appended, in order
+  let mseFetchIndex = 0;     // next playlist index to fetch
+  let mseAppended = [];      // { start, end, name } timeline ranges of appended tracks
+  let mseLastAppended = '';
+  let mseObjectUrl = '';
+  let playBlocked = false;   // the browser refused to start the next track; the next speaker tap resumes
+  let nextPreload = null;    // classic mode: warms the browser cache with the next track
+
+  function mseSupported() {
+    try { return typeof MediaSource !== 'undefined' && MediaSource.isTypeSupported('audio/mpeg'); }
+    catch (e) { return false; }
+  }
+
+  function shuffleAfter(prev) {
+    // A new random order that does not start with the track that just played.
+    const p = shuffle(TRACKS);
+    if (p.length > 1 && p[0] === prev) {
+      const j = 1 + Math.floor(Math.random() * (p.length - 1));
+      [p[0], p[j]] = [p[j], p[0]];
+    }
+    return p;
+  }
+
   function initMusic() {
     if (!audioEl || audioReady) return;
     playlist = shuffle(TRACKS); trackIndex = 0;
-    audioEl.src = playlist[trackIndex]; audioEl.muted = muted; audioReady = true;
-    audioEl.addEventListener('ended', () => {
-      trackIndex = (trackIndex + 1) % playlist.length;
-      if (trackIndex === 0) playlist = shuffle(TRACKS);
-      audioEl.src = playlist[trackIndex];
-      if (!muted) audioEl.play().catch(() => {});
+    audioEl.muted = muted; audioReady = true;
+    audioEl.preload = 'none';
+    audioEl.src = playlist[trackIndex];
+    audioEl.addEventListener('ended', onClassicEnded);
+    audioEl.addEventListener('timeupdate', onMseTimeUpdate);
+    audioEl.addEventListener('playing', () => { playBlocked = false; });
+  }
+
+  function onClassicEnded() {
+    if (mseActive || !audioEl) return;
+    const finished = playlist[trackIndex];
+    trackIndex = (trackIndex + 1) % playlist.length;
+    if (trackIndex === 0) playlist = shuffleAfter(finished);
+    audioEl.src = playlist[trackIndex];
+    if (!muted) playClassic();
+    preloadNextClassic();
+  }
+
+  function playClassic() {
+    if (!audioEl) return;
+    const el = audioEl;
+    const retry = () => {
+      el.removeEventListener('canplay', retry);
+      if (!muted && !mseActive && el.paused) el.play().then(() => { playBlocked = false; }, () => { playBlocked = true; });
+    };
+    el.play().then(() => { playBlocked = false; }, () => {
+      // Not ready yet, or the browser refused: try again when the track can play.
+      el.addEventListener('canplay', retry, { once: true });
+      setTimeout(() => { if (!muted && !mseActive && el.paused) playBlocked = true; }, 1500);
     });
+  }
+
+  function preloadNextClassic() {
+    if (mseActive || typeof Audio === 'undefined') return;
+    const next = playlist[(trackIndex + 1) % playlist.length];
+    try {
+      if (!nextPreload) { nextPreload = new Audio(); nextPreload.preload = 'auto'; nextPreload.muted = true; }
+      nextPreload.src = next;
+      nextPreload.load();
+    } catch (e) { /* preload is best effort */ }
+  }
+
+  // ── Streaming mode ──
+  function startMse() {
+    const el = audioEl;
+    const gen = ++mseGen;
+    mse = new MediaSource();
+    mseActive = true;
+    mseQueue = []; mseAppended = []; mseLastAppended = '';
+    mseFetchIndex = trackIndex;
+    mseObjectUrl = URL.createObjectURL(mse);
+    el.src = mseObjectUrl;
+    el.play().then(() => { playBlocked = false; }, () => { playBlocked = true; });
+    const onOpen = async () => {
+      if (gen !== mseGen) return;
+      try {
+        sourceBuffer = mse.addSourceBuffer('audio/mpeg');
+        sourceBuffer.mode = 'sequence';
+        await pumpMse(gen, true);   // first track, appended piece by piece as it downloads
+        pumpMse(mseGen, false);    // next track, if less than 120 seconds remain ahead
+      } catch (e) { fallbackToClassic(gen); }
+    };
+    if (mse.readyState === 'open') onOpen(); else mse.addEventListener('sourceopen', onOpen, { once: true });
+  }
+
+  function waitUpdate(sb) {
+    return new Promise((resolve, reject) => {
+      const ok = () => { sb.removeEventListener('error', bad); resolve(); };
+      const bad = () => { sb.removeEventListener('updateend', ok); reject(new Error('sourcebuffer error')); };
+      sb.addEventListener('updateend', ok, { once: true });
+      sb.addEventListener('error', bad, { once: true });
+    });
+  }
+
+  // Reads one track from the network and appends it to the stream piece by piece, so playback can
+  // start before the whole track has downloaded. Resolves true when the whole track is appended.
+  async function streamMseTrack(gen) {
+    const el = audioEl;
+    const sb = sourceBuffer;
+    if (mseFetchIndex >= playlist.length) {
+      playlist = shuffleAfter(playlist[playlist.length - 1]);
+      mseFetchIndex = 0;
+    }
+    const name = playlist[mseFetchIndex];
+    const res = await fetch(name);
+    if (!res.ok) throw new Error('track fetch failed');
+    if (gen !== mseGen) return false;
+    // Free space before a new track: drop data that has already played, keeping 10 seconds behind.
+    if (sb.buffered.length && el.currentTime > 15) {
+      sb.remove(0, el.currentTime - 10);
+      await waitUpdate(sb);
+      if (gen !== mseGen) return false;
+    }
+    const start = sb.timestampOffset;
+    let pending = null;   // a piece that did not fit yet
+    const appendPiece = async (piece) => {
+      for (;;) {
+        if (gen !== mseGen) return false;
+        try {
+          sb.appendBuffer(piece);
+          await waitUpdate(sb);
+          return true;
+        } catch (e) {
+          if (!(e && e.name === 'QuotaExceededError')) throw e;
+          // Buffer full: wait until playback frees space, then try the same piece again.
+          await new Promise(r => setTimeout(r, 2000));
+          if (gen !== mseGen) return false;
+          if (sb.buffered.length && el.currentTime > 15 && !sb.updating) {
+            sb.remove(0, el.currentTime - 10);
+            await waitUpdate(sb);
+          }
+        }
+      }
+    };
+    if (res.body && res.body.getReader) {
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!(await appendPiece(value))) return false;
+      }
+    } else {
+      const data = await res.arrayBuffer();
+      if (!(await appendPiece(data))) return false;
+    }
+    if (gen !== mseGen) return false;
+    mseFetchIndex++;
+    const end = sb.buffered.length ? sb.buffered.end(sb.buffered.length - 1) : start;
+    mseAppended.push({ start, end, name });
+    while (mseAppended.length > 3) mseAppended.shift();
+    mseLastAppended = name;
+    return true;
+  }
+
+  async function pumpMse(gen, force) {
+    if (gen !== mseGen || !mseActive || mseAppending || !sourceBuffer || !audioEl) return;
+    const el = audioEl;
+    const last = mseAppended[mseAppended.length - 1];
+    // Start the next track once less than 120 seconds of appended audio remain ahead of playback.
+    if (!force && last && last.end - el.currentTime >= 120) return;
+    mseAppending = true;
+    try {
+      await streamMseTrack(gen);
+    } catch (e) {
+      fallbackToClassic(gen);
+    } finally {
+      mseAppending = false;
+    }
+  }
+
+  function onMseTimeUpdate() {
+    if (!mseActive || !audioEl) return;
+    const t = audioEl.currentTime;
+    const cur = mseAppended.find(r => t >= r.start && t < r.end);
+    if (cur) {
+      const i = playlist.indexOf(cur.name);
+      if (i >= 0) trackIndex = i;
+    }
+    pumpMse(mseGen, false);
+  }
+
+  function stopMse() {
+    mseGen++;
+    mseActive = false;
+    mse = null; sourceBuffer = null; mseQueue = []; mseAppended = [];
+    if (mseObjectUrl) { try { URL.revokeObjectURL(mseObjectUrl); } catch (e) {} mseObjectUrl = ''; }
+  }
+
+  function fallbackToClassic(gen) {
+    if (gen !== mseGen || !audioEl) return;
+    const el = audioEl;
+    const current = mseAppended.find(r => el.currentTime >= r.start && el.currentTime < r.end);
+    stopMse();
+    const i = current ? playlist.indexOf(current.name) : -1;
+    if (i >= 0) trackIndex = i;
+    el.src = playlist[trackIndex];
+    if (!muted && musicStarted) playClassic();
   }
 
   function toggleMute() {
@@ -871,21 +1076,40 @@
     }
     if (!audioEl) return;
     initMusic(); audioEl.muted = muted;
-    if (!muted) audioEl.play().catch(() => {});
+    if (!muted && audioEl.paused) {
+      if (mseActive) audioEl.play().then(() => { playBlocked = false; }, () => { playBlocked = true; });
+      else playClassic();
+    }
+  }
+
+  function startMusic() {
+    musicStarted = true;
+    muted = false;
+    if (audioEl) {
+      initMusic();
+      audioEl.muted = false;
+      if (mseSupported()) {
+        try { startMse(); } catch (e) { audioEl.src = playlist[trackIndex]; playClassic(); }
+      } else {
+        audioEl.preload = 'auto';
+        playClassic();
+        preloadNextClassic();
+      }
+    }
+    if (typeof localStorage !== 'undefined') {
+      const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || '{}');
+      p.muted = false; localStorage.setItem(LS_PREFS_KEY, JSON.stringify(p));
+    }
   }
 
   function handleMusicButton() {
-    if (!musicStarted) {
-      musicStarted = true;
-      muted = false;
-      if (audioEl) { audioEl.muted = false; audioEl.play().catch(() => {}); }
-      if (typeof localStorage !== 'undefined') {
-        const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || '{}');
-        p.muted = false; localStorage.setItem(LS_PREFS_KEY, JSON.stringify(p));
-      }
-    } else {
-      toggleMute();
+    if (!musicStarted) { startMusic(); return; }
+    // The browser stopped the playlist between tracks: this tap resumes it instead of muting.
+    if (!muted && playBlocked && audioEl && audioEl.paused) {
+      audioEl.play().then(() => { playBlocked = false; }, () => {});
+      return;
     }
+    toggleMute();
   }
 
   // ── Touch/keyboard ─────────────────────────────────────────────────────────
@@ -986,8 +1210,8 @@
       <div class="d-none d-sm-flex gap-2 align-items-center">
         <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>{t('header.settings')}</button>
         <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:click={handleMusicButton}
-          title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
-          {muted ? '🔇' : '🔊'}
+          title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted && !playBlocked}>
+          {muted || playBlocked ? '🔇' : '🔊'}
         </button>
       </div>
       <button class="btn btn-sm btn-outline-light pill-btn legend-btn" on:click={() => showLegend = true}
@@ -1230,8 +1454,8 @@
     <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : t('loc.go')}</button>
   </div>
   <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={handleMusicButton}
-    title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
-    {muted ? '🔇' : '🔊'}
+    title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted && !playBlocked}>
+    {muted || playBlocked ? '🔇' : '🔊'}
   </button>
   {#if locError}<div class="loc-error loc-error--mobile" role="alert">{locError}</div>{/if}
 </div>
