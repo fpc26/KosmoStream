@@ -936,20 +936,13 @@
     const onResize = () => { windowWidth = window.innerWidth; measureDensity(); };
     window.addEventListener('resize', onResize);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureDensity);
-    // Pre-load audio to reduce first-play lag; start playback on first user gesture
+    // Prepare the playlist. Music starts only when the user taps or clicks a speaker button.
     initMusic();
-    const startOnInteraction = () => {
-      if (!musicStarted && !muted && audioEl) { musicStarted = true; audioEl.play().catch(() => {}); }
-    };
-    document.addEventListener('click', startOnInteraction, { once: true });
-    document.addEventListener('touchstart', startOnInteraction, { once: true });
     refresh();
     const timer = setInterval(refresh, REFRESH_INTERVAL_MS);
     return () => {
       clearInterval(timer); clearTimeout(slideTimer); clearTimeout(bdPageTimer);
       window.removeEventListener('resize', onResize);
-      document.removeEventListener('click', startOnInteraction);
-      document.removeEventListener('touchstart', startOnInteraction);
     };
   });
 
@@ -992,7 +985,7 @@
       </div>
       <div class="d-none d-sm-flex gap-2 align-items-center">
         <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>{t('header.settings')}</button>
-        <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:touchstart|stopPropagation on:click|stopPropagation={handleMusicButton}
+        <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:click={handleMusicButton}
           title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
           {muted ? '🔇' : '🔊'}
         </button>
@@ -1236,7 +1229,7 @@
       aria-label={t('loc.aria')} />
     <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : t('loc.go')}</button>
   </div>
-  <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:touchstart|stopPropagation on:click|stopPropagation={handleMusicButton}
+  <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={handleMusicButton}
     title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
     {muted ? '🔇' : '🔊'}
   </button>
