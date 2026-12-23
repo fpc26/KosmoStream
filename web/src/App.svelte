@@ -992,7 +992,7 @@
       </div>
       <div class="d-none d-sm-flex gap-2 align-items-center">
         <button class="btn btn-sm btn-outline-light pill-btn" on:click={() => showSettings = true}>{t('header.settings')}</button>
-        <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:click|stopPropagation={handleMusicButton}
+        <button class="btn btn-sm btn-outline-light pill-btn" id="muteToggle" on:touchstart|stopPropagation on:click|stopPropagation={handleMusicButton}
           title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
           {muted ? '🔇' : '🔊'}
         </button>
@@ -1236,7 +1236,7 @@
       aria-label={t('loc.aria')} />
     <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click={applyZip} disabled={locating}>{locating ? '…' : t('loc.go')}</button>
   </div>
-  <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:click|stopPropagation={handleMusicButton}
+  <button class="btn btn-sm btn-outline-light pill-btn flex-shrink-0" on:touchstart|stopPropagation on:click|stopPropagation={handleMusicButton}
     title={musicLabel} aria-label={musicLabel} aria-pressed={musicStarted && !muted}>
     {muted ? '🔇' : '🔊'}
   </button>
