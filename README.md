@@ -113,3 +113,9 @@ The Svelte site is fully static and fetches live weather and space-weather data 
 | `/` | Flask streaming dashboard (full UI) |
 | `/api/status` | JSON status endpoint consumed by the Svelte app |
 | `/bd-test` | BD icon and moon phase render test page |
+
+## License
+
+Copyright (c) 2026 fpc26.
+
+KosmoStream is licensed under the MIT + No Capture License (MITNC-1.1), SPDX `LicenseRef-MITNC-1.1`. Everyone may use, copy, modify, and sell this work under MIT-style terms, except the Excluded Parties defined in Section 2 of the LICENSE file. This is a source-available license, not an OSI-approved open-source license. See [LICENSE](LICENSE) and the [official MITNC-1.1 text](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE).
